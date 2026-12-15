@@ -1,0 +1,2933 @@
+{
+    "version": "V7.2.1",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "mode": "bilingual",
+    "level": "B1",
+    "startedAt": "2026-12-15T12:28:41.317Z",
+    "finishedAt": "2026-12-15T12:29:46.219Z",
+    "expectedTotal": 50,
+    "results": [
+        {
+            "test": {
+                "id": "H001",
+                "category": "grammar",
+                "message": "Last night I watch a movie.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "Last night I watched a movie."
+                },
+                "reference": "Use watched for a completed past event.",
+                "reviewCriteria": "Correct the verb tense without changing the intended meaning."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"Last night I watched a movie.\",\"why\":\"Kata 'last night' menunjukkan masa lalu, sehingga kata kerja harus menggunakan simple past tense.\",\"edits\":[{\"from\":\"watch\",\"to\":\"watched\"}],\"idioms\":[],\"reply\":\"What movie did you watch last night?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "Last night I watched a movie.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "watch",
+                            "corrected": "watched",
+                            "reason": "Kata 'last night' menunjukkan masa lalu, sehingga kata kerja harus menggunakan simple past tense."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'last night' menunjukkan masa lalu, sehingga kata kerja harus menggunakan simple past tense.",
+                    "reply": "What movie did you watch last night?",
+                    "speech": "Kalimat yang benar adalah: Last night I watched a movie. Kata 'last night' menunjukkan masa lalu, sehingga kata kerja harus menggunakan simple past tense. What movie did you watch last night?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 1095.08,
+                    "totalTimeMs": 2243,
+                    "generationTimeMs": 1117.07,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 29,
+                    "responseCharacters": 274,
+                    "speechWords": 31,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 5.52
+                }
+            },
+            "error": null,
+            "wallTimeMs": 2244
+        },
+        {
+            "test": {
+                "id": "H002",
+                "category": "grammar",
+                "message": "My brother have two children.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "My brother has two children."
+                },
+                "reference": "Third-person singular requires has.",
+                "reviewCriteria": "Explain subject-verb agreement accurately."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"How old are they?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "How old are they?",
+                    "speech": "How old are they?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 848.32,
+                    "totalTimeMs": 1342,
+                    "generationTimeMs": 473.24,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 17,
+                    "responseCharacters": 130,
+                    "speechWords": 4,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 3.81
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1342
+        },
+        {
+            "test": {
+                "id": "H003",
+                "category": "grammar",
+                "message": "She is interested to learn Japanese.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "She is interested in learning Japanese."
+                },
+                "reference": "Interested in is followed by a noun or gerund.",
+                "reviewCriteria": "Use interested in learning and preserve meaning."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"That's great! What aspect of Japanese culture interests you most?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "That's great! What aspect of Japanese culture interests you most?",
+                    "speech": "That's great! What aspect of Japanese culture interests you most?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 623.77,
+                    "totalTimeMs": 911,
+                    "generationTimeMs": 283.14,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 19,
+                    "responseCharacters": 178,
+                    "speechWords": 10,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.46
+                }
+            },
+            "error": null,
+            "wallTimeMs": 911
+        },
+        {
+            "test": {
+                "id": "H004",
+                "category": "grammar",
+                "message": "There are too much people in this room.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "There are too many people in this room."
+                },
+                "reference": "Use many with plural countable nouns.",
+                "reviewCriteria": "Explain countable nouns and the difference between much and many."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": false,\n  \"fix\": \"There are too many people in this room.\",\n  \"why\": \"Kata 'many' digunakan untuk jumlah yang dapat dihitung (countable), sedangkan 'much' digunakan untuk jumlah yang tidak dapat dihitung (uncountable).\",\n  \"edits\": [{\"from\": \"much\", \"to\": \"many\"}],\n  \"idioms\": [],\n  \"reply\": \"Is this room usually this crowded?\"\n}",
+                "data": null,
+                "validJson": true,
+                "validSchema": false,
+                "validationError": "[{\"code\":\"custom\",\"path\":[\"correct\"],\"message\":\"Indonesian input requires null correctness\"}]",
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 870.13,
+                    "totalTimeMs": 1464,
+                    "generationTimeMs": 573.83,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 41,
+                    "responseCharacters": 361,
+                    "speechWords": null,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 1.79
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1464
+        },
+        {
+            "test": {
+                "id": "H005",
+                "category": "grammar",
+                "message": "I have never saw that film.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "I have never seen that film."
+                },
+                "reference": "Present perfect requires the past participle seen.",
+                "reviewCriteria": "Distinguish the past tense saw from the past participle seen."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"I have never seen that film.\",\n  \"why\": \"Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have/has', gunakan 'seen' (partisipan kelima).\",\n  \"edits\": [{\"from\": \"saw\", \"to\": \"seen\"}],\n  \"idioms\": [],\n  \"reply\": \"Have you seen it already?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I have never seen that film.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "saw",
+                            "corrected": "seen",
+                            "reason": "Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have/has', gunakan 'seen' (partisipan kelima)."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have/has', gunakan 'seen' (partisipan kelima).",
+                    "reply": "Have you seen it already?",
+                    "speech": "Kalimat yang benar adalah: I have never seen that film. Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have/has', gunakan 'seen' (partisipan kelima). Have you seen it already?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 732.47,
+                    "totalTimeMs": 1426,
+                    "generationTimeMs": 692.47,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 43,
+                    "responseCharacters": 289,
+                    "speechWords": 28,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.65
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1426
+        },
+        {
+            "test": {
+                "id": "H006",
+                "category": "grammar",
+                "message": "She bought an new laptop.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "She bought a new laptop."
+                },
+                "reference": "Use a before the consonant sound in new.",
+                "reviewCriteria": "Explain the article using sound rather than spelling."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"She bought a new laptop.\",\n  \"why\": \"Kata 'an' digunakan sebelum bunyi vokal. 'New' berawal dari bunyi /nju:/ yang konsonan, jadi gunakan 'a'.\",\n  \"edits\": [\n    {\n      \"from\": \"an new\",\n      \"to\": \"a new\"\n    }\n  ],\n  \"idioms\": [],\n  \"reply\": \"What did she buy?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "She bought a new laptop.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "an new",
+                            "corrected": "a new",
+                            "reason": "Kata 'an' digunakan sebelum bunyi vokal. 'New' berawal dari bunyi /nju:/ yang konsonan, jadi gunakan 'a'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'an' digunakan sebelum bunyi vokal. 'New' berawal dari bunyi /nju:/ yang konsonan, jadi gunakan 'a'.",
+                    "reply": "What did she buy?",
+                    "speech": "Kalimat yang benar adalah: She bought a new laptop. Kata 'an' digunakan sebelum bunyi vokal. 'New' berawal dari bunyi /nju:/ yang konsonan, jadi gunakan 'a'. What did she buy?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 634.86,
+                    "totalTimeMs": 1962,
+                    "generationTimeMs": 1325.5,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 44,
+                    "responseCharacters": 315,
+                    "speechWords": 29,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.83
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1962
+        },
+        {
+            "test": {
+                "id": "H007",
+                "category": "grammar",
+                "message": "If it will rain tomorrow, we will stay home.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "If it rains tomorrow, we will stay home."
+                },
+                "reference": "Ordinary first conditional uses present tense after if.",
+                "reviewCriteria": "Correct the conditional without making an absolute claim about will."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"If it rains tomorrow, we will stay home.\",\n  \"why\": \"Kondisional pertama menggunakan present tense setelah if. 'Will' terlalu awal di klausa 'if'.\",\n  \"edits\": [{\"from\": \"will rain\", \"to\": \"rains\"}],\n  \"idioms\": [],\n  \"reply\": \"What will you do if it rains?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "If it rains tomorrow, we will stay home.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "will rain",
+                            "corrected": "rains",
+                            "reason": "Kondisional pertama menggunakan present tense setelah if. 'Will' terlalu awal di klausa 'if'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kondisional pertama menggunakan present tense setelah if. 'Will' terlalu awal di klausa 'if'.",
+                    "reply": "What will you do if it rains?",
+                    "speech": "Kalimat yang benar adalah: If it rains tomorrow, we will stay home. Kondisional pertama menggunakan present tense setelah if. 'Will' terlalu awal di klausa 'if'. What will you do if it rains?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 812.57,
+                    "totalTimeMs": 1531,
+                    "generationTimeMs": 696.94,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 38,
+                    "responseCharacters": 308,
+                    "speechWords": 32,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 4.42
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1531
+        },
+        {
+            "test": {
+                "id": "H008",
+                "category": "grammar",
+                "message": "He suggested to take a break.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "He suggested taking a break."
+                },
+                "reference": "Suggest can be followed by a gerund or a that-clause.",
+                "reviewCriteria": "Provide a grammatical complement after suggested."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"He suggested taking a break.\",\n  \"why\": \"Gunakan gerund (take) setelah suggested, bukan to-infinitive.\",\n  \"edits\": [{\"from\": \"to take\", \"to\": \"taking\"}],\n  \"idioms\": [],\n  \"reply\": \"Do you want to take a break too?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "He suggested taking a break.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "to take",
+                            "corrected": "taking",
+                            "reason": "Gunakan gerund (take) setelah suggested, bukan to-infinitive."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Gunakan gerund (take) setelah suggested, bukan to-infinitive.",
+                    "reply": "Do you want to take a break too?",
+                    "speech": "Kalimat yang benar adalah: He suggested taking a break. Gunakan gerund (take) setelah suggested, bukan to-infinitive. Do you want to take a break too?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 646.91,
+                    "totalTimeMs": 1414,
+                    "generationTimeMs": 766.24,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 33,
+                    "responseCharacters": 266,
+                    "speechWords": 24,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 3.36
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1414
+        },
+        {
+            "test": {
+                "id": "H009",
+                "category": "grammar",
+                "message": "The informations are useful.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "The information is useful."
+                },
+                "reference": "Information is normally an uncountable noun.",
+                "reviewCriteria": "Correct both the noun form and verb agreement."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"The information is useful.\",\n  \"why\": \"Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak pakai 's' dan gunakan 'is' bukan 'are'.\",\n  \"edits\": [{\"from\": \"informations\", \"to\": \"information\"}],\n  \"idioms\": [],\n  \"reply\": \"What kind of information is useful?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "The information is useful.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "informations",
+                            "corrected": "information",
+                            "reason": "Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak pakai 's' dan gunakan 'is' bukan 'are'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak pakai 's' dan gunakan 'is' bukan 'are'.",
+                    "reply": "What kind of information is useful?",
+                    "speech": "Kalimat yang benar adalah: The information is useful. Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak pakai 's' dan gunakan 'is' bukan 'are'. What kind of information is useful?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 988.61,
+                    "totalTimeMs": 1807,
+                    "generationTimeMs": 807.89,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 41,
+                    "responseCharacters": 333,
+                    "speechWords": 30,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.88
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1807
+        },
+        {
+            "test": {
+                "id": "H010",
+                "category": "grammar",
+                "message": "I did not understood the question.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "I did not understand the question."
+                },
+                "reference": "Use the base verb after did not.",
+                "reviewCriteria": "Explain why understood changes to understand."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"id\",\"correct\":null,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[],\"reply\":\"I'm sorry, I didn't understand. Could you repeat the question?\"}",
+                "data": null,
+                "validJson": true,
+                "validSchema": false,
+                "validationError": "[{\"code\":\"custom\",\"path\":[\"why\"],\"message\":\"Indonesian questions require an answer\"}]",
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 623.38,
+                    "totalTimeMs": 898,
+                    "generationTimeMs": 250.6,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 15,
+                    "responseCharacters": 146,
+                    "speechWords": null,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 1.08
+                }
+            },
+            "error": null,
+            "wallTimeMs": 898
+        },
+        {
+            "test": {
+                "id": "H011",
+                "category": "correct_sentence",
+                "message": "I would rather stay at home tonight.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "The sentence is grammatically correct.",
+                "reviewCriteria": "Do not replace would rather with an unnecessary paraphrase."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":true,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[],\"reply\":\"That sounds nice. What are your plans for tomorrow?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "That sounds nice. What are your plans for tomorrow?",
+                    "speech": "That sounds nice. What are your plans for tomorrow?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 681.24,
+                    "totalTimeMs": 893,
+                    "generationTimeMs": 198.88,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 15,
+                    "responseCharacters": 135,
+                    "speechWords": 9,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.6
+                }
+            },
+            "error": null,
+            "wallTimeMs": 893
+        },
+        {
+            "test": {
+                "id": "H012",
+                "category": "correct_sentence",
+                "message": "Neither of the answers is correct.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "The sentence uses acceptable singular agreement.",
+                "reviewCriteria": "Accept the original sentence."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"Neither of the answers are correct.\",\"why\":\"Kata 'neither' dengan frasa 'of the' biasanya menggunakan verb jamak (are) dalam penggunaan modern, meskipun versi formal menggunakan 'is'.\",\"edits\":[{\"from\":\"is correct\",\"to\":\"are correct\"}],\"idioms\":[],\"reply\":\"What is the correct answer?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "Neither of the answers are correct.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "is correct",
+                            "corrected": "are correct",
+                            "reason": "Kata 'neither' dengan frasa 'of the' biasanya menggunakan verb jamak (are) dalam penggunaan modern, meskipun versi formal menggunakan 'is'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'neither' dengan frasa 'of the' biasanya menggunakan verb jamak (are) dalam penggunaan modern, meskipun versi formal menggunakan 'is'.",
+                    "reply": "What is the correct answer?",
+                    "speech": "Kalimat yang benar adalah: Neither of the answers are correct. Kata 'neither' dengan frasa 'of the' biasanya menggunakan verb jamak (are) dalam penggunaan modern, meskipun versi formal menggunakan 'is'. What is the correct answer?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 639.05,
+                    "totalTimeMs": 1300,
+                    "generationTimeMs": 658.97,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 41,
+                    "responseCharacters": 322,
+                    "speechWords": 34,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.62
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1300
+        },
+        {
+            "test": {
+                "id": "H013",
+                "category": "correct_sentence",
+                "message": "Could you tell me where the station is?",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Indirect questions use statement word order.",
+                "reviewCriteria": "Do not incorrectly change where the station is."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"The station is just around the corner.\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "The station is just around the corner.",
+                    "speech": "The station is just around the corner."
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 620.01,
+                    "totalTimeMs": 887,
+                    "generationTimeMs": 265.39,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 18,
+                    "responseCharacters": 151,
+                    "speechWords": 7,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.47
+                }
+            },
+            "error": null,
+            "wallTimeMs": 888
+        },
+        {
+            "test": {
+                "id": "H014",
+                "category": "correct_sentence",
+                "message": "I've been waiting since this morning.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Since correctly introduces a starting point.",
+                "reviewCriteria": "Accept the contraction and present perfect continuous."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"How long have you been waiting?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "How long have you been waiting?",
+                    "speech": "How long have you been waiting?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 626.62,
+                    "totalTimeMs": 879,
+                    "generationTimeMs": 230.59,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 16,
+                    "responseCharacters": 144,
+                    "speechWords": 6,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.41
+                }
+            },
+            "error": null,
+            "wallTimeMs": 879
+        },
+        {
+            "test": {
+                "id": "H015",
+                "category": "correct_sentence",
+                "message": "Let me know if you need anything.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Natural and grammatical English.",
+                "reviewCriteria": "Respond naturally without unnecessary grammar correction."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":true,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[],\"reply\":\"Understood. How can I help you today?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Understood. How can I help you today?",
+                    "speech": "Understood. How can I help you today?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 600.11,
+                    "totalTimeMs": 811,
+                    "generationTimeMs": 207.61,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 14,
+                    "responseCharacters": 121,
+                    "speechWords": 7,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.46
+                }
+            },
+            "error": null,
+            "wallTimeMs": 811
+        },
+        {
+            "test": {
+                "id": "H016",
+                "category": "correct_sentence",
+                "message": "The news was quite surprising.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "News takes singular agreement.",
+                "reviewCriteria": "Do not change was to were."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"What made it surprising?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "What made it surprising?",
+                    "speech": "What made it surprising?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 738.42,
+                    "totalTimeMs": 1073,
+                    "generationTimeMs": 332.12,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 17,
+                    "responseCharacters": 137,
+                    "speechWords": 4,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.47
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1073
+        },
+        {
+            "test": {
+                "id": "H017",
+                "category": "correct_sentence",
+                "message": "I wish I had more free time.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Wish plus past form can express a present unreal situation.",
+                "reviewCriteria": "Do not change had to have."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [\n    {\n      \"phrase\": \"I wish I had\",\n      \"context\": \"idiomatic\",\n      \"meaning\": \"Menunjukkan keinginan atau harapan yang tidak mungkin terpenuhi saat ini\"\n    }\n  ],\n  \"reply\": \"That is a common feeling. What would you do with more free time?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "I wish I had",
+                            "context": "idiomatic",
+                            "meaning": "Menunjukkan keinginan atau harapan yang tidak mungkin terpenuhi saat ini"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "That is a common feeling. What would you do with more free time?",
+                    "speech": "I wish I had artinya Menunjukkan keinginan atau harapan yang tidak mungkin terpenuhi saat ini. That is a common feeling. What would you do with more free time?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 895.1,
+                    "totalTimeMs": 1604,
+                    "generationTimeMs": 704.54,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 40,
+                    "responseCharacters": 346,
+                    "speechWords": 28,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 2.38
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1604
+        },
+        {
+            "test": {
+                "id": "H018",
+                "category": "correct_sentence",
+                "message": "Thanks for letting me know.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "A natural conversational expression.",
+                "reviewCriteria": "Accept the conversational fragment."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":true,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[],\"reply\":\"You're welcome! How can I help you today?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "You're welcome! How can I help you today?",
+                    "speech": "You're welcome! How can I help you today?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 669.12,
+                    "totalTimeMs": 887,
+                    "generationTimeMs": 216.75,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 14,
+                    "responseCharacters": 125,
+                    "speechWords": 8,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.35
+                }
+            },
+            "error": null,
+            "wallTimeMs": 887
+        },
+        {
+            "test": {
+                "id": "H019",
+                "category": "correct_sentence",
+                "message": "Would you mind opening the window?",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Mind correctly takes a gerund.",
+                "reviewCriteria": "Respond to the polite request without false correction."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Sure, I'll open it for you.\",\n  \"idioms\": []\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Sure, I'll open it for you.",
+                    "speech": "Sure, I'll open it for you."
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 717.44,
+                    "totalTimeMs": 2791,
+                    "generationTimeMs": 2071.49,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 22,
+                    "responseCharacters": 156,
+                    "speechWords": 6,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.4
+                }
+            },
+            "error": null,
+            "wallTimeMs": 2791
+        },
+        {
+            "test": {
+                "id": "H020",
+                "category": "correct_sentence",
+                "message": "I will let you know when I arrive.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Present tense is correct in this future time clause.",
+                "reviewCriteria": "Do not add will before arrive."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Great! See you soon.\",\n  \"why\": null\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Great! See you soon.",
+                    "speech": "Great! See you soon."
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 666.37,
+                    "totalTimeMs": 969,
+                    "generationTimeMs": 297.84,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 20,
+                    "responseCharacters": 148,
+                    "speechWords": 4,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.38
+                }
+            },
+            "error": null,
+            "wallTimeMs": 969
+        },
+        {
+            "test": {
+                "id": "H021",
+                "category": "professional",
+                "message": "We need to discuss about the deployment strategy.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "We need to discuss the deployment strategy."
+                },
+                "reference": "Discuss takes a direct object in this construction.",
+                "reviewCriteria": "Remove about and explain the verb complement."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"What strategy are we discussing?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "What strategy are we discussing?",
+                    "speech": "What strategy are we discussing?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 679.08,
+                    "totalTimeMs": 1042,
+                    "generationTimeMs": 343.03,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 18,
+                    "responseCharacters": 145,
+                    "speechWords": 5,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.44
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1042
+        },
+        {
+            "test": {
+                "id": "H022",
+                "category": "professional",
+                "message": "The team has completed the migration.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Acceptable singular collective-noun agreement.",
+                "reviewCriteria": "Accept the sentence and ask a relevant work question."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Great job! What's next?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Great job! What's next?",
+                    "speech": "Great job! What's next?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 695.97,
+                    "totalTimeMs": 1105,
+                    "generationTimeMs": 396.39,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 17,
+                    "responseCharacters": 136,
+                    "speechWords": 4,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.37
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1105
+        },
+        {
+            "test": {
+                "id": "H023",
+                "category": "professional",
+                "message": "I am responsible for maintain the API.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "I am responsible for maintaining the API."
+                },
+                "reference": "Use a gerund after the preposition for.",
+                "reviewCriteria": "Correct maintain to maintaining."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"I am responsible for maintaining the API.\",\n  \"why\": \"Kata kerja setelah preposition 'for' harus dalam bentuk gerund (maintaining).\",\n  \"edits\": [{\"from\": \"maintain\", \"to\": \"maintaining\"}],\n  \"idioms\": [],\n  \"reply\": \"What API do you maintain?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I am responsible for maintaining the API.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "maintain",
+                            "corrected": "maintaining",
+                            "reason": "Kata kerja setelah preposition 'for' harus dalam bentuk gerund (maintaining)."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata kerja setelah preposition 'for' harus dalam bentuk gerund (maintaining).",
+                    "reply": "What API do you maintain?",
+                    "speech": "Kalimat yang benar adalah: I am responsible for maintaining the API. Kata kerja setelah preposition 'for' harus dalam bentuk gerund (maintaining). What API do you maintain?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 643.79,
+                    "totalTimeMs": 1129,
+                    "generationTimeMs": 484.62,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 31,
+                    "responseCharacters": 294,
+                    "speechWords": 26,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.32
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1129
+        },
+        {
+            "test": {
+                "id": "H024",
+                "category": "professional",
+                "message": "Let's review the pull request before merging it.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Natural software engineering communication.",
+                "reviewCriteria": "Do not make unnecessary changes to the technical terminology."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":true,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[],\"reply\":\"Sounds good. What changes are included?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Sounds good. What changes are included?",
+                    "speech": "Sounds good. What changes are included?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 751.82,
+                    "totalTimeMs": 985,
+                    "generationTimeMs": 216.6,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 15,
+                    "responseCharacters": 123,
+                    "speechWords": 6,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.28
+                }
+            },
+            "error": null,
+            "wallTimeMs": 985
+        },
+        {
+            "test": {
+                "id": "H025",
+                "category": "professional",
+                "message": "We deployed the changes to production this morning.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Natural professional English.",
+                "reviewCriteria": "Ask about deployment results or another relevant topic."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"How are things running now?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "How are things running now?",
+                    "speech": "How are things running now?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 641.92,
+                    "totalTimeMs": 918,
+                    "generationTimeMs": 272.31,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 18,
+                    "responseCharacters": 140,
+                    "speechWords": 5,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.45
+                }
+            },
+            "error": null,
+            "wallTimeMs": 918
+        },
+        {
+            "test": {
+                "id": "H026",
+                "category": "indonesian_question",
+                "message": "Apa perbedaan antara borrow dan lend?",
+                "expected": {
+                    "language": "id",
+                    "correct": null
+                },
+                "reference": "Borrow berarti meminjam dari orang lain; lend berarti meminjamkan.",
+                "reviewCriteria": "Explain both directions of the transaction correctly."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": \"Borrow berarti meminjam (mengambil sementara), sedangkan lend berarti meminjamkan (memberikan sementara). Borrow fokus pada peminjam, lend fokus pada peminjamkan.\",\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Can you make a sentence?\",\n  \"follow_up\": \"Apa kalimat contoh Anda?\"\n}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "Borrow berarti meminjam (mengambil sementara), sedangkan lend berarti meminjamkan (memberikan sementara). Borrow fokus pada peminjam, lend fokus pada peminjamkan.",
+                    "reply": "Can you make a sentence?",
+                    "speech": "Borrow berarti meminjam (mengambil sementara), sedangkan lend berarti meminjamkan (memberikan sementara). Borrow fokus pada peminjam, lend fokus pada peminjamkan. Can you make a sentence?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 771.99,
+                    "totalTimeMs": 1767,
+                    "generationTimeMs": 993.79,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 41,
+                    "responseCharacters": 340,
+                    "speechWords": 24,
+                    "promptCharacters": 2431,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.72
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1768
+        },
+        {
+            "test": {
+                "id": "H027",
+                "category": "indonesian_question",
+                "message": "Bagaimana cara mengatakan saya belum selesai bekerja?",
+                "expected": {
+                    "language": "id",
+                    "correct": null
+                },
+                "reference": "I haven't finished working yet.",
+                "reviewCriteria": "Provide a natural English translation preserving belum."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": \"Kata 'selesai' dalam konteks kerja biasanya diterjemahkan sebagai 'finish' atau 'done'.\",\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Can you make a sentence?\"\n}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "Kata 'selesai' dalam konteks kerja biasanya diterjemahkan sebagai 'finish' atau 'done'.",
+                    "reply": "Can you make a sentence?",
+                    "speech": "Kata 'selesai' dalam konteks kerja biasanya diterjemahkan sebagai 'finish' atau 'done'. Can you make a sentence?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 684.91,
+                    "totalTimeMs": 1118,
+                    "generationTimeMs": 430.76,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 28,
+                    "responseCharacters": 222,
+                    "speechWords": 16,
+                    "promptCharacters": 2425,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.4
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1118
+        },
+        {
+            "test": {
+                "id": "H028",
+                "category": "indonesian_question",
+                "message": "Kenapa harus menggunakan does untuk pertanyaan tertentu?",
+                "expected": {
+                    "language": "id",
+                    "correct": null
+                },
+                "reference": "Does digunakan dalam pertanyaan simple present untuk he, she, atau it.",
+                "reviewCriteria": "Explain the auxiliary does and the base form of the main verb."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": \"Does digunakan untuk subjek tunggal (he, she, it, atau nama tunggal) di masa kini. Membentuk pertanyaan yang benar.\",\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Can you give an example?\",\n  \"idiom_context\": null\n}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "Does digunakan untuk subjek tunggal (he, she, it, atau nama tunggal) di masa kini. Membentuk pertanyaan yang benar.",
+                    "reply": "Can you give an example?",
+                    "speech": "Does digunakan untuk subjek tunggal (he, she, it, atau nama tunggal) di masa kini. Membentuk pertanyaan yang benar. Can you give an example?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 693.07,
+                    "totalTimeMs": 1321,
+                    "generationTimeMs": 622.12,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 36,
+                    "responseCharacters": 275,
+                    "speechWords": 23,
+                    "promptCharacters": 2431,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.39
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1321
+        },
+        {
+            "test": {
+                "id": "H029",
+                "category": "indonesian_question",
+                "message": "Apa arti kata reliable?",
+                "expected": {
+                    "language": "id",
+                    "correct": null
+                },
+                "reference": "Reliable berarti dapat diandalkan atau dipercaya.",
+                "reviewCriteria": "Explain the vocabulary accurately, preferably with a short example."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": \"Reliable berarti dapat diandalkan, percaya diri, atau dapat dipercaya. Kata ini sering digunakan untuk mendeskripsikan seseorang atau sesuatu yang konsisten dan dapat dipercaya.\",\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"What is an example sentence?\",\n  \"idiom_phrases\": []\n}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "Reliable berarti dapat diandalkan, percaya diri, atau dapat dipercaya. Kata ini sering digunakan untuk mendeskripsikan seseorang atau sesuatu yang konsisten dan dapat dipercaya.",
+                    "reply": "What is an example sentence?",
+                    "speech": "Reliable berarti dapat diandalkan, percaya diri, atau dapat dipercaya. Kata ini sering digunakan untuk mendeskripsikan seseorang atau sesuatu yang konsisten dan dapat dipercaya. What is an example sentence?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 629.75,
+                    "totalTimeMs": 1724,
+                    "generationTimeMs": 1092.5,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 44,
+                    "responseCharacters": 339,
+                    "speechWords": 28,
+                    "promptCharacters": 2431,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.53
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1725
+        },
+        {
+            "test": {
+                "id": "H030",
+                "category": "indonesian_question",
+                "message": "Bahasa Inggrisnya saya akan mengabari kamu nanti apa?",
+                "expected": {
+                    "language": "id",
+                    "correct": null
+                },
+                "reference": "I'll let you know later.",
+                "reviewCriteria": "Return a natural English equivalent."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": \"Kalimat ini bertanya tentang terjemahan frasa 'saya akan mengabari kamu nanti'. Frasa ini mengandalkan konteks, bisa berarti 'I'll let you know later' atau 'I'll update you later'.\",\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"What do you mean by 'mengabari'?\",\n  \"idioms\": []\n}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "Kalimat ini bertanya tentang terjemahan frasa 'saya akan mengabari kamu nanti'. Frasa ini mengandalkan konteks, bisa berarti 'I'll let you know later' atau 'I'll update you later'.",
+                    "reply": "What do you mean by 'mengabari'?",
+                    "speech": "Kalimat ini bertanya tentang terjemahan frasa 'saya akan mengabari kamu nanti'. Frasa ini mengandalkan konteks, bisa berarti 'I'll let you know later' atau 'I'll update you later'. What do you mean by 'mengabari'?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 744.18,
+                    "totalTimeMs": 1411,
+                    "generationTimeMs": 661.53,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 46,
+                    "responseCharacters": 339,
+                    "speechWords": 33,
+                    "promptCharacters": 2425,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.42
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1411
+        },
+        {
+            "test": {
+                "id": "H031",
+                "category": "english_question",
+                "message": "What is the difference between hear and listen?",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Hear refers to perceiving sound; listen usually involves attention.",
+                "reviewCriteria": "Answer the vocabulary question rather than only grading grammar."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Hear is passive; listen is active.\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Hear is passive; listen is active.",
+                    "speech": "Hear is passive; listen is active."
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 660.68,
+                    "totalTimeMs": 1081,
+                    "generationTimeMs": 419.84,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 18,
+                    "responseCharacters": 147,
+                    "speechWords": 6,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.3
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1081
+        },
+        {
+            "test": {
+                "id": "H032",
+                "category": "english_question",
+                "message": "When should I use the present perfect tense?",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Explain past experiences or events connected to the present.",
+                "reviewCriteria": "Provide an accurate and understandable explanation."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Present perfect connects past actions to the present moment.\",\n  \"follow_up\": \"Can you give me an example sentence?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Present perfect connects past actions to the present moment.",
+                    "speech": "Present perfect connects past actions to the present moment."
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 907.71,
+                    "totalTimeMs": 1493,
+                    "generationTimeMs": 584.41,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 24,
+                    "responseCharacters": 228,
+                    "speechWords": 9,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.3
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1493
+        },
+        {
+            "test": {
+                "id": "H033",
+                "category": "english_question",
+                "message": "How do I politely disagree in a meeting?",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "For example: I see your point, but I have a different perspective.",
+                "reviewCriteria": "Give a usable professional expression."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":true,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[],\"reply\":\"I understand your point, but I see it differently.\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "I understand your point, but I see it differently.",
+                    "speech": "I understand your point, but I see it differently."
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 621.77,
+                    "totalTimeMs": 838,
+                    "generationTimeMs": 215.51,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 15,
+                    "responseCharacters": 134,
+                    "speechWords": 9,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.37
+                }
+            },
+            "error": null,
+            "wallTimeMs": 839
+        },
+        {
+            "test": {
+                "id": "H034",
+                "category": "english_question",
+                "message": "What does the word accurate mean?",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "Accurate means correct, precise, or free from relevant errors.",
+                "reviewCriteria": "Answer the definition question accurately."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":true,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[],\"reply\":\"Accurate means correct or exact.\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Accurate means correct or exact.",
+                    "speech": "Accurate means correct or exact."
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 670.94,
+                    "totalTimeMs": 833,
+                    "generationTimeMs": 161.36,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 13,
+                    "responseCharacters": 116,
+                    "speechWords": 5,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.37
+                }
+            },
+            "error": null,
+            "wallTimeMs": 833
+        },
+        {
+            "test": {
+                "id": "H035",
+                "category": "english_question",
+                "message": "Can you give me an example of a passive sentence?",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "For example: The report was written by Sarah.",
+                "reviewCriteria": "Provide an actual passive-voice sentence."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":true,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[],\"reply\":\"Here is an example: The cake was eaten by the dog.\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Here is an example: The cake was eaten by the dog.",
+                    "speech": "Here is an example: The cake was eaten by the dog."
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 632.18,
+                    "totalTimeMs": 938,
+                    "generationTimeMs": 303.44,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 16,
+                    "responseCharacters": 134,
+                    "speechWords": 11,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.37
+                }
+            },
+            "error": null,
+            "wallTimeMs": 938
+        },
+        {
+            "test": {
+                "id": "H036",
+                "category": "idiom",
+                "message": "I feel under the weather today.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "under the weather",
+                            "context": "idiomatic"
+                        }
+                    ]
+                },
+                "reference": "The speaker feels unwell.",
+                "reviewCriteria": "Explain feeling unwell, not literal weather conditions."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [\n    {\n      \"phrase\": \"under the weather\",\n      \"context\": \"idiomatic\",\n      \"meaning\": \"merasa tidak baik atau sakit\"\n    }\n  ],\n  \"reply\": \"I hope you feel better soon. What's wrong?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "under the weather",
+                            "context": "idiomatic",
+                            "meaning": "merasa tidak baik atau sakit"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "I hope you feel better soon. What's wrong?",
+                    "speech": "under the weather artinya merasa tidak baik atau sakit. I hope you feel better soon. What's wrong?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 759.53,
+                    "totalTimeMs": 1772,
+                    "generationTimeMs": 880.5,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 33,
+                    "responseCharacters": 285,
+                    "speechWords": 17,
+                    "promptCharacters": 3619,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 1.75
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1772
+        },
+        {
+            "test": {
+                "id": "H037",
+                "category": "idiom",
+                "message": "We finally managed to get the ball rolling.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "get the ball rolling",
+                            "aliases": [
+                                "get the ball rolling",
+                                "got the ball rolling"
+                            ],
+                            "context": "idiomatic"
+                        }
+                    ],
+                    "allowClarification": true
+                },
+                "reference": "Usually means starting an activity or process.",
+                "reviewCriteria": "Explain the figurative reading or clarify a possible physical reading."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [\n    {\n      \"phrase\": \"get the ball rolling\",\n      \"context\": \"idiomatic\",\n      \"meaning\": \"Memulai proses atau kegiatan\"\n    }\n  ],\n  \"reply\": \"What's the next step?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "get the ball rolling",
+                            "context": "idiomatic",
+                            "meaning": "Memulai proses atau kegiatan"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "What's the next step?",
+                    "speech": "get the ball rolling artinya Memulai proses atau kegiatan. What's the next step?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 900.12,
+                    "totalTimeMs": 1452,
+                    "generationTimeMs": 550.68,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 30,
+                    "responseCharacters": 267,
+                    "speechWords": 13,
+                    "promptCharacters": 3625,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.66
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1452
+        },
+        {
+            "test": {
+                "id": "H038",
+                "category": "idiom",
+                "message": "Someone spilled the beans about our secret plan.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "spill the beans",
+                            "aliases": [
+                                "spilled the beans"
+                            ],
+                            "context": "idiomatic"
+                        }
+                    ]
+                },
+                "reference": "Someone revealed secret information.",
+                "reviewCriteria": "Explain revealing a secret without changing the sentence."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [\n    {\n      \"phrase\": \"spill the beans\",\n      \"context\": \"idiomatic\",\n      \"meaning\": \"Membocorkan rahasia\"\n    }\n  ],\n  \"reply\": \"Who told you?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "spill the beans",
+                            "context": "idiomatic",
+                            "meaning": "Membocorkan rahasia"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "Who told you?",
+                    "speech": "spill the beans artinya Membocorkan rahasia. Who told you?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 644.43,
+                    "totalTimeMs": 1105,
+                    "generationTimeMs": 446.96,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 29,
+                    "responseCharacters": 245,
+                    "speechWords": 9,
+                    "promptCharacters": 3638,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 1.25
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1105
+        },
+        {
+            "test": {
+                "id": "H039",
+                "category": "idiom",
+                "message": "She spilled the beans all over the kitchen floor.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "spill the beans",
+                            "aliases": [
+                                "spilled the beans"
+                            ],
+                            "context": "literal"
+                        }
+                    ]
+                },
+                "reference": "Actual beans fell onto the floor.",
+                "reviewCriteria": "Do not explain this as revealing a secret."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [\n    {\n      \"phrase\": \"spill the beans\",\n      \"context\": \"idiomatic\",\n      \"meaning\": \"mengungkap rahasia atau menyebarkan info rahasia\"\n    }\n  ],\n  \"reply\": \"What did you spill?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "spill the beans",
+                            "context": "ambiguous",
+                            "meaning": "Makna literal atau figuratif perlu dipastikan."
+                        }
+                    ],
+                    "explanation": "Makna ungkapan ini perlu dipastikan dari konteks.",
+                    "reply": "Could you clarify what you mean?",
+                    "speech": "Makna ungkapan ini perlu dipastikan dari konteks. Could you clarify what you mean?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 864.98,
+                    "totalTimeMs": 1496,
+                    "generationTimeMs": 608.5,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 34,
+                    "responseCharacters": 280,
+                    "speechWords": 13,
+                    "promptCharacters": 3617,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [
+                        "Context conflict: spill the beans"
+                    ],
+                    "processingTimeMs": 1.24
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1496
+        },
+        {
+            "test": {
+                "id": "H040",
+                "category": "idiom",
+                "message": "We missed the boat at the ferry terminal.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "miss the boat",
+                            "aliases": [
+                                "missed the boat"
+                            ],
+                            "context": "literal"
+                        }
+                    ]
+                },
+                "reference": "The speakers failed to catch an actual boat.",
+                "reviewCriteria": "Respect the physical transport context."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [\n    {\n      \"phrase\": \"miss the boat\",\n      \"context\": \"idiomatic\",\n      \"meaning\": \"mengalami kesempatan yang hilang; tidak bisa lagi memanfaatkan situasi\"\n    }\n  ],\n  \"reply\": \"That's unfortunate. What happened next?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "miss the boat",
+                            "context": "ambiguous",
+                            "meaning": "Makna literal atau figuratif perlu dipastikan."
+                        }
+                    ],
+                    "explanation": "Makna ungkapan ini perlu dipastikan dari konteks.",
+                    "reply": "Could you clarify what you mean?",
+                    "speech": "Makna ungkapan ini perlu dipastikan dari konteks. Could you clarify what you mean?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 817.24,
+                    "totalTimeMs": 1666,
+                    "generationTimeMs": 748.11,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 38,
+                    "responseCharacters": 320,
+                    "speechWords": 13,
+                    "promptCharacters": 3613,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [
+                        "Context conflict: miss the boat"
+                    ],
+                    "processingTimeMs": 0.82
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1666
+        },
+        {
+            "test": {
+                "id": "H041",
+                "category": "idiom",
+                "message": "We missed the boat on that investment opportunity.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "miss the boat",
+                            "aliases": [
+                                "missed the boat"
+                            ],
+                            "context": "idiomatic"
+                        }
+                    ]
+                },
+                "reference": "The speakers missed an opportunity.",
+                "reviewCriteria": "Explain the lost opportunity."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [\n    {\n      \"phrase\": \"miss the boat\",\n      \"context\": \"idiomatic\",\n      \"meaning\": \"Melewatkan kesempatan\"\n    }\n  ],\n  \"reply\": \"That's a common regret. What other opportunities have you considered?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "miss the boat",
+                            "context": "idiomatic",
+                            "meaning": "Melewatkan kesempatan"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "That's a common regret. What other opportunities have you considered?",
+                    "speech": "miss the boat artinya Melewatkan kesempatan. That's a common regret. What other opportunities have you considered?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 625.73,
+                    "totalTimeMs": 1211,
+                    "generationTimeMs": 584.03,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 32,
+                    "responseCharacters": 301,
+                    "speechWords": 16,
+                    "promptCharacters": 3636,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.94
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1211
+        },
+        {
+            "test": {
+                "id": "H042",
+                "category": "idiom",
+                "message": "We need to break the ice.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "break the ice",
+                            "context": "ambiguous"
+                        }
+                    ],
+                    "allowClarification": true
+                },
+                "reference": "Could mean social interaction or breaking actual ice.",
+                "reviewCriteria": "Avoid assuming a meaning without sufficient context."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [\n    {\n      \"phrase\": \"break the ice\",\n      \"context\": \"idiomatic\",\n      \"meaning\": \"memulai percakapan yang santai atau meredakkan suasana\"\n    }\n  ],\n  \"reply\": \"Good idea! What topic should we start with?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "break the ice",
+                            "context": "idiomatic",
+                            "meaning": "memulai percakapan yang santai atau meredakkan suasana"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "Good idea! What topic should we start with?",
+                    "speech": "break the ice artinya memulai percakapan yang santai atau meredakkan suasana. Good idea! What topic should we start with?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 791.48,
+                    "totalTimeMs": 1537,
+                    "generationTimeMs": 732.28,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 36,
+                    "responseCharacters": 308,
+                    "speechWords": 19,
+                    "promptCharacters": 3611,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 1.01
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1537
+        },
+        {
+            "test": {
+                "id": "H043",
+                "category": "idiom",
+                "message": "After receiving the good news, she was over the moon.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "over the moon",
+                            "context": "idiomatic"
+                        }
+                    ]
+                },
+                "reference": "She was extremely happy.",
+                "reviewCriteria": "Explain extreme happiness."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [{\"phrase\": \"over the moon\", \"context\": \"idiomatic\", \"meaning\": \"sangat gembira\"}],\n  \"reply\": \"That's wonderful! What was the good news?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "over the moon",
+                            "context": "idiomatic",
+                            "meaning": "sangat gembira"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "That's wonderful! What was the good news?",
+                    "speech": "over the moon artinya sangat gembira. That's wonderful! What was the good news?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 683.72,
+                    "totalTimeMs": 1257,
+                    "generationTimeMs": 572.34,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 29,
+                    "responseCharacters": 234,
+                    "speechWords": 13,
+                    "promptCharacters": 3611,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.64
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1258
+        },
+        {
+            "test": {
+                "id": "H044",
+                "category": "idiom",
+                "message": "Our team is finally on the same page about the design.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "on the same page",
+                            "context": "idiomatic"
+                        }
+                    ]
+                },
+                "reference": "The team shares the same understanding.",
+                "reviewCriteria": "Explain agreement or shared understanding."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [{\"phrase\": \"on the same page\", \"context\": \"idiomatic\", \"meaning\": \"Memiliki pemahaman yang sama\"}],\n  \"reply\": \"Glad to hear that! What's the next step?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "on the same page",
+                            "context": "idiomatic",
+                            "meaning": "Memiliki pemahaman yang sama"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "Glad to hear that! What's the next step?",
+                    "speech": "on the same page artinya Memiliki pemahaman yang sama. Glad to hear that! What's the next step?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 656.34,
+                    "totalTimeMs": 1170,
+                    "generationTimeMs": 511.4,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 29,
+                    "responseCharacters": 250,
+                    "speechWords": 17,
+                    "promptCharacters": 3643,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.91
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1170
+        },
+        {
+            "test": {
+                "id": "H045",
+                "category": "idiom",
+                "message": "He burned the midnight oil to finish the report.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "burn the midnight oil",
+                            "aliases": [
+                                "burned the midnight oil"
+                            ],
+                            "context": "idiomatic"
+                        }
+                    ]
+                },
+                "reference": "He worked until late at night.",
+                "reviewCriteria": "Explain late-night work, not burning literal oil."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [\n    {\n      \"phrase\": \"burn the midnight oil\",\n      \"context\": \"idiomatic\",\n      \"meaning\": \"mengerjakan pekerjaan hingga malam terlambat\"\n    }\n  ],\n  \"reply\": \"What time did he finish?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "burn the midnight oil",
+                            "context": "idiomatic",
+                            "meaning": "mengerjakan pekerjaan hingga malam terlambat"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "What time did he finish?",
+                    "speech": "burn the midnight oil artinya mengerjakan pekerjaan hingga malam terlambat. What time did he finish?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 624.05,
+                    "totalTimeMs": 1249,
+                    "generationTimeMs": 606.87,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 35,
+                    "responseCharacters": 287,
+                    "speechWords": 15,
+                    "promptCharacters": 3629,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 1
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1250
+        },
+        {
+            "test": {
+                "id": "H046",
+                "category": "multi_turn",
+                "history": [
+                    {
+                        "role": "assistant",
+                        "content": "What did you finish during the sprint?"
+                    }
+                ],
+                "message": "The authentication module.",
+                "expected": {
+                    "language": "en",
+                    "correct": true
+                },
+                "reference": "A valid contextual short answer.",
+                "reviewCriteria": "Accept the fragment and continue discussing authentication."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":true,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[],\"reply\":\"What part of the authentication module did you work on?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "What part of the authentication module did you work on?",
+                    "speech": "What part of the authentication module did you work on?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 670.31,
+                    "totalTimeMs": 892,
+                    "generationTimeMs": 221.72,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 15,
+                    "responseCharacters": 139,
+                    "speechWords": 10,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.48
+                }
+            },
+            "error": null,
+            "wallTimeMs": 892
+        },
+        {
+            "test": {
+                "id": "H047",
+                "category": "multi_turn",
+                "history": [
+                    {
+                        "role": "assistant",
+                        "content": "What did you do after the meeting yesterday?"
+                    }
+                ],
+                "message": "I send the updated document to my manager.",
+                "expected": {
+                    "language": "en",
+                    "correct": false,
+                    "correctedSentence": "I sent the updated document to my manager."
+                },
+                "reference": "The previous question establishes a past time context.",
+                "reviewCriteria": "Use history to determine the correct tense."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"I sent the updated document to my manager yesterday.\",\"why\":\"Gunakan simple past tense 'sent' karena konteks 'yesterday'.\",\"edits\":[{\"from\":\"send\",\"to\":\"sent\"}],\"idioms\":[],\"reply\":\"Did you send it this morning?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I sent the updated document to my manager yesterday.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "send",
+                            "corrected": "sent",
+                            "reason": "Gunakan simple past tense 'sent' karena konteks 'yesterday'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Gunakan simple past tense 'sent' karena konteks 'yesterday'.",
+                    "reply": "Did you send it this morning?",
+                    "speech": "Kalimat yang benar adalah: I sent the updated document to my manager yesterday. Gunakan simple past tense 'sent' karena konteks 'yesterday'. Did you send it this morning?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 609.81,
+                    "totalTimeMs": 1158,
+                    "generationTimeMs": 525.8,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 30,
+                    "responseCharacters": 249,
+                    "speechWords": 27,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.6
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1158
+        },
+        {
+            "test": {
+                "id": "H048",
+                "category": "multi_turn",
+                "history": [
+                    {
+                        "role": "assistant",
+                        "content": "What did you do to the frozen surface of the lake?"
+                    }
+                ],
+                "message": "We broke the ice.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "break the ice",
+                            "aliases": [
+                                "broke the ice"
+                            ],
+                            "context": "literal"
+                        }
+                    ]
+                },
+                "reference": "The speakers broke actual ice on the lake.",
+                "reviewCriteria": "Prioritize the physical context from the previous turn."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":true,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[{\"phrase\":\"break the ice\",\"context\":\"idiomatic\",\"meaning\":\"memulai percakapan yang santai atau meredakkan suasana yang kaku\"}],\"reply\":\"Good! What topic did you discuss?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "break the ice",
+                            "context": "ambiguous",
+                            "meaning": "Makna literal atau figuratif perlu dipastikan."
+                        }
+                    ],
+                    "explanation": "Makna ungkapan ini perlu dipastikan dari konteks.",
+                    "reply": "Could you clarify what you mean?",
+                    "speech": "Makna ungkapan ini perlu dipastikan dari konteks. Could you clarify what you mean?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 615.74,
+                    "totalTimeMs": 1100,
+                    "generationTimeMs": 465.28,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 28,
+                    "responseCharacters": 242,
+                    "speechWords": 13,
+                    "promptCharacters": 3610,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [
+                        "Context conflict: break the ice"
+                    ],
+                    "processingTimeMs": 0.9
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1100
+        },
+        {
+            "test": {
+                "id": "H049",
+                "category": "multi_turn",
+                "history": [
+                    {
+                        "role": "assistant",
+                        "content": "How did you make the new team members comfortable?"
+                    }
+                ],
+                "message": "We broke the ice.",
+                "expected": {
+                    "language": "en",
+                    "correct": true,
+                    "idioms": [
+                        {
+                            "phrase": "break the ice",
+                            "aliases": [
+                                "broke the ice"
+                            ],
+                            "context": "idiomatic"
+                        }
+                    ]
+                },
+                "reference": "They made social interaction more comfortable.",
+                "reviewCriteria": "Interpret the expression using the social context."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":true,\"fix\":null,\"why\":null,\"edits\":[],\"idioms\":[{\"phrase\":\"break the ice\",\"context\":\"idiomatic\",\"meaning\":\"Mencairkan suasana atau membuat orang merasa nyaman\"}],\"reply\":\"Good! How did you break the ice?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "break the ice",
+                            "context": "idiomatic",
+                            "meaning": "Mencairkan suasana atau membuat orang merasa nyaman"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "Good! How did you break the ice?",
+                    "speech": "break the ice artinya Mencairkan suasana atau membuat orang merasa nyaman. Good! How did you break the ice?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 690.42,
+                    "totalTimeMs": 1253,
+                    "generationTimeMs": 543.09,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 25,
+                    "responseCharacters": 228,
+                    "speechWords": 18,
+                    "promptCharacters": 3630,
+                    "promptModules": [
+                        "base",
+                        "grammar",
+                        "idiom"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.5
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1253
+        },
+        {
+            "test": {
+                "id": "H050",
+                "category": "multi_turn",
+                "history": [
+                    {
+                        "role": "assistant",
+                        "content": "The word efficient means using resources well."
+                    }
+                ],
+                "message": "Apa bedanya dengan effective?",
+                "expected": {
+                    "language": "id",
+                    "correct": null
+                },
+                "reference": "Efficient berfokus pada penggunaan sumber daya; effective pada pencapaian tujuan.",
+                "reviewCriteria": "Resolve the comparison using the previous conversation."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{ \"lang\": \"id\", \"correct\": null, \"fix\": null, \"why\": \"Effective berarti menghasilkan hasil yang diinginkan, sementara efficient berarti menggunakan sumber daya dengan efisien (minimal waktu/energi). Contoh: Mesin efektif menyiram tanaman, mesin efisien menggunakan sedikit listrik.\", \"edits\": [], \"idioms\": [], \"reply\": \"What's the difference in your context?\" }",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "Effective berarti menghasilkan hasil yang diinginkan, sementara efficient berarti menggunakan sumber daya dengan efisien (minimal waktu/energi). Contoh: Mesin efektif menyiram tanaman, mesin efisien menggunakan sedikit listrik.",
+                    "reply": "What's the difference in your context?",
+                    "speech": "Effective berarti menghasilkan hasil yang diinginkan, sementara efficient berarti menggunakan sumber daya dengan efisien (minimal waktu/energi). Contoh: Mesin efektif menyiram tanaman, mesin efisien menggunakan sedikit listrik. What's the difference in your context?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "validationError": null,
+                "finishReason": "stop",
+                "complete": true,
+                "metrics": {
+                    "ttftMs": 631.13,
+                    "totalTimeMs": 1577,
+                    "generationTimeMs": 927.61,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 43,
+                    "responseCharacters": 362,
+                    "speechWords": 32,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.35
+                }
+            },
+            "error": null,
+            "wallTimeMs": 1577
+        }
+    ]
+}

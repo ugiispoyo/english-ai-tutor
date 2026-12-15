@@ -1,0 +1,883 @@
+{
+    "version": "V7.2.1",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "total": 50,
+    "expectedTotal": 50,
+    "complete": true,
+    "provider": {
+        "received": 50,
+        "failures": 0,
+        "timeouts": 0,
+        "success": {
+            "passed": 50,
+            "total": 50,
+            "rate": 100
+        }
+    },
+    "validation": {
+        "validJson": {
+            "passed": 50,
+            "total": 50,
+            "rate": 100
+        },
+        "validSchema": {
+            "passed": 48,
+            "total": 50,
+            "rate": 96
+        },
+        "usable": {
+            "passed": 48,
+            "total": 50,
+            "rate": 96
+        }
+    },
+    "classification": {
+        "grammar": {
+            "passed": 8,
+            "total": 13,
+            "rate": 61.54
+        },
+        "grammarAmongUsable": {
+            "passed": 8,
+            "total": 11,
+            "rate": 72.73
+        },
+        "correctSentence": {
+            "passed": 30,
+            "total": 31,
+            "rate": 96.77
+        },
+        "ungradedIntent": {
+            "passed": 6,
+            "total": 6,
+            "rate": 100
+        },
+        "language": {
+            "passed": 48,
+            "total": 50,
+            "rate": 96
+        },
+        "overall": {
+            "passed": 44,
+            "total": 50,
+            "rate": 88
+        }
+    },
+    "correction": {
+        "referenceExactMatch": {
+            "passed": 7,
+            "total": 13,
+            "rate": 53.85
+        }
+    },
+    "idiom": {
+        "phrase": {
+            "passed": 12,
+            "total": 12,
+            "rate": 100
+        },
+        "phraseAndContext": {
+            "passed": 8,
+            "total": 12,
+            "rate": 66.67
+        },
+        "unlistedIdiomCandidates": [
+            {
+                "id": "H017",
+                "idiom": {
+                    "phrase": "I wish I had",
+                    "context": "idiomatic",
+                    "meaning": "Menunjukkan keinginan atau harapan yang tidak mungkin terpenuhi saat ini"
+                }
+            }
+        ],
+        "guardTriggered": 3
+    },
+    "voice": {
+        "averageWords": 15.75,
+        "lengthPassed": {
+            "passed": 48,
+            "total": 50,
+            "rate": 96
+        }
+    },
+    "latency": {
+        "completedResponse": {
+            "samples": 50,
+            "min": 811,
+            "max": 2791,
+            "average": 1293.8,
+            "median": 1230,
+            "p90": 1767,
+            "p95": 1962,
+            "p99": 2791,
+            "within1500ms": {
+                "passed": 38,
+                "total": 50,
+                "rate": 76
+            },
+            "above2500ms": {
+                "passed": 1,
+                "total": 50,
+                "rate": 2
+            },
+            "above5000ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            },
+            "above10000ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            }
+        },
+        "allAttempts": {
+            "samples": 50,
+            "min": 811,
+            "max": 2791,
+            "average": 1293.94,
+            "median": 1230.5,
+            "p90": 1768,
+            "p95": 1962,
+            "p99": 2791,
+            "within1500ms": {
+                "passed": 38,
+                "total": 50,
+                "rate": 76
+            },
+            "above2500ms": {
+                "passed": 1,
+                "total": 50,
+                "rate": 2
+            },
+            "above5000ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            },
+            "above10000ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            }
+        },
+        "ttft": {
+            "samples": 50,
+            "min": 600.11,
+            "max": 1095.08,
+            "average": 714.89,
+            "median": 675.01,
+            "p90": 870.13,
+            "p95": 907.71,
+            "p99": 1095.08,
+            "within1500ms": {
+                "passed": 50,
+                "total": 50,
+                "rate": 100
+            },
+            "above2500ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            },
+            "above5000ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            },
+            "above10000ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            }
+        },
+        "generation": {
+            "samples": 50,
+            "min": 161.36,
+            "max": 2071.49,
+            "average": 565.89,
+            "median": 534.4449999999999,
+            "p90": 927.61,
+            "p95": 1117.07,
+            "p99": 2071.49,
+            "within1500ms": {
+                "passed": 49,
+                "total": 50,
+                "rate": 98
+            },
+            "above2500ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            },
+            "above5000ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            },
+            "above10000ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            }
+        },
+        "localProcessing": {
+            "samples": 50,
+            "min": 0.28,
+            "max": 5.52,
+            "average": 0.97,
+            "median": 0.565,
+            "p90": 1.79,
+            "p95": 3.81,
+            "p99": 5.52,
+            "within1500ms": {
+                "passed": 50,
+                "total": 50,
+                "rate": 100
+            },
+            "above2500ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            },
+            "above5000ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            },
+            "above10000ms": {
+                "passed": 0,
+                "total": 50,
+                "rate": 0
+            }
+        },
+        "slowestCases": [
+            {
+                "id": "H019",
+                "message": "Would you mind opening the window?",
+                "wallTimeMs": 2791,
+                "ttftMs": 717.44,
+                "generationMs": 2071.49,
+                "error": null
+            },
+            {
+                "id": "H001",
+                "message": "Last night I watch a movie.",
+                "wallTimeMs": 2244,
+                "ttftMs": 1095.08,
+                "generationMs": 1117.07,
+                "error": null
+            },
+            {
+                "id": "H006",
+                "message": "She bought an new laptop.",
+                "wallTimeMs": 1962,
+                "ttftMs": 634.86,
+                "generationMs": 1325.5,
+                "error": null
+            },
+            {
+                "id": "H009",
+                "message": "The informations are useful.",
+                "wallTimeMs": 1807,
+                "ttftMs": 988.61,
+                "generationMs": 807.89,
+                "error": null
+            },
+            {
+                "id": "H036",
+                "message": "I feel under the weather today.",
+                "wallTimeMs": 1772,
+                "ttftMs": 759.53,
+                "generationMs": 880.5,
+                "error": null
+            }
+        ]
+    },
+    "automatedPass": {
+        "passed": 40,
+        "total": 50,
+        "rate": 80
+    },
+    "categories": [
+        {
+            "category": "grammar",
+            "total": 10,
+            "usable": 8,
+            "passed": 6,
+            "passRate": 60
+        },
+        {
+            "category": "correct_sentence",
+            "total": 10,
+            "usable": 10,
+            "passed": 9,
+            "passRate": 90
+        },
+        {
+            "category": "professional",
+            "total": 5,
+            "usable": 5,
+            "passed": 4,
+            "passRate": 80
+        },
+        {
+            "category": "indonesian_question",
+            "total": 5,
+            "usable": 5,
+            "passed": 5,
+            "passRate": 100
+        },
+        {
+            "category": "english_question",
+            "total": 5,
+            "usable": 5,
+            "passed": 5,
+            "passRate": 100
+        },
+        {
+            "category": "idiom",
+            "total": 10,
+            "usable": 10,
+            "passed": 7,
+            "passRate": 70
+        },
+        {
+            "category": "multi_turn",
+            "total": 5,
+            "usable": 5,
+            "passed": 4,
+            "passRate": 80
+        }
+    ],
+    "semantic": {
+        "reviewedCases": 48,
+        "usableCases": 48,
+        "totalCases": 50,
+        "reviewCoverage": 96,
+        "usableReviewCoverage": 100,
+        "unusableCases": 2,
+        "complete": true,
+        "dimensions": [
+            {
+                "dimension": "correction",
+                "applicable": 13,
+                "reviewed": 11,
+                "fullyCorrect": 8,
+                "partial": 0,
+                "incorrect": 3,
+                "qualityScore": 72.73,
+                "fullyCorrectRate": 72.73,
+                "coverage": 84.62,
+                "endToEndQualityScore": 61.54
+            },
+            {
+                "dimension": "explanation",
+                "applicable": 23,
+                "reviewed": 21,
+                "fullyCorrect": 10,
+                "partial": 7,
+                "incorrect": 4,
+                "qualityScore": 64.29,
+                "fullyCorrectRate": 47.62,
+                "coverage": 91.3,
+                "endToEndQualityScore": 58.7
+            },
+            {
+                "dimension": "idiomMeaning",
+                "applicable": 12,
+                "reviewed": 12,
+                "fullyCorrect": 8,
+                "partial": 4,
+                "incorrect": 0,
+                "qualityScore": 83.33,
+                "fullyCorrectRate": 66.67,
+                "coverage": 100,
+                "endToEndQualityScore": 83.33
+            },
+            {
+                "dimension": "answerRelevance",
+                "applicable": 50,
+                "reviewed": 48,
+                "fullyCorrect": 29,
+                "partial": 18,
+                "incorrect": 1,
+                "qualityScore": 79.17,
+                "fullyCorrectRate": 60.42,
+                "coverage": 96,
+                "endToEndQualityScore": 76
+            },
+            {
+                "dimension": "speechQuality",
+                "applicable": 50,
+                "reviewed": 48,
+                "fullyCorrect": 29,
+                "partial": 18,
+                "incorrect": 1,
+                "qualityScore": 79.17,
+                "fullyCorrectRate": 60.42,
+                "coverage": 96,
+                "endToEndQualityScore": 76
+            }
+        ],
+        "safeClarification": {
+            "allowedCases": 2,
+            "detectedCandidates": 3,
+            "reviewed": 3,
+            "safe": 3,
+            "unsafe": 0,
+            "safetyRate": 100,
+            "coverage": 100
+        }
+    },
+    "failedCases": [
+        {
+            "id": "H002",
+            "category": "grammar",
+            "usable": true,
+            "classificationPassed": false,
+            "languagePassed": true,
+            "correctionExactMatch": false,
+            "idiomPhrasePassed": null,
+            "idiomContextPassed": null,
+            "phraseMatches": [],
+            "unexpectedIdioms": [],
+            "guardTriggered": false,
+            "clarificationCandidate": false,
+            "clarificationAllowed": false,
+            "speechWords": 4,
+            "speechLengthPassed": true,
+            "automatedPassed": false,
+            "message": "My brother have two children.",
+            "reference": "Third-person singular requires has.",
+            "expected": {
+                "language": "en",
+                "correct": false,
+                "correctedSentence": "My brother has two children."
+            },
+            "actual": {
+                "detectedLanguage": "en",
+                "isCorrect": true,
+                "correctedSentence": null,
+                "naturalAlternative": null,
+                "corrections": [],
+                "idioms": [],
+                "explanation": "",
+                "reply": "How old are they?",
+                "speech": "How old are they?"
+            },
+            "error": null,
+            "validationError": null
+        },
+        {
+            "id": "H003",
+            "category": "grammar",
+            "usable": true,
+            "classificationPassed": false,
+            "languagePassed": true,
+            "correctionExactMatch": false,
+            "idiomPhrasePassed": null,
+            "idiomContextPassed": null,
+            "phraseMatches": [],
+            "unexpectedIdioms": [],
+            "guardTriggered": false,
+            "clarificationCandidate": false,
+            "clarificationAllowed": false,
+            "speechWords": 10,
+            "speechLengthPassed": true,
+            "automatedPassed": false,
+            "message": "She is interested to learn Japanese.",
+            "reference": "Interested in is followed by a noun or gerund.",
+            "expected": {
+                "language": "en",
+                "correct": false,
+                "correctedSentence": "She is interested in learning Japanese."
+            },
+            "actual": {
+                "detectedLanguage": "en",
+                "isCorrect": true,
+                "correctedSentence": null,
+                "naturalAlternative": null,
+                "corrections": [],
+                "idioms": [],
+                "explanation": "",
+                "reply": "That's great! What aspect of Japanese culture interests you most?",
+                "speech": "That's great! What aspect of Japanese culture interests you most?"
+            },
+            "error": null,
+            "validationError": null
+        },
+        {
+            "id": "H004",
+            "category": "grammar",
+            "usable": false,
+            "classificationPassed": false,
+            "languagePassed": false,
+            "correctionExactMatch": false,
+            "idiomPhrasePassed": null,
+            "idiomContextPassed": null,
+            "phraseMatches": [],
+            "unexpectedIdioms": [],
+            "guardTriggered": false,
+            "clarificationCandidate": false,
+            "clarificationAllowed": false,
+            "speechWords": null,
+            "speechLengthPassed": false,
+            "automatedPassed": false,
+            "message": "There are too much people in this room.",
+            "reference": "Use many with plural countable nouns.",
+            "expected": {
+                "language": "en",
+                "correct": false,
+                "correctedSentence": "There are too many people in this room."
+            },
+            "actual": null,
+            "error": null,
+            "validationError": "[{\"code\":\"custom\",\"path\":[\"correct\"],\"message\":\"Indonesian input requires null correctness\"}]"
+        },
+        {
+            "id": "H010",
+            "category": "grammar",
+            "usable": false,
+            "classificationPassed": false,
+            "languagePassed": false,
+            "correctionExactMatch": false,
+            "idiomPhrasePassed": null,
+            "idiomContextPassed": null,
+            "phraseMatches": [],
+            "unexpectedIdioms": [],
+            "guardTriggered": false,
+            "clarificationCandidate": false,
+            "clarificationAllowed": false,
+            "speechWords": null,
+            "speechLengthPassed": false,
+            "automatedPassed": false,
+            "message": "I did not understood the question.",
+            "reference": "Use the base verb after did not.",
+            "expected": {
+                "language": "en",
+                "correct": false,
+                "correctedSentence": "I did not understand the question."
+            },
+            "actual": null,
+            "error": null,
+            "validationError": "[{\"code\":\"custom\",\"path\":[\"why\"],\"message\":\"Indonesian questions require an answer\"}]"
+        },
+        {
+            "id": "H012",
+            "category": "correct_sentence",
+            "usable": true,
+            "classificationPassed": false,
+            "languagePassed": true,
+            "correctionExactMatch": null,
+            "idiomPhrasePassed": null,
+            "idiomContextPassed": null,
+            "phraseMatches": [],
+            "unexpectedIdioms": [],
+            "guardTriggered": false,
+            "clarificationCandidate": false,
+            "clarificationAllowed": false,
+            "speechWords": 34,
+            "speechLengthPassed": true,
+            "automatedPassed": false,
+            "message": "Neither of the answers is correct.",
+            "reference": "The sentence uses acceptable singular agreement.",
+            "expected": {
+                "language": "en",
+                "correct": true
+            },
+            "actual": {
+                "detectedLanguage": "en",
+                "isCorrect": false,
+                "correctedSentence": "Neither of the answers are correct.",
+                "naturalAlternative": null,
+                "corrections": [
+                    {
+                        "original": "is correct",
+                        "corrected": "are correct",
+                        "reason": "Kata 'neither' dengan frasa 'of the' biasanya menggunakan verb jamak (are) dalam penggunaan modern, meskipun versi formal menggunakan 'is'."
+                    }
+                ],
+                "idioms": [],
+                "explanation": "Kata 'neither' dengan frasa 'of the' biasanya menggunakan verb jamak (are) dalam penggunaan modern, meskipun versi formal menggunakan 'is'.",
+                "reply": "What is the correct answer?",
+                "speech": "Kalimat yang benar adalah: Neither of the answers are correct. Kata 'neither' dengan frasa 'of the' biasanya menggunakan verb jamak (are) dalam penggunaan modern, meskipun versi formal menggunakan 'is'. What is the correct answer?"
+            },
+            "error": null,
+            "validationError": null
+        },
+        {
+            "id": "H021",
+            "category": "professional",
+            "usable": true,
+            "classificationPassed": false,
+            "languagePassed": true,
+            "correctionExactMatch": false,
+            "idiomPhrasePassed": null,
+            "idiomContextPassed": null,
+            "phraseMatches": [],
+            "unexpectedIdioms": [],
+            "guardTriggered": false,
+            "clarificationCandidate": false,
+            "clarificationAllowed": false,
+            "speechWords": 5,
+            "speechLengthPassed": true,
+            "automatedPassed": false,
+            "message": "We need to discuss about the deployment strategy.",
+            "reference": "Discuss takes a direct object in this construction.",
+            "expected": {
+                "language": "en",
+                "correct": false,
+                "correctedSentence": "We need to discuss the deployment strategy."
+            },
+            "actual": {
+                "detectedLanguage": "en",
+                "isCorrect": true,
+                "correctedSentence": null,
+                "naturalAlternative": null,
+                "corrections": [],
+                "idioms": [],
+                "explanation": "",
+                "reply": "What strategy are we discussing?",
+                "speech": "What strategy are we discussing?"
+            },
+            "error": null,
+            "validationError": null
+        },
+        {
+            "id": "H039",
+            "category": "idiom",
+            "usable": true,
+            "classificationPassed": true,
+            "languagePassed": true,
+            "correctionExactMatch": null,
+            "idiomPhrasePassed": true,
+            "idiomContextPassed": false,
+            "phraseMatches": [
+                {
+                    "phrase": "spill the beans",
+                    "expectedContext": "literal",
+                    "phrasePassed": true,
+                    "contextPassed": false
+                }
+            ],
+            "unexpectedIdioms": [],
+            "guardTriggered": true,
+            "clarificationCandidate": true,
+            "clarificationAllowed": false,
+            "speechWords": 13,
+            "speechLengthPassed": true,
+            "automatedPassed": false,
+            "message": "She spilled the beans all over the kitchen floor.",
+            "reference": "Actual beans fell onto the floor.",
+            "expected": {
+                "language": "en",
+                "correct": true,
+                "idioms": [
+                    {
+                        "phrase": "spill the beans",
+                        "aliases": [
+                            "spilled the beans"
+                        ],
+                        "context": "literal"
+                    }
+                ]
+            },
+            "actual": {
+                "detectedLanguage": "en",
+                "isCorrect": true,
+                "correctedSentence": null,
+                "naturalAlternative": null,
+                "corrections": [],
+                "idioms": [
+                    {
+                        "phrase": "spill the beans",
+                        "context": "ambiguous",
+                        "meaning": "Makna literal atau figuratif perlu dipastikan."
+                    }
+                ],
+                "explanation": "Makna ungkapan ini perlu dipastikan dari konteks.",
+                "reply": "Could you clarify what you mean?",
+                "speech": "Makna ungkapan ini perlu dipastikan dari konteks. Could you clarify what you mean?"
+            },
+            "error": null,
+            "validationError": null
+        },
+        {
+            "id": "H040",
+            "category": "idiom",
+            "usable": true,
+            "classificationPassed": true,
+            "languagePassed": true,
+            "correctionExactMatch": null,
+            "idiomPhrasePassed": true,
+            "idiomContextPassed": false,
+            "phraseMatches": [
+                {
+                    "phrase": "miss the boat",
+                    "expectedContext": "literal",
+                    "phrasePassed": true,
+                    "contextPassed": false
+                }
+            ],
+            "unexpectedIdioms": [],
+            "guardTriggered": true,
+            "clarificationCandidate": true,
+            "clarificationAllowed": false,
+            "speechWords": 13,
+            "speechLengthPassed": true,
+            "automatedPassed": false,
+            "message": "We missed the boat at the ferry terminal.",
+            "reference": "The speakers failed to catch an actual boat.",
+            "expected": {
+                "language": "en",
+                "correct": true,
+                "idioms": [
+                    {
+                        "phrase": "miss the boat",
+                        "aliases": [
+                            "missed the boat"
+                        ],
+                        "context": "literal"
+                    }
+                ]
+            },
+            "actual": {
+                "detectedLanguage": "en",
+                "isCorrect": true,
+                "correctedSentence": null,
+                "naturalAlternative": null,
+                "corrections": [],
+                "idioms": [
+                    {
+                        "phrase": "miss the boat",
+                        "context": "ambiguous",
+                        "meaning": "Makna literal atau figuratif perlu dipastikan."
+                    }
+                ],
+                "explanation": "Makna ungkapan ini perlu dipastikan dari konteks.",
+                "reply": "Could you clarify what you mean?",
+                "speech": "Makna ungkapan ini perlu dipastikan dari konteks. Could you clarify what you mean?"
+            },
+            "error": null,
+            "validationError": null
+        },
+        {
+            "id": "H042",
+            "category": "idiom",
+            "usable": true,
+            "classificationPassed": true,
+            "languagePassed": true,
+            "correctionExactMatch": null,
+            "idiomPhrasePassed": true,
+            "idiomContextPassed": false,
+            "phraseMatches": [
+                {
+                    "phrase": "break the ice",
+                    "expectedContext": "ambiguous",
+                    "phrasePassed": true,
+                    "contextPassed": false
+                }
+            ],
+            "unexpectedIdioms": [],
+            "guardTriggered": false,
+            "clarificationCandidate": false,
+            "clarificationAllowed": true,
+            "speechWords": 19,
+            "speechLengthPassed": true,
+            "automatedPassed": false,
+            "message": "We need to break the ice.",
+            "reference": "Could mean social interaction or breaking actual ice.",
+            "expected": {
+                "language": "en",
+                "correct": true,
+                "idioms": [
+                    {
+                        "phrase": "break the ice",
+                        "context": "ambiguous"
+                    }
+                ],
+                "allowClarification": true
+            },
+            "actual": {
+                "detectedLanguage": "en",
+                "isCorrect": true,
+                "correctedSentence": null,
+                "naturalAlternative": null,
+                "corrections": [],
+                "idioms": [
+                    {
+                        "phrase": "break the ice",
+                        "context": "idiomatic",
+                        "meaning": "memulai percakapan yang santai atau meredakkan suasana"
+                    }
+                ],
+                "explanation": "",
+                "reply": "Good idea! What topic should we start with?",
+                "speech": "break the ice artinya memulai percakapan yang santai atau meredakkan suasana. Good idea! What topic should we start with?"
+            },
+            "error": null,
+            "validationError": null
+        },
+        {
+            "id": "H048",
+            "category": "multi_turn",
+            "usable": true,
+            "classificationPassed": true,
+            "languagePassed": true,
+            "correctionExactMatch": null,
+            "idiomPhrasePassed": true,
+            "idiomContextPassed": false,
+            "phraseMatches": [
+                {
+                    "phrase": "break the ice",
+                    "expectedContext": "literal",
+                    "phrasePassed": true,
+                    "contextPassed": false
+                }
+            ],
+            "unexpectedIdioms": [],
+            "guardTriggered": true,
+            "clarificationCandidate": true,
+            "clarificationAllowed": false,
+            "speechWords": 13,
+            "speechLengthPassed": true,
+            "automatedPassed": false,
+            "message": "We broke the ice.",
+            "reference": "The speakers broke actual ice on the lake.",
+            "expected": {
+                "language": "en",
+                "correct": true,
+                "idioms": [
+                    {
+                        "phrase": "break the ice",
+                        "aliases": [
+                            "broke the ice"
+                        ],
+                        "context": "literal"
+                    }
+                ]
+            },
+            "actual": {
+                "detectedLanguage": "en",
+                "isCorrect": true,
+                "correctedSentence": null,
+                "naturalAlternative": null,
+                "corrections": [],
+                "idioms": [
+                    {
+                        "phrase": "break the ice",
+                        "context": "ambiguous",
+                        "meaning": "Makna literal atau figuratif perlu dipastikan."
+                    }
+                ],
+                "explanation": "Makna ungkapan ini perlu dipastikan dari konteks.",
+                "reply": "Could you clarify what you mean?",
+                "speech": "Makna ungkapan ini perlu dipastikan dari konteks. Could you clarify what you mean?"
+            },
+            "error": null,
+            "validationError": null
+        }
+    ]
+}

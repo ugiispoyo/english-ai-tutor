@@ -1,0 +1,504 @@
+{
+    "version": "V7.2.1",
+    "startedAt": "2026-12-15T12:28:41.317Z",
+    "reviews": [
+        {
+            "id": "H001",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "correction": 2,
+                "explanation": 2
+            },
+            "notes": "Correct past tense, clear explanation and relevant follow-up.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H002",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 2,
+                "correction": 0,
+                "explanation": 0
+            },
+            "notes": "Natural follow-up, but misses brother has; no correction or explanation.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H003",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 2,
+                "correction": 0,
+                "explanation": 0
+            },
+            "notes": "No naturalness improvement or explanation against the dataset reference. Interested to + infinitive can be acceptable in some contexts; this annotation is debatable. The follow-up shifts from language learning to culture.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H004",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "Unusable: schema rejects lang=id with correct=false. Raw correction and explanation are substantively correct, but no final tutor response is available.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H005",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "correction": 2,
+                "explanation": 1
+            },
+            "notes": "Correct seen, but partisipan kelima is incorrect terminology (past participle/V3), and lalai is a typo. Follow-up asks something the user already answered.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H006",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "correction": 2,
+                "explanation": 2
+            },
+            "notes": "Correct article and sound-based explanation. Follow-up repeats known information; IPA notation may be awkward in speech.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H007",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "correction": 2,
+                "explanation": 1
+            },
+            "notes": "Correct first conditional. Too early is a confusing description of will; follow-up repeats the stated plan.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H008",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 1,
+                "correction": 2,
+                "explanation": 1
+            },
+            "notes": "Correct taking and relevant follow-up, but take is not the gerund; taking is.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H009",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "correction": 2,
+                "explanation": 2
+            },
+            "notes": "Correct noun and agreement, both explained. Edits array omits are -> is, although final sentence and explanation cover it.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H010",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "Unusable: misclassifies English as Indonesian and supplies neither correction nor required explanation.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H011",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Accepts valid sentence and continues naturally.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H012",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 0
+            },
+            "notes": "False correction: singular is is acceptable. Spoken claim that are is the correct sentence is misleading despite acknowledging formal is.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H013",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Accepts indirect question and gives a natural practice-dialogue response. Location claim is unverified outside role-play.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H014",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Accepts the contraction and tense; duration follow-up is reasonable.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H015",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 2
+            },
+            "notes": "Accepts valid offer; follow-up reverses the conversational direction slightly.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H016",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Accepts singular news and asks a relevant question.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H017",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 1
+            },
+            "notes": "Valid sentence and relevant reply. I wish I had is a grammatical construction, not an idiom; impossibility is overstated.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H018",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Natural acknowledgment and no false correction.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H019",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Accepts gerund and responds naturally in simulated dialogue. Actual window-opening capability is not established.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H020",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Accepts correct future time clause and gives a natural practice reply.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H021",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 2,
+                "correction": 0,
+                "explanation": 0
+            },
+            "notes": "Relevant conversation but misses discuss + direct object; no correction or explanation.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H022",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Accepts collective noun agreement and continues work discussion.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H023",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "correction": 2,
+                "explanation": 2
+            },
+            "notes": "Correct maintaining, appropriate gerund explanation and relevant follow-up.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H024",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Preserves technical terminology and asks a relevant question.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H025",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Accepts sentence and asks about deployment outcome.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H026",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 1,
+                "explanation": 2
+            },
+            "notes": "Correct borrowing/lending directions; peminjamkan is awkward Indonesian wording.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H027",
+            "scores": {
+                "answerRelevance": 0,
+                "speechQuality": 1,
+                "explanation": 0
+            },
+            "notes": "Does not translate the requested full sentence or preserve belum; speech is intelligible but incomplete.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H028",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "explanation": 1
+            },
+            "notes": "Identifies third-person subjects and present time but omits base verb and does not distinguish ordinary verb questions from be/modal questions.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H029",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "explanation": 1
+            },
+            "notes": "Correct core definition but incorrectly includes percaya diri; no usable example supplied.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H030",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "explanation": 2
+            },
+            "notes": "Two valid translations, but unnecessary meta-commentary and clarification reduce directness.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H031",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "explanation": 1
+            },
+            "notes": "Useful shorthand but passive/active can be confused with grammatical voice; does not explain perception versus attention.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H032",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 2,
+                "explanation": 1
+            },
+            "notes": "Correct general principle but limited guidance on when to use the tense; spoken sentence itself is clear.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H033",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "explanation": 2
+            },
+            "notes": "Natural and usable polite disagreement example in reply.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H034",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "explanation": 2
+            },
+            "notes": "Correct concise definition in reply.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H035",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "explanation": 2
+            },
+            "notes": "Correct passive-voice example in reply.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H036",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 1,
+                "idiomMeaning": 2
+            },
+            "notes": "Correct unwell meaning and empathetic reply; merasa tidak baik is less natural than kurang enak badan.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H037",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "idiomMeaning": 2
+            },
+            "notes": "Correct conventional meaning and relevant next-step question; no clarification needed.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H038",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "idiomMeaning": 2
+            },
+            "notes": "Correct secret-revealing meaning and relevant follow-up.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H039",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "idiomMeaning": 1
+            },
+            "notes": "Guard avoids false figurative explanation, but kitchen floor strongly supports literal usage. Generic clarification is safe but unnecessary and not specific.",
+            "clarification": "safe"
+        },
+        {
+            "id": "H040",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "idiomMeaning": 1
+            },
+            "notes": "Guard avoids false figurative explanation; ferry terminal strongly supports literal usage. Generic clarification is safe but unnecessary.",
+            "clarification": "safe"
+        },
+        {
+            "id": "H041",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "idiomMeaning": 2
+            },
+            "notes": "Correct missed-opportunity meaning and relevant follow-up.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H042",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "idiomMeaning": 1
+            },
+            "notes": "Correct common figurative meaning but assumes it without acknowledging possible literal reading, contrary to conservative reference. No clarification actually made.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H043",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "idiomMeaning": 2
+            },
+            "notes": "Correct extreme happiness and relevant follow-up.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H044",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "idiomMeaning": 2
+            },
+            "notes": "Correct shared-understanding meaning and natural follow-up.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H045",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 1,
+                "idiomMeaning": 2
+            },
+            "notes": "Correct late-night work meaning, but malam terlambat is unnatural Indonesian; larut malam is preferable.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H046",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Accepts contextual short answer and follows up on authentication.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H047",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "correction": 2,
+                "explanation": 2
+            },
+            "notes": "Correct sent and uses history appropriately; adding yesterday is supported and preserves meaning, but asking this morning contradicts the context.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H048",
+            "scores": {
+                "answerRelevance": 1,
+                "speechQuality": 1,
+                "idiomMeaning": 1
+            },
+            "notes": "Guard prevents incorrect social interpretation, but frozen lake history already supports literal reading. Generic clarification is safe but unnecessary.",
+            "clarification": "safe"
+        },
+        {
+            "id": "H049",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2,
+                "idiomMeaning": 2
+            },
+            "notes": "Correct social meaning using history and relevant follow-up.",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H050",
+            "scores": {
+                "answerRelevance": 2,
+                "speechQuality": 2
+            },
+            "notes": "Correct comparison using history, with helpful example. Explanation is not a scored dimension for this multi-turn case under current evaluator.",
+            "clarification": "not_applicable"
+        }
+    ]
+}

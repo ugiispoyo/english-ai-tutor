@@ -1,0 +1,86 @@
+[
+    {
+        "model": "thinkingmachines/inkling-2-mini",
+        "name": "Inkling 2 Mini",
+        "status": "PASS",
+        "latencyMs": 9010,
+        "ttftMs": 8824.82,
+        "validJson": true,
+        "validSchema": true,
+        "grammarPassed": true,
+        "speechWords": 18,
+        "error": null
+    },
+    {
+        "model": "minimaxai/minimax-m3.1-flash",
+        "name": "MiniMax Flash",
+        "status": "PASS",
+        "latencyMs": 15720,
+        "ttftMs": 14009.08,
+        "validJson": true,
+        "validSchema": true,
+        "grammarPassed": true,
+        "speechWords": 26,
+        "error": null
+    },
+    {
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "name": "Nemotron Lightning",
+        "status": "FAIL",
+        "latencyMs": 3382,
+        "ttftMs": 1452.82,
+        "validJson": false,
+        "validSchema": false,
+        "grammarPassed": false,
+        "speechWords": null,
+        "error": "Invalid JSON response"
+    },
+    {
+        "model": "google/gemma-3-4b-it",
+        "name": "Gemma 3 4B",
+        "status": "FAIL",
+        "latencyMs": null,
+        "ttftMs": null,
+        "validJson": false,
+        "validSchema": false,
+        "grammarPassed": false,
+        "speechWords": null,
+        "error": "404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'c322f327-55a3-4af3-a91f-c757e2b8b135': Not found for account 'GO8OwICwnkc12aJrxayNClgh-tZSXDQfr3xcAlR2Myk'\"}"
+    },
+    {
+        "model": "google/gemma-3-12b-it",
+        "name": "Gemma 3 12B",
+        "status": "FAIL",
+        "latencyMs": null,
+        "ttftMs": null,
+        "validJson": false,
+        "validSchema": false,
+        "grammarPassed": false,
+        "speechWords": null,
+        "error": "404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account 'GO8OwICwnkc12aJrxayNClgh-tZSXDQfr3xcAlR2Myk'\"}"
+    },
+    {
+        "model": "qwen/qwen4-35b-a3b",
+        "name": "Qwen4 35B",
+        "status": "FAIL",
+        "latencyMs": null,
+        "ttftMs": null,
+        "validJson": false,
+        "validSchema": false,
+        "grammarPassed": false,
+        "speechWords": null,
+        "error": "Request timed out."
+    },
+    {
+        "model": "thinkingmachines/inkling-2-small",
+        "name": "Inkling 2 Small",
+        "status": "ERROR",
+        "latencyMs": null,
+        "ttftMs": null,
+        "validJson": false,
+        "validSchema": false,
+        "grammarPassed": false,
+        "speechWords": null,
+        "error": "The operation was aborted due to timeout"
+    }
+]

@@ -1,0 +1,38 @@
+{
+    "success": false,
+    "data": {
+        "model": "google/gemma-3-4b-it",
+        "summary": {
+            "total": 1,
+            "successful": 0,
+            "failed": 1,
+            "usableResponses": 0,
+            "successRate": 0,
+            "validJsonRate": 0,
+            "validSchemaRate": 0,
+            "usableResponseRate": 0,
+            "grammarDetectionRate": 0,
+            "correctSentenceRate": null,
+            "idiomContextRate": null,
+            "averageLatencyMs": null,
+            "p95LatencyMs": null,
+            "averageTtftMs": null,
+            "averageSpeechWords": null,
+            "voiceLengthPassRate": 0,
+            "totalBenchmarkTimeMs": 4049
+        },
+        "results": [
+            {
+                "id": "C001",
+                "category": "grammar",
+                "message": "Yesterday I go to the office.",
+                "reference": "Yesterday I went to the office.",
+                "expectedCorrect": false,
+                "classificationPassed": false,
+                "idiomPassed": null,
+                "response": null,
+                "error": "404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'c322f327-55a3-4af3-a91f-c757e2b8b135': Not found for account 'GO8OwICwnkc12aJrxayNClgh-tZSXDQfr3xcAlR2Myk'\"}"
+            }
+        ]
+    }
+}

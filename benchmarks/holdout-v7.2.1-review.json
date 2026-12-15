@@ -1,0 +1,504 @@
+{
+    "version": "V7.2.1",
+    "startedAt": "2026-12-15T12:28:41.317Z",
+    "reviews": [
+        {
+            "id": "H001",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H002",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H003",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H004",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H005",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H006",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H007",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H008",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H009",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H010",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H011",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H012",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H013",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H014",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H015",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H016",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H017",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H018",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H019",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H020",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H021",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H022",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H023",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H024",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H025",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H026",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H027",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H028",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H029",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H030",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H031",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H032",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H033",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H034",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H035",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H036",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H037",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": null
+        },
+        {
+            "id": "H038",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H039",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": null
+        },
+        {
+            "id": "H040",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": null
+        },
+        {
+            "id": "H041",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H042",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": null
+        },
+        {
+            "id": "H043",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H044",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H045",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H046",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H047",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "correction": null,
+                "explanation": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H048",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": null
+        },
+        {
+            "id": "H049",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null,
+                "idiomMeaning": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        },
+        {
+            "id": "H050",
+            "scores": {
+                "answerRelevance": null,
+                "speechQuality": null
+            },
+            "notes": "",
+            "clarification": "not_applicable"
+        }
+    ]
+}

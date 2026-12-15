@@ -1,0 +1,38 @@
+{
+    "success": false,
+    "data": {
+        "model": "qwen/qwen4-35b-a3b",
+        "summary": {
+            "total": 1,
+            "successful": 0,
+            "failed": 1,
+            "usableResponses": 0,
+            "successRate": 0,
+            "validJsonRate": 0,
+            "validSchemaRate": 0,
+            "usableResponseRate": 0,
+            "grammarDetectionRate": 0,
+            "correctSentenceRate": null,
+            "idiomContextRate": null,
+            "averageLatencyMs": null,
+            "p95LatencyMs": null,
+            "averageTtftMs": null,
+            "averageSpeechWords": null,
+            "voiceLengthPassRate": 0,
+            "totalBenchmarkTimeMs": 30003
+        },
+        "results": [
+            {
+                "id": "C001",
+                "category": "grammar",
+                "message": "Yesterday I go to the office.",
+                "reference": "Yesterday I went to the office.",
+                "expectedCorrect": false,
+                "classificationPassed": false,
+                "idiomPassed": null,
+                "response": null,
+                "error": "Request timed out."
+            }
+        ]
+    }
+}

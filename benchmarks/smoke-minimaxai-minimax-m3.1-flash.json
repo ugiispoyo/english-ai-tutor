@@ -1,0 +1,74 @@
+{
+    "success": true,
+    "data": {
+        "model": "minimaxai/minimax-m3.1-flash",
+        "summary": {
+            "total": 1,
+            "successful": 1,
+            "failed": 0,
+            "usableResponses": 1,
+            "successRate": 100,
+            "validJsonRate": 100,
+            "validSchemaRate": 100,
+            "usableResponseRate": 100,
+            "grammarDetectionRate": 100,
+            "correctSentenceRate": null,
+            "idiomContextRate": null,
+            "averageLatencyMs": 15720,
+            "p95LatencyMs": 15720,
+            "averageTtftMs": 14009.08,
+            "averageSpeechWords": 26,
+            "voiceLengthPassRate": 100,
+            "totalBenchmarkTimeMs": 15724
+        },
+        "results": [
+            {
+                "id": "C001",
+                "category": "grammar",
+                "message": "Yesterday I go to the office.",
+                "reference": "Yesterday I went to the office.",
+                "expectedCorrect": false,
+                "classificationPassed": true,
+                "idiomPassed": null,
+                "response": {
+                    "model": "minimaxai/minimax-m3.1-flash",
+                    "raw": "{\"detectedLanguage\":\"en\",\"isCorrect\":false,\"correctedSentence\":\"Yesterday I went to the office.\",\"naturalAlternative\":null,\"corrections\":[{\"original\":\"Yesterday I go to the office.\",\"corrected\":\"Yesterday I went to the office.\",\"reason\":\"Kata “yesterday” menunjukkan waktu lampau, sehingga digunakan past simple “went”, bukan present simple “go”.\"}],\"idioms\":[],\"explanation\":\"Kalimat tersebut menggunakan tense yang tidak sesuai dengan kata “yesterday”.\",\"reply\":\"Yesterday I went to the office. What was your main task at the office yesterday?\",\"speech\":\"Yesterday I went to the office. Kalimat ini menggunakan tense yang salah karena “yesterday” menunjukkan waktu lampau. What was your main task at the office yesterday?\"}",
+                    "data": {
+                        "detectedLanguage": "en",
+                        "isCorrect": false,
+                        "correctedSentence": "Yesterday I went to the office.",
+                        "naturalAlternative": null,
+                        "corrections": [
+                            {
+                                "original": "Yesterday I go to the office.",
+                                "corrected": "Yesterday I went to the office.",
+                                "reason": "Kata “yesterday” menunjukkan waktu lampau, sehingga digunakan past simple “went”, bukan present simple “go”."
+                            }
+                        ],
+                        "idioms": [],
+                        "explanation": "Kalimat tersebut menggunakan tense yang tidak sesuai dengan kata “yesterday”.",
+                        "reply": "Yesterday I went to the office. What was your main task at the office yesterday?",
+                        "speech": "Yesterday I went to the office. Kalimat ini menggunakan tense yang salah karena “yesterday” menunjukkan waktu lampau. What was your main task at the office yesterday?"
+                    },
+                    "validJson": true,
+                    "validSchema": true,
+                    "validationError": null,
+                    "finishReason": "stop",
+                    "complete": true,
+                    "metrics": {
+                        "ttftMs": 14009.08,
+                        "totalTimeMs": 15720,
+                        "generationTimeMs": 1709.02,
+                        "inputTokens": null,
+                        "outputTokens": null,
+                        "tokensPerSecond": null,
+                        "chunks": 31,
+                        "responseCharacters": 725,
+                        "speechWords": 26
+                    }
+                },
+                "error": null
+            }
+        ]
+    }
+}

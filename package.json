@@ -1,0 +1,44 @@
+{
+  "name": "english-ai-tutor",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "tsx --test src/modules/idiom/__test__/*.test.ts src/modules/conversation/__test__/*.test.ts src/modules/benchmark/holdout/__test__/*.test.ts",
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
+    "check": "npm run typecheck && npm run lint",
+    "benchmark:smoke": "node scripts/conversation-smoke.mjs",
+    "benchmark:evaluate": "node scripts/conversation-evaluate.mjs",
+    "benchmark:holdout": "tsx --env-file=.env scripts/holdout-run.ts",
+    "benchmark:review": "tsx scripts/holdout-review.ts",
+    "typecheck:holdout": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --esModuleInterop scripts/holdout-run.ts scripts/holdout-review.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.9",
+    "openai": "^7.74.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
