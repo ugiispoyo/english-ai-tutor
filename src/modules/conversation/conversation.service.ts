@@ -42,7 +42,8 @@ interface ParsedResponse {
 }
 
 export class ConversationService {
-  async generate(input: ConversationInput): Promise<ConversationResult> {
+  async generate(input: ConversationInput, signal?: AbortSignal): Promise<ConversationResult> {
+    signal?.throwIfAborted();
     const config = conversationModels.find((item) => item.id === input.model);
 
     if (!config) {
@@ -81,33 +82,37 @@ export class ConversationService {
             },
           };
 
-    const stream = await nvidiaClient.chat.completions.create({
-      model: config.id,
+    const stream = await nvidiaClient.chat.completions.create(
+      {
+        model: config.id,
 
-      messages: [
-        {
-          role: 'system',
-          content: prompt.prompt,
+        messages: [
+          {
+            role: 'system',
+            content: prompt.prompt,
+          },
+          ...(input.history ?? []),
+          {
+            role: 'user',
+            content: input.message,
+          },
+        ],
+
+        temperature: 0,
+        max_tokens: 512,
+        stream: true,
+
+        response_format: {
+          type: 'json_object',
         },
-        ...(input.history ?? []),
-        {
-          role: 'user',
-          content: input.message,
-        },
-      ],
 
-      temperature: 0,
-      max_tokens: 512,
-      stream: true,
-
-      response_format: {
-        type: 'json_object',
+        ...providerOptions,
       },
-
-      ...providerOptions,
-    });
+      signal ? { signal } : undefined,
+    );
 
     for await (const chunk of stream) {
+      signal?.throwIfAborted();
       const choice = chunk.choices?.[0];
 
       if (choice?.finish_reason) {
@@ -133,6 +138,7 @@ export class ConversationService {
         outputTokens = chunk.usage.completion_tokens;
       }
     }
+    signal?.throwIfAborted();
 
     const inferenceCompletedAt = performance.now();
 

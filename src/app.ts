@@ -4,6 +4,7 @@ import { healthRoutes } from './routes/health.route.js';
 import { translationRoutes } from './modules/translation/translation.route.js';
 import { benchmarkRoutes } from './modules/benchmark/benchmark.route.js';
 import { idiomRoutes } from './modules/idiom/idiom.route.js';
+import { tutorRoutes } from './modules/tutor/tutor.route.js';
 
 export async function buildApp() {
   const app = Fastify({
@@ -53,6 +54,10 @@ export async function buildApp() {
   });
 
   await app.register(idiomRoutes, {
+    prefix: '/api/v1',
+  });
+
+  await app.register(tutorRoutes, {
     prefix: '/api/v1',
   });
 
