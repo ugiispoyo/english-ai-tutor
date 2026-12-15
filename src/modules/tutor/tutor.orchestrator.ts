@@ -14,6 +14,8 @@ import { executeWithDeadline } from './tutor.deadline.js';
 
 import { TutorCancelledError, TutorDeadlineError } from './tutor.errors.js';
 
+import { languageDetector } from '../language/language.detector.js';
+
 import type {
   TutorApiResponse,
   TutorExecutionInput,
@@ -39,6 +41,10 @@ export class TutorOrchestrator {
 
     const intent = tutorIntentDetector.detect(body.message);
 
+    const languageDetection = TUTOR_CONFIG.LANGUAGE_CONSISTENCY_ENABLED
+      ? languageDetector.detect(body.message)
+      : undefined;
+
     let inferenceAttempts = 0;
 
     try {
@@ -55,6 +61,7 @@ export class TutorOrchestrator {
               history: body.history,
             },
             inferenceSignal,
+            languageDetection,
           );
         },
         this.deadlineMs,
@@ -68,6 +75,48 @@ export class TutorOrchestrator {
       const reason = this.getInvalidReason(result);
 
       if (reason !== null || result.data === null) {
+        if (process.env.TUTOR_DEBUG_VALIDATION === 'true') {
+          console.warn(
+            JSON.stringify(
+              {
+                event: 'tutor.validation_diagnostics',
+
+                requestId,
+
+                fallbackReason: reason ?? 'INVALID_SCHEMA',
+
+                languageDetection: languageDetection
+                  ? {
+                      language: languageDetection.language,
+
+                      confidence: languageDetection.confidence,
+
+                      confidenceLevel: languageDetection.confidenceLevel,
+
+                      scores: languageDetection.scores,
+                    }
+                  : null,
+
+                validJson: result.validJson,
+
+                validSchema: result.validSchema,
+
+                complete: result.complete,
+
+                finishReason: result.finishReason,
+
+                validationError: result.validationError,
+
+                normalizedFields: result.metrics.normalizedFields,
+
+                raw: result.raw,
+              },
+              null,
+              4,
+            ),
+          );
+        }
+
         return this.createFallback(
           input,
           intent,

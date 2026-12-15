@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "tsx --env-file=.env --test src/modules/idiom/__test__/*.test.ts src/modules/conversation/__test__/*.test.ts src/modules/benchmark/holdout/__test__/*.test.ts src/modules/tutor/__test__/*.test.ts",
+    "test": "tsx --env-file=.env --test src/modules/idiom/__test__/*.test.ts src/modules/conversation/__test__/*.test.ts src/modules/benchmark/holdout/__test__/*.test.ts src/modules/tutor/__test__/*.test.ts src/modules/language/__test__/*.test.ts",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
@@ -19,7 +19,9 @@
     "benchmark:holdout": "tsx --env-file=.env scripts/holdout-run.ts",
     "benchmark:review": "tsx scripts/holdout-review.ts",
     "typecheck:holdout": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --esModuleInterop scripts/holdout-run.ts scripts/holdout-review.ts",
-    "test:tutor": "tsx --env-file=.env --test src/modules/tutor/__test__/*.test.ts"
+    "test:tutor": "tsx --env-file=.env --test src/modules/tutor/__test__/*.test.ts",
+    "benchmark:language": "tsx scripts/language-benchmark.ts",
+    "test:language": "tsx --test src/modules/language/__test__/*.test.ts"
   },
   "keywords": [],
   "author": "",

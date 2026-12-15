@@ -3,6 +3,8 @@ import type { ConversationModelId } from '../conversation/conversation.models.js
 export const TUTOR_CONFIG = {
   ENGINE_VERSION: 'V7.2.1',
 
+  LANGUAGE_CONSISTENCY_ENABLED: true,
+
   MODEL: 'nvidia/nemotron-3.5-lightning-30b-a3b' satisfies ConversationModelId,
 
   DEFAULT_MODE: 'bilingual',

@@ -451,3 +451,27 @@ test('uses English fallback in English mode', async () => {
 
   assert.equal(result.meta.fallback, true);
 });
+
+test('passes language detection according to configuration', async () => {
+  let calls = 0;
+
+  const engine: TutorInferenceEngine = {
+    async generate(_input, _signal, detection) {
+      calls++;
+
+      if (TUTOR_CONFIG.LANGUAGE_CONSISTENCY_ENABLED) {
+        assert.equal(detection?.language, 'en');
+      } else {
+        assert.equal(detection, undefined);
+      }
+
+      return makeResult();
+    },
+  };
+
+  const orchestrator = new TutorOrchestrator(engine);
+
+  await orchestrator.execute(makeInput('I did not understand the question.'));
+
+  assert.equal(calls, 1);
+});

@@ -1,0 +1,5123 @@
+{
+    "summary": {
+        "total": 100,
+        "passed": 99,
+        "failed": 1,
+        "accuracy": 99,
+        "macroF1": 98.95,
+        "highConfidence": {
+            "total": 62,
+            "correct": 62,
+            "incorrect": 0,
+            "accuracy": 100,
+            "coverage": 62
+        },
+        "latency": {
+            "averageMs": 0.0241,
+            "p50Ms": 0.0047,
+            "p95Ms": 0.0159,
+            "maxMs": 0.8856
+        }
+    },
+    "perLanguage": [
+        {
+            "language": "en",
+            "support": 30,
+            "truePositive": 30,
+            "falsePositive": 1,
+            "falseNegative": 0,
+            "precision": 96.77,
+            "recall": 100,
+            "f1Score": 98.36
+        },
+        {
+            "language": "id",
+            "support": 35,
+            "truePositive": 35,
+            "falsePositive": 0,
+            "falseNegative": 0,
+            "precision": 100,
+            "recall": 100,
+            "f1Score": 100
+        },
+        {
+            "language": "mixed",
+            "support": 20,
+            "truePositive": 19,
+            "falsePositive": 0,
+            "falseNegative": 1,
+            "precision": 100,
+            "recall": 95,
+            "f1Score": 97.44
+        },
+        {
+            "language": "unknown",
+            "support": 15,
+            "truePositive": 15,
+            "falsePositive": 0,
+            "falseNegative": 0,
+            "precision": 100,
+            "recall": 100,
+            "f1Score": 100
+        }
+    ],
+    "perCategory": [
+        {
+            "category": "english",
+            "total": 25,
+            "passed": 25,
+            "accuracy": 100
+        },
+        {
+            "category": "indonesian",
+            "total": 25,
+            "passed": 25,
+            "accuracy": 100
+        },
+        {
+            "category": "mixed",
+            "total": 20,
+            "passed": 19,
+            "accuracy": 95
+        },
+        {
+            "category": "unknown",
+            "total": 15,
+            "passed": 15,
+            "accuracy": 100
+        },
+        {
+            "category": "language_question",
+            "total": 15,
+            "passed": 15,
+            "accuracy": 100
+        }
+    ],
+    "confusionMatrix": {
+        "en": {
+            "en": 30,
+            "id": 0,
+            "mixed": 0,
+            "unknown": 0
+        },
+        "id": {
+            "en": 0,
+            "id": 35,
+            "mixed": 0,
+            "unknown": 0
+        },
+        "mixed": {
+            "en": 1,
+            "id": 0,
+            "mixed": 19,
+            "unknown": 0
+        },
+        "unknown": {
+            "en": 0,
+            "id": 0,
+            "mixed": 0,
+            "unknown": 15
+        }
+    },
+    "failedCases": [
+        {
+            "id": "L054",
+            "category": "mixed",
+            "text": "We need to finish this, tapi waktunya kurang.",
+            "expected": "mixed",
+            "actual": "en",
+            "passed": false,
+            "detection": {
+                "language": "en",
+                "confidence": 0.79,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 15,
+                    "id": 4
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "we",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "need",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "to",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "finish",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "this",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "tapi",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "kurang",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "we need",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0063
+            }
+        }
+    ],
+    "results": [
+        {
+            "id": "L001",
+            "category": "english",
+            "text": "I went to the supermarket this afternoon.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 14,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "went",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "to",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "this",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "afternoon",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.8856
+            }
+        },
+        {
+            "id": "L002",
+            "category": "english",
+            "text": "She has been waiting for an hour.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 19,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "she",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "has",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "been",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "for",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "an",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "she has",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.3317
+            }
+        },
+        {
+            "id": "L003",
+            "category": "english",
+            "text": "We should finish the report tomorrow.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 12,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "we",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "should",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "finish",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "report",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "tomorrow",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.0217
+            }
+        },
+        {
+            "id": "L004",
+            "category": "english",
+            "text": "They are building a new house.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 16,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "they",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "are",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "building",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "a",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "new",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "house",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "they are",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.0126
+            }
+        },
+        {
+            "id": "L005",
+            "category": "english",
+            "text": "Could you help me with this?",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 16,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "could",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "you",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "help",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "me",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "with",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "this",
+                        "weight": 3
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.01
+            }
+        },
+        {
+            "id": "L006",
+            "category": "english",
+            "text": "He did not receive the document.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 18,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "he",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "did",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "not",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "receive",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "document",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "did not",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.0081
+            }
+        },
+        {
+            "id": "L007",
+            "category": "english",
+            "text": "The weather was nice yesterday.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.95,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 9,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "weather",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "was",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "nice",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "yesterday",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0113
+            }
+        },
+        {
+            "id": "L008",
+            "category": "english",
+            "text": "I have a problem with my laptop.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 20,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "have",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "a",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "problem",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "with",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "my",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i have",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.0086
+            }
+        },
+        {
+            "id": "L009",
+            "category": "english",
+            "text": "Our server is working normally.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.85,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 7,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "our",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "is",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "working",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0092
+            }
+        },
+        {
+            "id": "L010",
+            "category": "english",
+            "text": "The API returns an unexpected response.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.8,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 6,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "an",
+                        "weight": 3
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 2,
+                "processingTimeMs": 0.0159
+            }
+        },
+        {
+            "id": "L011",
+            "category": "english",
+            "text": "My sister have a new job.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 11,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "my",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "sister",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "have",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "a",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "new",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0104
+            }
+        },
+        {
+            "id": "L012",
+            "category": "english",
+            "text": "He did not went to school.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 18,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "he",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "did",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "not",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "went",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "to",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "school",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "did not",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.0063
+            }
+        },
+        {
+            "id": "L013",
+            "category": "english",
+            "text": "There is many students in the classroom.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 17,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "there",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "is",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "many",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "in",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "there is",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0072
+            }
+        },
+        {
+            "id": "L014",
+            "category": "english",
+            "text": "I am agree with your suggestion.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 16,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "am",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "with",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "your",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i am",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0057
+            }
+        },
+        {
+            "id": "L015",
+            "category": "english",
+            "text": "She can speaks English.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 12,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "she",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "can",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "speaks",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "english",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "she can",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0063
+            }
+        },
+        {
+            "id": "L016",
+            "category": "english",
+            "text": "We was very busy yesterday.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.95,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 9,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "we",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "was",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "very",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "busy",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "yesterday",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0071
+            }
+        },
+        {
+            "id": "L017",
+            "category": "english",
+            "text": "I have never eat this food.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 18,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "have",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "never",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "eat",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "this",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "food",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i have",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.0062
+            }
+        },
+        {
+            "id": "L018",
+            "category": "english",
+            "text": "He go to the office every morning.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 15,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "he",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "go",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "to",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "office",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "every",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "morning",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0061
+            }
+        },
+        {
+            "id": "L019",
+            "category": "english",
+            "text": "Hello",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.7,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 1,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "hello",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 1,
+                "informativeTokenCount": 1,
+                "processingTimeMs": 0.0046
+            }
+        },
+        {
+            "id": "L020",
+            "category": "english",
+            "text": "Thanks",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.7,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 1,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "thanks",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 1,
+                "informativeTokenCount": 1,
+                "processingTimeMs": 0.003
+            }
+        },
+        {
+            "id": "L021",
+            "category": "english",
+            "text": "Yes",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.7,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 1,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "yes",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 1,
+                "informativeTokenCount": 1,
+                "processingTimeMs": 0.0022
+            }
+        },
+        {
+            "id": "L022",
+            "category": "english",
+            "text": "Good evening.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.8,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 6,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "good",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "evening",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "good evening",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 2,
+                "informativeTokenCount": 2,
+                "processingTimeMs": 0.0038
+            }
+        },
+        {
+            "id": "L023",
+            "category": "english",
+            "text": "Not really.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.7,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 4,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "not",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "really",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 2,
+                "informativeTokenCount": 2,
+                "processingTimeMs": 0.0032
+            }
+        },
+        {
+            "id": "L024",
+            "category": "english",
+            "text": "I'm ready.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 11,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "am",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "ready",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i am",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 3,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0045
+            }
+        },
+        {
+            "id": "L025",
+            "category": "english",
+            "text": "I haven't finished yet.",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 18,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "have",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "not",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "finished",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i have",
+                        "weight": 4
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "have not",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0053
+            }
+        },
+        {
+            "id": "L026",
+            "category": "indonesian",
+            "text": "Saya pergi ke kantor tadi pagi.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 10
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "pergi",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "ke",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "kantor",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "tadi",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "pagi",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.008
+            }
+        },
+        {
+            "id": "L027",
+            "category": "indonesian",
+            "text": "Aku sedang membaca buku.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "aku",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sedang",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "membaca",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "aku sedang",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0052
+            }
+        },
+        {
+            "id": "L028",
+            "category": "indonesian",
+            "text": "Dia belum pulang dari sekolah.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "dia",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "belum",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "pulang",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "dari",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "sekolah",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0056
+            }
+        },
+        {
+            "id": "L029",
+            "category": "indonesian",
+            "text": "Kami akan pergi besok.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 12
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "kami",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "akan",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "pergi",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "besok",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "kami akan",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0042
+            }
+        },
+        {
+            "id": "L030",
+            "category": "indonesian",
+            "text": "Mereka sudah menyelesaikan pekerjaan.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 8
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "mereka",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sudah",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "menyelesaikan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "pekerjaan",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0057
+            }
+        },
+        {
+            "id": "L031",
+            "category": "indonesian",
+            "text": "Kamu bisa membantu saya?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.95,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 9
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "kamu",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "bisa",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0041
+            }
+        },
+        {
+            "id": "L032",
+            "category": "indonesian",
+            "text": "Saya ingin belajar setiap hari.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 15
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "ingin",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "belajar",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "setiap",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "hari",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "saya ingin",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0051
+            }
+        },
+        {
+            "id": "L033",
+            "category": "indonesian",
+            "text": "Hari ini cuacanya sangat bagus.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.75,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 0,
+                    "id": 5
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "hari",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "ini",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "bagus",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.005
+            }
+        },
+        {
+            "id": "L034",
+            "category": "indonesian",
+            "text": "Saya sedang memperbaiki bug.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sedang",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "memperbaiki",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "saya sedang",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0039
+            }
+        },
+        {
+            "id": "L035",
+            "category": "indonesian",
+            "text": "Server saya belum bisa dijalankan.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 14
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "belum",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "bisa",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "dijalankan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "saya belum",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0042
+            }
+        },
+        {
+            "id": "L036",
+            "category": "indonesian",
+            "text": "API ini mengembalikan data yang salah.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 8
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "ini",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "data",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "yang",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "salah",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0053
+            }
+        },
+        {
+            "id": "L037",
+            "category": "indonesian",
+            "text": "Tolong periksa database itu.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.7,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 0,
+                    "id": 4
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "tolong",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "itu",
+                        "weight": 3
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 2,
+                "processingTimeMs": 0.0043
+            }
+        },
+        {
+            "id": "L038",
+            "category": "indonesian",
+            "text": "Saya sudah deploy ke server.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 13
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sudah",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "ke",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "saya sudah",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0037
+            }
+        },
+        {
+            "id": "L039",
+            "category": "indonesian",
+            "text": "Tim kami sedang review pull request.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.92,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 1,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "tim",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "kami",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sedang",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "review",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "kami sedang",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0049
+            }
+        },
+        {
+            "id": "L040",
+            "category": "indonesian",
+            "text": "Laptop saya tidak bisa digunakan.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.95,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 9
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "tidak",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "bisa",
+                        "weight": 3
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.004
+            }
+        },
+        {
+            "id": "L041",
+            "category": "indonesian",
+            "text": "Gue lagi kerja nih.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "gue",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "lagi",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "kerja",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "gue lagi",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.004
+            }
+        },
+        {
+            "id": "L042",
+            "category": "indonesian",
+            "text": "Aku nggak tahu jawabannya.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.85,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 7
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "aku",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "nggak",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "tahu",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0041
+            }
+        },
+        {
+            "id": "L043",
+            "category": "indonesian",
+            "text": "Kok masih belum bisa ya?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 1,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 13
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "kok",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "masih",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "belum",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "bisa",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "ya",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0042
+            }
+        },
+        {
+            "id": "L044",
+            "category": "indonesian",
+            "text": "Udah bagus banget.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.85,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 7
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "udah",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "bagus",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "banget",
+                        "weight": 3
+                    }
+                ],
+                "tokenCount": 3,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0033
+            }
+        },
+        {
+            "id": "L045",
+            "category": "indonesian",
+            "text": "Boleh coba lagi nanti?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.75,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 0,
+                    "id": 5
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "coba",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "lagi",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "nanti",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0038
+            }
+        },
+        {
+            "id": "L046",
+            "category": "indonesian",
+            "text": "Halo",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.7,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 0,
+                    "id": 1
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "halo",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 1,
+                "informativeTokenCount": 1,
+                "processingTimeMs": 0.0032
+            }
+        },
+        {
+            "id": "L047",
+            "category": "indonesian",
+            "text": "Iya",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.7,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 0,
+                    "id": 1
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "iya",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 1,
+                "informativeTokenCount": 1,
+                "processingTimeMs": 0.0025
+            }
+        },
+        {
+            "id": "L048",
+            "category": "indonesian",
+            "text": "Maaf",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.7,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 0,
+                    "id": 1
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "maaf",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 1,
+                "informativeTokenCount": 1,
+                "processingTimeMs": 0.002
+            }
+        },
+        {
+            "id": "L049",
+            "category": "indonesian",
+            "text": "Selamat pagi.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.8,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 0,
+                    "id": 6
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "selamat",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "pagi",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "selamat pagi",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 2,
+                "informativeTokenCount": 2,
+                "processingTimeMs": 0.0031
+            }
+        },
+        {
+            "id": "L050",
+            "category": "indonesian",
+            "text": "Terima kasih.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.8,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 0,
+                    "id": 6
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "terima",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "kasih",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "terima kasih",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 2,
+                "informativeTokenCount": 2,
+                "processingTimeMs": 0.0032
+            }
+        },
+        {
+            "id": "L051",
+            "category": "mixed",
+            "text": "Saya sudah selesai, but I need your help.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.88,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 15,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sudah",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "selesai",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "but",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "need",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "your",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "help",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i need",
+                        "weight": 4
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "saya sudah",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 8,
+                "processingTimeMs": 0.0075
+            }
+        },
+        {
+            "id": "L052",
+            "category": "mixed",
+            "text": "I am working sekarang dan belum selesai.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.8,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 11,
+                    "id": 8
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "am",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "working",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "sekarang",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "dan",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "belum",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "selesai",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i am",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0063
+            }
+        },
+        {
+            "id": "L053",
+            "category": "mixed",
+            "text": "Aku mau makan because I am hungry.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.88,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 14,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "aku",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "mau",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "makan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "because",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "am",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "hungry",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i am",
+                        "weight": 4
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "aku mau",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0058
+            }
+        },
+        {
+            "id": "L054",
+            "category": "mixed",
+            "text": "We need to finish this, tapi waktunya kurang.",
+            "expected": "mixed",
+            "actual": "en",
+            "passed": false,
+            "detection": {
+                "language": "en",
+                "confidence": 0.79,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 15,
+                    "id": 4
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "we",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "need",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "to",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "finish",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "this",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "tapi",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "kurang",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "we need",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0063
+            }
+        },
+        {
+            "id": "L055",
+            "category": "mixed",
+            "text": "Saya belum tahu what we should do.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.88,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 12,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "belum",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "tahu",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "what",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "we",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "should",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "do",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "saya belum",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0045
+            }
+        },
+        {
+            "id": "L056",
+            "category": "mixed",
+            "text": "He is my friend dan dia tinggal di Jakarta.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.82,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 14,
+                    "id": 9
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "he",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "is",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "my",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "friend",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "dan",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "dia",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "di",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "he is",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 9,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.006
+            }
+        },
+        {
+            "id": "L057",
+            "category": "mixed",
+            "text": "I have a question tentang pekerjaan saya.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.77,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 14,
+                    "id": 7
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "have",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "a",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "question",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "tentang",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "pekerjaan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i have",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0047
+            }
+        },
+        {
+            "id": "L058",
+            "category": "mixed",
+            "text": "Mereka sudah pulang, but we are still here.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.77,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 14,
+                    "id": 7
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "mereka",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sudah",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "pulang",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "but",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "we",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "are",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "here",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "we are",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0052
+            }
+        },
+        {
+            "id": "L059",
+            "category": "mixed",
+            "text": "I want to learn, tapi saya tidak punya waktu.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.85,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 12,
+                    "id": 10
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "want",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "to",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "learn",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "tapi",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "tidak",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "waktu",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i want",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 9,
+                "informativeTokenCount": 8,
+                "processingTimeMs": 0.0059
+            }
+        },
+        {
+            "id": "L060",
+            "category": "mixed",
+            "text": "Saya sedang belajar and I really enjoy it.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.85,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 10,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sedang",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "belajar",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "and",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "really",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "it",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "saya sedang",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0049
+            }
+        },
+        {
+            "id": "L061",
+            "category": "mixed",
+            "text": "We can start besok kalau kamu sudah siap.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.85,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 11,
+                    "id": 10
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "we",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "can",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "start",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "besok",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "kalau",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "kamu",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sudah",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "we can",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0048
+            }
+        },
+        {
+            "id": "L062",
+            "category": "mixed",
+            "text": "Aku tidak mengerti what you mean.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.77,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 7,
+                    "id": 7
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "aku",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "tidak",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "mengerti",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "what",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "you",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "mean",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.0042
+            }
+        },
+        {
+            "id": "L063",
+            "category": "mixed",
+            "text": "They have arrived, tetapi kami belum siap.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.85,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 10,
+                    "id": 13
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "they",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "have",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "tetapi",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "kami",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "belum",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "they have",
+                        "weight": 4
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "kami belum",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0045
+            }
+        },
+        {
+            "id": "L064",
+            "category": "mixed",
+            "text": "I will call you nanti setelah saya pulang.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.75,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 13,
+                    "id": 6
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "will",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "you",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "nanti",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "setelah",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "pulang",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i will",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0052
+            }
+        },
+        {
+            "id": "L065",
+            "category": "mixed",
+            "text": "Saya masih bekerja because the task is difficult.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.77,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 11,
+                    "id": 7
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "masih",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "bekerja",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "because",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "task",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "is",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "difficult",
+                        "weight": 1
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 8,
+                "processingTimeMs": 0.0054
+            }
+        },
+        {
+            "id": "L066",
+            "category": "mixed",
+            "text": "She is very happy karena dia sudah selesai.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.85,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 12,
+                    "id": 10
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "she",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "is",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "very",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "happy",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "karena",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "dia",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sudah",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "selesai",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "she is",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 8,
+                "processingTimeMs": 0.005
+            }
+        },
+        {
+            "id": "L067",
+            "category": "mixed",
+            "text": "Aku belum makan, and I am really hungry.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.88,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 15,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "aku",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "belum",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "makan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "and",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "am",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "really",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "hungry",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i am",
+                        "weight": 4
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "aku belum",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 8,
+                "processingTimeMs": 0.0045
+            }
+        },
+        {
+            "id": "L068",
+            "category": "mixed",
+            "text": "This is my book dan itu buku kamu.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.82,
+                "confidenceLevel": "medium",
+                "scores": {
+                    "en": 10,
+                    "id": 9
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "this",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "is",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "my",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "book",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "dan",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "itu",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "kamu",
+                        "weight": 3
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0045
+            }
+        },
+        {
+            "id": "L069",
+            "category": "mixed",
+            "text": "Saya mau istirahat, but we have more work.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.85,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 15,
+                    "id": 10
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "mau",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "but",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "we",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "have",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "more",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "work",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "we have",
+                        "weight": 4
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "saya mau",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 7,
+                "processingTimeMs": 0.0054
+            }
+        },
+        {
+            "id": "L070",
+            "category": "mixed",
+            "text": "I need your help karena saya tidak paham.",
+            "expected": "mixed",
+            "actual": "mixed",
+            "passed": true,
+            "detection": {
+                "language": "mixed",
+                "confidence": 0.85,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 12,
+                    "id": 10
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "need",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "your",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "help",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "karena",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "tidak",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "paham",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "i need",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 8,
+                "processingTimeMs": 0.0046
+            }
+        },
+        {
+            "id": "L071",
+            "category": "unknown",
+            "text": "12345",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 0,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0091
+            }
+        },
+        {
+            "id": "L072",
+            "category": "unknown",
+            "text": "...",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 0,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0022
+            }
+        },
+        {
+            "id": "L073",
+            "category": "unknown",
+            "text": "👍",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 0,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.3993
+            }
+        },
+        {
+            "id": "L074",
+            "category": "unknown",
+            "text": "API",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 1,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0037
+            }
+        },
+        {
+            "id": "L075",
+            "category": "unknown",
+            "text": "JSON",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 1,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0028
+            }
+        },
+        {
+            "id": "L076",
+            "category": "unknown",
+            "text": "ESP32",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 1,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0024
+            }
+        },
+        {
+            "id": "L077",
+            "category": "unknown",
+            "text": "MongoDB",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 1,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0021
+            }
+        },
+        {
+            "id": "L078",
+            "category": "unknown",
+            "text": "Jakarta",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 1,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0018
+            }
+        },
+        {
+            "id": "L079",
+            "category": "unknown",
+            "text": "Ruma",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 1,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0021
+            }
+        },
+        {
+            "id": "L080",
+            "category": "unknown",
+            "text": "https://example.com",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 0,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0018
+            }
+        },
+        {
+            "id": "L081",
+            "category": "unknown",
+            "text": "hello@example.com",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 0,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0017
+            }
+        },
+        {
+            "id": "L082",
+            "category": "unknown",
+            "text": "OK",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 1,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0018
+            }
+        },
+        {
+            "id": "L083",
+            "category": "unknown",
+            "text": "xyzabc",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 1,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0023
+            }
+        },
+        {
+            "id": "L084",
+            "category": "unknown",
+            "text": "こんにちは",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 1,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.2921
+            }
+        },
+        {
+            "id": "L085",
+            "category": "unknown",
+            "text": "你好",
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true,
+            "detection": {
+                "language": "unknown",
+                "confidence": 0,
+                "confidenceLevel": "low",
+                "scores": {
+                    "en": 0,
+                    "id": 0
+                },
+                "evidence": [],
+                "tokenCount": 1,
+                "informativeTokenCount": 0,
+                "processingTimeMs": 0.0035
+            }
+        },
+        {
+            "id": "L086",
+            "category": "language_question",
+            "text": "Apa arti kata consistent?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 9
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "apa",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "arti",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "kata",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "apa arti",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0061
+            }
+        },
+        {
+            "id": "L087",
+            "category": "language_question",
+            "text": "Apa perbedaan antara choose dan select?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 14
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "apa",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "perbedaan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "antara",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "dan",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "apa perbedaan",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0069
+            }
+        },
+        {
+            "id": "L088",
+            "category": "language_question",
+            "text": "Apa arti \"I have been working\"?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 8
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "apa",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "arti",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "apa arti",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 2,
+                "informativeTokenCount": 2,
+                "processingTimeMs": 0.0032
+            }
+        },
+        {
+            "id": "L089",
+            "category": "language_question",
+            "text": "Kenapa harus menggunakan has?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 3,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "kenapa",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "harus",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "menggunakan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "has",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "kenapa harus",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0045
+            }
+        },
+        {
+            "id": "L090",
+            "category": "language_question",
+            "text": "Bagaimana cara mengatakan saya ingin pulang?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 19
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "bagaimana",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "mengatakan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "ingin",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "pulang",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "saya ingin",
+                        "weight": 4
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "bagaimana cara",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0054
+            }
+        },
+        {
+            "id": "L091",
+            "category": "language_question",
+            "text": "Bahasa Inggrisnya saya sedang makan apa?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 20
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "bahasa",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "inggrisnya",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "saya",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "sedang",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "makan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "apa",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "saya sedang",
+                        "weight": 4
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "bahasa inggrisnya",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.0049
+            }
+        },
+        {
+            "id": "L092",
+            "category": "language_question",
+            "text": "Tolong terjemahkan kalimat ini.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 10
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "tolong",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "terjemahkan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "kalimat",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "ini",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "tolong terjemahkan",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0037
+            }
+        },
+        {
+            "id": "L093",
+            "category": "language_question",
+            "text": "Apa maksud dari kata \"appropriate\"?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 12
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "apa",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "maksud",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "dari",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "kata",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "apa maksud",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 4,
+                "informativeTokenCount": 4,
+                "processingTimeMs": 0.0046
+            }
+        },
+        {
+            "id": "L094",
+            "category": "language_question",
+            "text": "Apa bedanya \"do\" dan \"does\"?",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 0,
+                    "id": 11
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "apa",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "bedanya",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "function_word",
+                        "value": "dan",
+                        "weight": 3
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "apa bedanya",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 3,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0034
+            }
+        },
+        {
+            "id": "L095",
+            "category": "language_question",
+            "text": "Tolong jelaskan penggunaan present perfect.",
+            "expected": "id",
+            "actual": "id",
+            "passed": true,
+            "detection": {
+                "language": "id",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 1,
+                    "id": 6
+                },
+                "evidence": [
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "tolong",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "vocabulary",
+                        "value": "jelaskan",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "present",
+                        "weight": 1
+                    },
+                    {
+                        "language": "id",
+                        "source": "pattern",
+                        "value": "tolong jelaskan",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0044
+            }
+        },
+        {
+            "id": "L096",
+            "category": "language_question",
+            "text": "What does \"terima kasih\" mean?",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 11,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "what",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "does",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "mean",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "what does",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 3,
+                "informativeTokenCount": 3,
+                "processingTimeMs": 0.0038
+            }
+        },
+        {
+            "id": "L097",
+            "category": "language_question",
+            "text": "What is the meaning of \"selamat pagi\"?",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 17,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "what",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "is",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "meaning",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "of",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "what is",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 5,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0044
+            }
+        },
+        {
+            "id": "L098",
+            "category": "language_question",
+            "text": "How do I say \"saya ingin makan\" in English?",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 17,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "how",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "do",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "in",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "english",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "how do",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 6,
+                "informativeTokenCount": 5,
+                "processingTimeMs": 0.0048
+            }
+        },
+        {
+            "id": "L099",
+            "category": "language_question",
+            "text": "What is the difference between make and do?",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 24,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "what",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "is",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "difference",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "between",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "make",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "and",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "do",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "what is",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 8,
+                "informativeTokenCount": 8,
+                "processingTimeMs": 0.006
+            }
+        },
+        {
+            "id": "L100",
+            "category": "language_question",
+            "text": "When should I use the word reliable?",
+            "expected": "en",
+            "actual": "en",
+            "passed": true,
+            "detection": {
+                "language": "en",
+                "confidence": 0.9,
+                "confidenceLevel": "high",
+                "scores": {
+                    "en": 18,
+                    "id": 0
+                },
+                "evidence": [
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "when",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "should",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "i",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "function_word",
+                        "value": "the",
+                        "weight": 3
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "word",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "vocabulary",
+                        "value": "reliable",
+                        "weight": 1
+                    },
+                    {
+                        "language": "en",
+                        "source": "pattern",
+                        "value": "when should",
+                        "weight": 4
+                    }
+                ],
+                "tokenCount": 7,
+                "informativeTokenCount": 6,
+                "processingTimeMs": 0.0055
+            }
+        }
+    ]
+}
