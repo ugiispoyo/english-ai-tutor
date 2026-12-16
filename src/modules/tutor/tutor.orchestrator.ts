@@ -16,6 +16,8 @@ import { TutorCancelledError, TutorDeadlineError } from './tutor.errors.js';
 
 import { languageDetector } from '../language/language.detector.js';
 
+import { grammarDetector } from '../grammar/grammar.detector.js';
+
 import type {
   TutorApiResponse,
   TutorExecutionInput,
@@ -45,6 +47,13 @@ export class TutorOrchestrator {
       ? languageDetector.detect(body.message)
       : undefined;
 
+    const grammarDetection =
+      TUTOR_CONFIG.GRAMMAR_ENGINE_ENABLED &&
+      languageDetection?.language === 'en' &&
+      languageDetection.confidenceLevel === 'high'
+        ? grammarDetector.detect(body.message, 'en')
+        : undefined;
+
     let inferenceAttempts = 0;
 
     try {
@@ -70,6 +79,8 @@ export class TutorOrchestrator {
             languageDetection,
 
             TUTOR_CONFIG.ENGINE_VERSION,
+
+            grammarDetection,
           );
         },
         this.deadlineMs,
@@ -118,6 +129,20 @@ export class TutorOrchestrator {
                 normalizedFields: result.metrics.normalizedFields,
 
                 raw: result.raw,
+
+                grammarDetection: grammarDetection
+                  ? {
+                      status: grammarDetection.status,
+
+                      confidence: grammarDetection.confidence,
+
+                      rules: grammarDetection.errors.map((error) => error.ruleId),
+
+                      protections: grammarDetection.protections.map((item) => item.ruleId),
+
+                      processingTimeMs: grammarDetection.processingTimeMs,
+                    }
+                  : null,
               },
               null,
               4,

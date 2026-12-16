@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "tsx --env-file=.env --test src/modules/idiom/__test__/*.test.ts src/modules/conversation/__test__/*.test.ts src/modules/benchmark/holdout/__test__/*.test.ts src/modules/tutor/__test__/*.test.ts src/modules/language/__test__/*.test.ts",
+    "test": "tsx --env-file=.env --test src/modules/idiom/__test__/*.test.ts src/modules/conversation/__test__/*.test.ts src/modules/benchmark/holdout/__test__/*.test.ts src/modules/tutor/__test__/*.test.ts src/modules/language/__test__/*.test.ts src/modules/grammar/__test__/*.test.ts",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
@@ -22,7 +22,9 @@
     "test:tutor": "tsx --env-file=.env --test src/modules/tutor/__test__/*.test.ts",
     "benchmark:language": "tsx scripts/language-benchmark.ts",
     "test:language": "tsx --test src/modules/language/__test__/*.test.ts",
-    "benchmark:routing": "tsx --env-file=.env scripts/language-routing-benchmark.ts"
+    "benchmark:routing": "tsx --env-file=.env scripts/language-routing-benchmark.ts",
+    "benchmark:grammar": "tsx scripts/grammar-benchmark.ts",
+    "test:grammar": "tsx --test src/modules/grammar/__test__/*.test.ts"
   },
   "keywords": [],
   "author": "",

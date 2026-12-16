@@ -20,6 +20,10 @@ import type { TutorResponse } from './conversation.schema.js';
 
 import type { ConversationInput, ConversationMetrics } from './conversation.types.js';
 
+import { buildGrammarEvidencePrompt } from '../grammar/grammar.prompt.js';
+
+import type { GrammarDetectionResult } from '../grammar/grammar.types.js';
+
 export interface ConversationResult {
   model: string;
 
@@ -43,9 +47,14 @@ export interface ConversationResult {
 export class ConversationService {
   async generate(
     input: ConversationInput,
+
     signal?: AbortSignal,
+
     languageDetection?: LanguageDetectionResult,
+
     routingVersion: ConversationRoutingVersion = 'V7.2.1',
+
+    grammarDetection?: GrammarDetectionResult,
   ): Promise<ConversationResult> {
     signal?.throwIfAborted();
 
@@ -89,7 +98,7 @@ export class ConversationService {
     // 4. PROMPT GENERATION
     // ==========================================
 
-    const prompt = buildLanguageAwarePrompt(
+    const basePrompt = buildLanguageAwarePrompt(
       input.mode,
 
       input.level,
@@ -98,6 +107,23 @@ export class ConversationService {
 
       routing,
     );
+
+    const grammarGuidance =
+      routingVersion === 'V7.3' && routing.route === 'english' && grammarDetection
+        ? buildGrammarEvidencePrompt(grammarDetection)
+        : '';
+
+    const promptText = grammarGuidance
+      ? [basePrompt.prompt, grammarGuidance].join('\n\n')
+      : basePrompt.prompt;
+
+    const prompt = {
+      ...basePrompt,
+
+      prompt: promptText,
+
+      characters: promptText.length,
+    };
 
     // ==========================================
     // 5. PROVIDER OPTIONS
@@ -238,6 +264,9 @@ export class ConversationService {
       routing,
 
       languageDetection,
+
+      grammarDetection:
+        routingVersion === 'V7.3' && routing.route === 'english' ? grammarDetection : undefined,
     });
 
     // ==========================================

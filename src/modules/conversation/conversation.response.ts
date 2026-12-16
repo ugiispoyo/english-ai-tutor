@@ -23,6 +23,10 @@ import type { ConversationContext } from './conversation.context.js';
 
 import type { ConversationRoutingDecision } from './conversation.routing.js';
 
+import { grammarConsistencyGuard } from '../grammar/grammar.guard.js';
+
+import type { GrammarDetectionResult } from '../grammar/grammar.types.js';
+
 export interface ParsedConversationResponse {
   data: TutorResponse | null;
 
@@ -45,6 +49,8 @@ export interface ConversationResponseInput {
   routing: ConversationRoutingDecision;
 
   languageDetection?: LanguageDetectionResult;
+
+  grammarDetection?: GrammarDetectionResult;
 }
 
 function invalidResponse(
@@ -68,7 +74,7 @@ function invalidResponse(
 export function parseConversationResponse(
   input: ConversationResponseInput,
 ): ParsedConversationResponse {
-  const { raw, mode, context, routing, languageDetection } = input;
+  const { raw, mode, context, routing, languageDetection, grammarDetection } = input;
 
   const normalizedFields: string[] = [];
 
@@ -146,13 +152,23 @@ export function parseConversationResponse(
   }
 
   // 5. Preserve V7.2.1 idiom context protection.
-  const guarded = conversationIdiomGuard.apply(
+  const grammarGuarded = grammarConsistencyGuard.apply(
     compactValidation.data,
+
+    routing.version === 'V7.3' && routing.route === 'english' ? grammarDetection : undefined,
+  );
+
+  normalizedFields.push(...grammarGuarded.warnings);
+
+  const guarded = conversationIdiomGuard.apply(
+    grammarGuarded.data,
 
     context,
 
     mode,
   );
+
+  normalizedFields.push(...guarded.warnings);
 
   normalizedFields.push(...guarded.warnings);
 

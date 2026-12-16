@@ -26,4 +26,6 @@ export const TUTOR_CONFIG = {
   MAX_INFERENCE_ATTEMPTS: 1,
 
   LANGUAGE_CONSISTENCY_ENABLED: true,
+
+  GRAMMAR_ENGINE_ENABLED: false,
 } as const;
