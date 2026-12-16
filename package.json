@@ -21,7 +21,8 @@
     "typecheck:holdout": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --esModuleInterop scripts/holdout-run.ts scripts/holdout-review.ts",
     "test:tutor": "tsx --env-file=.env --test src/modules/tutor/__test__/*.test.ts",
     "benchmark:language": "tsx scripts/language-benchmark.ts",
-    "test:language": "tsx --test src/modules/language/__test__/*.test.ts"
+    "test:language": "tsx --test src/modules/language/__test__/*.test.ts",
+    "benchmark:routing": "tsx --env-file=.env scripts/language-routing-benchmark.ts"
   },
   "keywords": [],
   "author": "",

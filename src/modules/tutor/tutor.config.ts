@@ -1,9 +1,11 @@
 import type { ConversationModelId } from '../conversation/conversation.models.js';
 
-export const TUTOR_CONFIG = {
-  ENGINE_VERSION: 'V7.2.1',
+import type { ConversationRoutingVersion } from '../conversation/conversation.routing.js';
 
-  LANGUAGE_CONSISTENCY_ENABLED: true,
+const engineVersion: ConversationRoutingVersion = 'V7.3';
+
+export const TUTOR_CONFIG = {
+  ENGINE_VERSION: engineVersion,
 
   MODEL: 'nvidia/nemotron-3.5-lightning-30b-a3b' satisfies ConversationModelId,
 
@@ -22,4 +24,6 @@ export const TUTOR_CONFIG = {
   MAX_CONTEXT_CHARACTERS: 12000,
 
   MAX_INFERENCE_ATTEMPTS: 1,
+
+  LANGUAGE_CONSISTENCY_ENABLED: true,
 } as const;

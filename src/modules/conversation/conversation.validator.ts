@@ -1,100 +1,132 @@
 import { compactResponseSchema } from './conversation.compact.schema.js';
 
-import type { CompactResponse } from './conversation.compact.schema.js';
+import type { CompactResponse, CompactResponseSchema } from './conversation.compact.schema.js';
 
 import type { ConversationContext } from './conversation.context.js';
 
 export interface ConversationValidationResult {
   data: CompactResponse | null;
+
   validSchema: boolean;
+
   normalizedFields: string[];
+
   validationError: string | null;
 }
 
 export class ConversationValidator {
-  private normalizePhrase(value: string): string {
-    return value
-      .normalize('NFKC')
-      .toLowerCase()
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-  private findMissingIdioms(data: CompactResponse, context: ConversationContext): string[] {
-    const returnedPhrases = new Set(data.idioms.map((item) => this.normalizePhrase(item.phrase)));
-
-    return context.idiomHints
-      .filter((candidate) => {
-        const canonical = this.normalizePhrase(candidate.phrase);
-
-        const matched = this.normalizePhrase(candidate.matchedText);
-
-        return !returnedPhrases.has(canonical) && !returnedPhrases.has(matched);
-      })
-      .map((item) => item.phrase);
-  }
-  validate(input: unknown, context: ConversationContext): ConversationValidationResult {
+  validate(
+    input: unknown,
+    context: ConversationContext,
+    schema: CompactResponseSchema = compactResponseSchema,
+  ): ConversationValidationResult {
     const normalizedFields: string[] = [];
 
     if (!this.isRecord(input)) {
-      return {
-        data: null,
-        validSchema: false,
+      return this.invalid(
+        'Response must be a JSON object',
+
         normalizedFields,
-        validationError: 'Response must be a JSON object',
-      };
+      );
     }
 
     const normalized: Record<string, unknown> = {
       ...input,
     };
 
-    // No correction is required.
     if (normalized.correct === true || normalized.correct === null) {
       if (normalized.fix === undefined) {
         normalized.fix = null;
+
         normalizedFields.push('fix');
       }
 
       if (normalized.edits === undefined) {
         normalized.edits = [];
+
         normalizedFields.push('edits');
       }
     }
 
-    // Only default idioms when no candidate is detected.
     if (normalized.idioms === undefined && context.idiomHints.length === 0) {
       normalized.idioms = [];
+
       normalizedFields.push('idioms');
     }
 
-    const validation = compactResponseSchema.safeParse(normalized);
+    const validation = schema.safeParse(normalized);
 
     if (!validation.success) {
-      return {
-        data: null,
-        validSchema: false,
+      return this.invalid(
+        JSON.stringify(validation.error.issues),
+
         normalizedFields,
-        validationError: JSON.stringify(validation.error.issues),
-      };
+      );
     }
 
-    const missingIdioms = this.findMissingIdioms(validation.data, context);
+    const missingIdioms = this.findMissingIdioms(
+      validation.data,
+
+      context,
+    );
 
     if (missingIdioms.length > 0) {
-      return {
-        data: null,
-        validSchema: false,
+      return this.invalid(
+        `Missing idiom analysis: ${missingIdioms.join(', ')}`,
+
         normalizedFields,
-        validationError: `Missing idiom analysis: ${missingIdioms.join(', ')}`,
-      };
+      );
     }
 
     return {
       data: validation.data,
+
       validSchema: true,
+
       normalizedFields,
+
       validationError: null,
+    };
+  }
+
+  private findMissingIdioms(data: CompactResponse, context: ConversationContext): string[] {
+    return context.idiomHints
+      .filter((hint) => {
+        const canonical = this.normalizePhrase(hint.phrase);
+
+        const matched = this.normalizePhrase(hint.matchedText);
+
+        return !data.idioms.some((idiom) => {
+          const phrase = this.normalizePhrase(idiom.phrase);
+
+          return phrase === canonical || phrase === matched;
+        });
+      })
+      .map((hint) => hint.phrase);
+  }
+
+  private normalizePhrase(value: string): string {
+    return value
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/[^\p{L}\p{N}']+/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  private invalid(
+    validationError: string,
+    normalizedFields: string[],
+  ): ConversationValidationResult {
+    return {
+      data: null,
+
+      validSchema: false,
+
+      normalizedFields,
+
+      validationError,
     };
   }
 
