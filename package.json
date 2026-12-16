@@ -24,7 +24,8 @@
     "test:language": "tsx --test src/modules/language/__test__/*.test.ts",
     "benchmark:routing": "tsx --env-file=.env scripts/language-routing-benchmark.ts",
     "benchmark:grammar": "tsx scripts/grammar-benchmark.ts",
-    "test:grammar": "tsx --test src/modules/grammar/__test__/*.test.ts"
+    "test:grammar": "tsx --test src/modules/grammar/__test__/*.test.ts",
+    "benchmark:grammar:compare": "tsx scripts/grammar-comparison.ts"
   },
   "keywords": [],
   "author": "",

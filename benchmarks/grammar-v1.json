@@ -21,9 +21,9 @@
         "endToEndAccuracy": 38.67,
         "abstained": 92,
         "latency": {
-            "averageMs": 0.0115,
-            "p95Ms": 0.017,
-            "maxMs": 0.7475
+            "averageMs": 0.0118,
+            "p95Ms": 0.0173,
+            "maxMs": 0.781
         }
     },
     "perCategory": [
@@ -149,7 +149,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0138
+                "processingTimeMs": 0.0136
             },
             "predicted": null,
             "decided": false,
@@ -187,7 +187,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0183
+                "processingTimeMs": 0.019
             },
             "predicted": null,
             "decided": false,
@@ -225,7 +225,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0035
+                "processingTimeMs": 0.0036
             },
             "predicted": null,
             "decided": false,
@@ -263,7 +263,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0035
+                "processingTimeMs": 0.0034
             },
             "predicted": null,
             "decided": false,
@@ -301,7 +301,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0032
+                "processingTimeMs": 0.0028
             },
             "predicted": null,
             "decided": false,
@@ -339,7 +339,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 11,
-                "processingTimeMs": 0.0068
+                "processingTimeMs": 0.0062
             },
             "predicted": null,
             "decided": false,
@@ -377,7 +377,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 11,
-                "processingTimeMs": 0.0053
+                "processingTimeMs": 0.0047
             },
             "predicted": null,
             "decided": false,
@@ -415,7 +415,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 10,
-                "processingTimeMs": 0.0048
+                "processingTimeMs": 0.0042
             },
             "predicted": null,
             "decided": false,
@@ -453,7 +453,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 11,
-                "processingTimeMs": 0.0105
+                "processingTimeMs": 0.01
             },
             "predicted": null,
             "decided": false,
@@ -491,7 +491,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 11,
-                "processingTimeMs": 0.0056
+                "processingTimeMs": 0.0065
             },
             "predicted": null,
             "decided": false,
@@ -515,7 +515,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 8,
-                "processingTimeMs": 0.0038
+                "processingTimeMs": 0.0039
             },
             "predicted": null,
             "decided": false,
@@ -539,7 +539,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.0027
             },
             "predicted": null,
             "decided": false,
@@ -563,7 +563,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0033
+                "processingTimeMs": 0.0034
             },
             "predicted": null,
             "decided": false,
@@ -611,7 +611,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 9,
-                "processingTimeMs": 0.004
+                "processingTimeMs": 0.0039
             },
             "predicted": null,
             "decided": false,
@@ -635,7 +635,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 8,
-                "processingTimeMs": 0.0037
+                "processingTimeMs": 0.0036
             },
             "predicted": null,
             "decided": false,
@@ -659,7 +659,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.003
+                "processingTimeMs": 0.0029
             },
             "predicted": null,
             "decided": false,
@@ -683,7 +683,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0028
+                "processingTimeMs": 0.0029
             },
             "predicted": null,
             "decided": false,
@@ -707,7 +707,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0031
+                "processingTimeMs": 0.003
             },
             "predicted": null,
             "decided": false,
@@ -755,7 +755,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0031
+                "processingTimeMs": 0.0032
             },
             "predicted": null,
             "decided": false,
@@ -820,7 +820,7 @@
                 "protections": [],
                 "suggestedSentence": "I did not understand the question.",
                 "tokenCount": 7,
-                "processingTimeMs": 0.7475
+                "processingTimeMs": 0.781
             },
             "predicted": false,
             "decided": true,
@@ -843,7 +843,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.1702
+                "processingTimeMs": 0.1775
             },
             "predicted": null,
             "decided": false,
@@ -881,7 +881,7 @@
                 "protections": [],
                 "suggestedSentence": "She did not go home.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.0332
+                "processingTimeMs": 0.0337
             },
             "predicted": false,
             "decided": true,
@@ -904,7 +904,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0102
+                "processingTimeMs": 0.0107
             },
             "predicted": null,
             "decided": false,
@@ -942,7 +942,7 @@
                 "protections": [],
                 "suggestedSentence": "He didn't write the report.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.017
+                "processingTimeMs": 0.0137
             },
             "predicted": false,
             "decided": true,
@@ -965,7 +965,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0089
+                "processingTimeMs": 0.0092
             },
             "predicted": null,
             "decided": false,
@@ -1003,7 +1003,7 @@
                 "protections": [],
                 "suggestedSentence": "They do not like coffee.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.0101
+                "processingTimeMs": 0.0122
             },
             "predicted": false,
             "decided": true,
@@ -1026,7 +1026,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0075
+                "processingTimeMs": 0.0077
             },
             "predicted": null,
             "decided": false,
@@ -1064,7 +1064,7 @@
                 "protections": [],
                 "suggestedSentence": "She doesn't speak English.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0146
+                "processingTimeMs": 0.0114
             },
             "predicted": false,
             "decided": true,
@@ -1087,7 +1087,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0124
+                "processingTimeMs": 0.013
             },
             "predicted": null,
             "decided": false,
@@ -1125,7 +1125,7 @@
                 "protections": [],
                 "suggestedSentence": "He can speak English.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0134
+                "processingTimeMs": 0.013
             },
             "predicted": false,
             "decided": true,
@@ -1148,7 +1148,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.005
+                "processingTimeMs": 0.0051
             },
             "predicted": null,
             "decided": false,
@@ -1186,7 +1186,7 @@
                 "protections": [],
                 "suggestedSentence": "She should go home.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.009
+                "processingTimeMs": 0.0092
             },
             "predicted": false,
             "decided": true,
@@ -1209,7 +1209,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0052
+                "processingTimeMs": 0.0053
             },
             "predicted": null,
             "decided": false,
@@ -1247,7 +1247,7 @@
                 "protections": [],
                 "suggestedSentence": "We must finish the task.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.0132
+                "processingTimeMs": 0.0075
             },
             "predicted": false,
             "decided": true,
@@ -1270,7 +1270,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.006
+                "processingTimeMs": 0.0057
             },
             "predicted": null,
             "decided": false,
@@ -1308,7 +1308,7 @@
                 "protections": [],
                 "suggestedSentence": "They will come tomorrow.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0111
+                "processingTimeMs": 0.012
             },
             "predicted": false,
             "decided": true,
@@ -1331,7 +1331,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0043
+                "processingTimeMs": 0.0047
             },
             "predicted": null,
             "decided": false,
@@ -1369,7 +1369,7 @@
                 "protections": [],
                 "suggestedSentence": "I couldn't understand him.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0089
+                "processingTimeMs": 0.009
             },
             "predicted": false,
             "decided": true,
@@ -1392,7 +1392,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0035
+                "processingTimeMs": 0.0038
             },
             "predicted": null,
             "decided": false,
@@ -1430,7 +1430,7 @@
                 "protections": [],
                 "suggestedSentence": "She works every morning.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0063
+                "processingTimeMs": 0.0064
             },
             "predicted": false,
             "decided": true,
@@ -1453,7 +1453,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0044
+                "processingTimeMs": 0.0039
             },
             "predicted": null,
             "decided": false,
@@ -1491,7 +1491,7 @@
                 "protections": [],
                 "suggestedSentence": "He goes to school.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0045
+                "processingTimeMs": 0.0046
             },
             "predicted": false,
             "decided": true,
@@ -1514,7 +1514,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.003
+                "processingTimeMs": 0.0029
             },
             "predicted": null,
             "decided": false,
@@ -1552,7 +1552,7 @@
                 "protections": [],
                 "suggestedSentence": "My brother has two children.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.019
+                "processingTimeMs": 0.0199
             },
             "predicted": false,
             "decided": true,
@@ -1575,7 +1575,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0188
+                "processingTimeMs": 0.0192
             },
             "predicted": null,
             "decided": false,
@@ -1613,7 +1613,7 @@
                 "protections": [],
                 "suggestedSentence": "Her sister studies English.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0045
+                "processingTimeMs": 0.0044
             },
             "predicted": false,
             "decided": true,
@@ -1674,7 +1674,7 @@
                 "protections": [],
                 "suggestedSentence": "The teacher explains the lesson.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.0044
+                "processingTimeMs": 0.0042
             },
             "predicted": false,
             "decided": true,
@@ -1735,7 +1735,7 @@
                 "protections": [],
                 "suggestedSentence": "They work together.",
                 "tokenCount": 4,
-                "processingTimeMs": 0.0034
+                "processingTimeMs": 0.0033
             },
             "predicted": false,
             "decided": true,
@@ -1758,7 +1758,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 4,
-                "processingTimeMs": 0.0025
+                "processingTimeMs": 0.0023
             },
             "predicted": null,
             "decided": false,
@@ -1796,7 +1796,7 @@
                 "protections": [],
                 "suggestedSentence": "We like this book.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0031
+                "processingTimeMs": 0.003
             },
             "predicted": false,
             "decided": true,
@@ -1819,7 +1819,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0027
+                "processingTimeMs": 0.0025
             },
             "predicted": null,
             "decided": false,
@@ -1857,7 +1857,7 @@
                 "protections": [],
                 "suggestedSentence": "I go to work.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.003
+                "processingTimeMs": 0.0032
             },
             "predicted": false,
             "decided": true,
@@ -2002,7 +2002,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0026
+                "processingTimeMs": 0.0025
             },
             "predicted": null,
             "decided": false,
@@ -2040,7 +2040,7 @@
                 "protections": [],
                 "suggestedSentence": "I am ready.",
                 "tokenCount": 4,
-                "processingTimeMs": 0.0105
+                "processingTimeMs": 0.0103
             },
             "predicted": false,
             "decided": true,
@@ -2063,7 +2063,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 4,
-                "processingTimeMs": 0.0123
+                "processingTimeMs": 0.0121
             },
             "predicted": null,
             "decided": false,
@@ -2124,7 +2124,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 4,
-                "processingTimeMs": 0.0025
+                "processingTimeMs": 0.0027
             },
             "predicted": null,
             "decided": false,
@@ -2162,7 +2162,7 @@
                 "protections": [],
                 "suggestedSentence": "They are happy.",
                 "tokenCount": 4,
-                "processingTimeMs": 0.0095
+                "processingTimeMs": 0.0096
             },
             "predicted": false,
             "decided": true,
@@ -2185,7 +2185,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 4,
-                "processingTimeMs": 0.0118
+                "processingTimeMs": 0.0117
             },
             "predicted": null,
             "decided": false,
@@ -2223,7 +2223,7 @@
                 "protections": [],
                 "suggestedSentence": "We were tired yesterday.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0045
+                "processingTimeMs": 0.0043
             },
             "predicted": false,
             "decided": true,
@@ -2246,7 +2246,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.003
             },
             "predicted": null,
             "decided": false,
@@ -2284,7 +2284,7 @@
                 "protections": [],
                 "suggestedSentence": "You were late yesterday.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0033
+                "processingTimeMs": 0.0034
             },
             "predicted": false,
             "decided": true,
@@ -2307,7 +2307,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0025
+                "processingTimeMs": 0.0027
             },
             "predicted": null,
             "decided": false,
@@ -2345,7 +2345,7 @@
                 "protections": [],
                 "suggestedSentence": "I have never seen that movie.",
                 "tokenCount": 7,
-                "processingTimeMs": 0.0048
+                "processingTimeMs": 0.0047
             },
             "predicted": false,
             "decided": true,
@@ -2368,7 +2368,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0036
+                "processingTimeMs": 0.0035
             },
             "predicted": null,
             "decided": false,
@@ -2406,7 +2406,7 @@
                 "protections": [],
                 "suggestedSentence": "She has gone home.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0033
+                "processingTimeMs": 0.0035
             },
             "predicted": false,
             "decided": true,
@@ -2429,7 +2429,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0027
+                "processingTimeMs": 0.0026
             },
             "predicted": null,
             "decided": false,
@@ -2467,7 +2467,7 @@
                 "protections": [],
                 "suggestedSentence": "They have eaten breakfast.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0033
+                "processingTimeMs": 0.0032
             },
             "predicted": false,
             "decided": true,
@@ -2528,7 +2528,7 @@
                 "protections": [],
                 "suggestedSentence": "He has written a report.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.0037
+                "processingTimeMs": 0.0036
             },
             "predicted": false,
             "decided": true,
@@ -2589,7 +2589,7 @@
                 "protections": [],
                 "suggestedSentence": "We have already chosen a design.",
                 "tokenCount": 7,
-                "processingTimeMs": 0.0039
+                "processingTimeMs": 0.004
             },
             "predicted": false,
             "decided": true,
@@ -2612,7 +2612,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0035
+                "processingTimeMs": 0.004
             },
             "predicted": null,
             "decided": false,
@@ -2650,7 +2650,7 @@
                 "protections": [],
                 "suggestedSentence": "There are too many people in this room.",
                 "tokenCount": 9,
-                "processingTimeMs": 0.0101
+                "processingTimeMs": 0.0054
             },
             "predicted": false,
             "decided": true,
@@ -2673,7 +2673,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 9,
-                "processingTimeMs": 0.0044
+                "processingTimeMs": 0.0046
             },
             "predicted": null,
             "decided": false,
@@ -2734,7 +2734,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.003
             },
             "predicted": null,
             "decided": false,
@@ -2772,7 +2772,7 @@
                 "protections": [],
                 "suggestedSentence": "She asked too many questions.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.0035
+                "processingTimeMs": 0.0034
             },
             "predicted": false,
             "decided": true,
@@ -2795,7 +2795,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.0028
             },
             "predicted": null,
             "decided": false,
@@ -2856,7 +2856,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.0028
             },
             "predicted": null,
             "decided": false,
@@ -2917,7 +2917,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 9,
-                "processingTimeMs": 0.0039
+                "processingTimeMs": 0.004
             },
             "predicted": null,
             "decided": false,
@@ -2955,7 +2955,7 @@
                 "protections": [],
                 "suggestedSentence": "There is too much information here.",
                 "tokenCount": 7,
-                "processingTimeMs": 0.0035
+                "processingTimeMs": 0.0037
             },
             "predicted": false,
             "decided": true,
@@ -2978,7 +2978,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.0031
             },
             "predicted": null,
             "decided": false,
@@ -3016,7 +3016,7 @@
                 "protections": [],
                 "suggestedSentence": "We have too much furniture.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.003
+                "processingTimeMs": 0.0034
             },
             "predicted": false,
             "decided": true,
@@ -3039,7 +3039,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0026
+                "processingTimeMs": 0.0028
             },
             "predicted": null,
             "decided": false,
@@ -3077,7 +3077,7 @@
                 "protections": [],
                 "suggestedSentence": "There is too much traffic today.",
                 "tokenCount": 7,
-                "processingTimeMs": 0.0033
+                "processingTimeMs": 0.0037
             },
             "predicted": false,
             "decided": true,
@@ -3100,7 +3100,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.0032
             },
             "predicted": null,
             "decided": false,
@@ -3138,7 +3138,7 @@
                 "protections": [],
                 "suggestedSentence": "She has too much homework.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.0033
             },
             "predicted": false,
             "decided": true,
@@ -3161,7 +3161,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0026
+                "processingTimeMs": 0.0029
             },
             "predicted": null,
             "decided": false,
@@ -3199,7 +3199,7 @@
                 "protections": [],
                 "suggestedSentence": "There is too much equipment here.",
                 "tokenCount": 7,
-                "processingTimeMs": 0.0031
+                "processingTimeMs": 0.0035
             },
             "predicted": false,
             "decided": true,
@@ -3222,7 +3222,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.0032
             },
             "predicted": null,
             "decided": false,
@@ -3260,7 +3260,7 @@
                 "protections": [],
                 "suggestedSentence": "I ate an apple.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0033
+                "processingTimeMs": 0.0037
             },
             "predicted": false,
             "decided": true,
@@ -3283,7 +3283,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0027
+                "processingTimeMs": 0.0029
             },
             "predicted": null,
             "decided": false,
@@ -3466,7 +3466,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0023
+                "processingTimeMs": 0.0022
             },
             "predicted": null,
             "decided": false,
@@ -3504,7 +3504,7 @@
                 "protections": [],
                 "suggestedSentence": "We need an engineer.",
                 "tokenCount": 5,
-                "processingTimeMs": 0.0026
+                "processingTimeMs": 0.0025
             },
             "predicted": false,
             "decided": true,
@@ -3527,7 +3527,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0022
+                "processingTimeMs": 0.0023
             },
             "predicted": null,
             "decided": false,
@@ -3565,7 +3565,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0138
+                "processingTimeMs": 0.0136
             },
             "predicted": null,
             "decided": false,
@@ -3588,7 +3588,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.013
+                "processingTimeMs": 0.0163
             },
             "predicted": null,
             "decided": false,
@@ -3626,7 +3626,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0183
+                "processingTimeMs": 0.019
             },
             "predicted": null,
             "decided": false,
@@ -3649,7 +3649,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0124
+                "processingTimeMs": 0.0125
             },
             "predicted": null,
             "decided": false,
@@ -3687,7 +3687,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0035
+                "processingTimeMs": 0.0036
             },
             "predicted": null,
             "decided": false,
@@ -3710,7 +3710,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0028
+                "processingTimeMs": 0.0027
             },
             "predicted": null,
             "decided": false,
@@ -3748,7 +3748,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0035
+                "processingTimeMs": 0.0034
             },
             "predicted": null,
             "decided": false,
@@ -3771,7 +3771,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0033
+                "processingTimeMs": 0.0029
             },
             "predicted": null,
             "decided": false,
@@ -3809,7 +3809,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0032
+                "processingTimeMs": 0.0028
             },
             "predicted": null,
             "decided": false,
@@ -3832,7 +3832,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.0025
             },
             "predicted": null,
             "decided": false,
@@ -3870,7 +3870,7 @@
                 "protections": [],
                 "suggestedSentence": "I look forward to meeting you.",
                 "tokenCount": 7,
-                "processingTimeMs": 0.0063
+                "processingTimeMs": 0.0057
             },
             "predicted": false,
             "decided": true,
@@ -3893,7 +3893,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0036
+                "processingTimeMs": 0.0034
             },
             "predicted": null,
             "decided": false,
@@ -3931,7 +3931,7 @@
                 "protections": [],
                 "suggestedSentence": "She looks forward to seeing you.",
                 "tokenCount": 7,
-                "processingTimeMs": 0.0044
+                "processingTimeMs": 0.004
             },
             "predicted": false,
             "decided": true,
@@ -3954,7 +3954,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0034
+                "processingTimeMs": 0.003
             },
             "predicted": null,
             "decided": false,
@@ -3992,7 +3992,7 @@
                 "protections": [],
                 "suggestedSentence": "We look forward to hearing from you.",
                 "tokenCount": 8,
-                "processingTimeMs": 0.0044
+                "processingTimeMs": 0.0037
             },
             "predicted": false,
             "decided": true,
@@ -4015,7 +4015,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 8,
-                "processingTimeMs": 0.0037
+                "processingTimeMs": 0.0032
             },
             "predicted": null,
             "decided": false,
@@ -4053,7 +4053,7 @@
                 "protections": [],
                 "suggestedSentence": "I look forward to working with you.",
                 "tokenCount": 8,
-                "processingTimeMs": 0.004
+                "processingTimeMs": 0.0036
             },
             "predicted": false,
             "decided": true,
@@ -4076,7 +4076,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 8,
-                "processingTimeMs": 0.0035
+                "processingTimeMs": 0.0032
             },
             "predicted": null,
             "decided": false,
@@ -4114,7 +4114,7 @@
                 "protections": [],
                 "suggestedSentence": "They look forward to visiting us.",
                 "tokenCount": 7,
-                "processingTimeMs": 0.0036
+                "processingTimeMs": 0.0033
             },
             "predicted": false,
             "decided": true,
@@ -4137,7 +4137,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0032
+                "processingTimeMs": 0.0029
             },
             "predicted": null,
             "decided": false,
@@ -4175,7 +4175,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 11,
-                "processingTimeMs": 0.0068
+                "processingTimeMs": 0.0062
             },
             "predicted": null,
             "decided": false,
@@ -4198,7 +4198,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 10,
-                "processingTimeMs": 0.0047
+                "processingTimeMs": 0.0042
             },
             "predicted": null,
             "decided": false,
@@ -4236,7 +4236,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 11,
-                "processingTimeMs": 0.0053
+                "processingTimeMs": 0.0047
             },
             "predicted": null,
             "decided": false,
@@ -4259,7 +4259,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 10,
-                "processingTimeMs": 0.0041
+                "processingTimeMs": 0.0037
             },
             "predicted": null,
             "decided": false,
@@ -4297,7 +4297,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 10,
-                "processingTimeMs": 0.0048
+                "processingTimeMs": 0.0042
             },
             "predicted": null,
             "decided": false,
@@ -4320,7 +4320,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 9,
-                "processingTimeMs": 0.0042
+                "processingTimeMs": 0.0037
             },
             "predicted": null,
             "decided": false,
@@ -4358,7 +4358,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 11,
-                "processingTimeMs": 0.0105
+                "processingTimeMs": 0.01
             },
             "predicted": null,
             "decided": false,
@@ -4381,7 +4381,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 10,
-                "processingTimeMs": 0.0051
+                "processingTimeMs": 0.0052
             },
             "predicted": null,
             "decided": false,
@@ -4419,7 +4419,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 11,
-                "processingTimeMs": 0.0056
+                "processingTimeMs": 0.0065
             },
             "predicted": null,
             "decided": false,
@@ -4442,7 +4442,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 10,
-                "processingTimeMs": 0.0042
+                "processingTimeMs": 0.0051
             },
             "predicted": null,
             "decided": false,
@@ -4480,7 +4480,7 @@
                 "protections": [],
                 "suggestedSentence": "I agree with you.",
                 "tokenCount": 6,
-                "processingTimeMs": 0.0173
+                "processingTimeMs": 0.0183
             },
             "predicted": false,
             "decided": true,
@@ -4556,7 +4556,7 @@
                 "protections": [],
                 "suggestedSentence": "I agree that we should start.",
                 "tokenCount": 8,
-                "processingTimeMs": 0.0044
+                "processingTimeMs": 0.0045
             },
             "predicted": false,
             "decided": true,
@@ -4580,7 +4580,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 8,
-                "processingTimeMs": 0.0038
+                "processingTimeMs": 0.0039
             },
             "predicted": null,
             "decided": false,
@@ -4604,7 +4604,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 5,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.0027
             },
             "predicted": null,
             "decided": false,
@@ -4628,7 +4628,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0033
+                "processingTimeMs": 0.0034
             },
             "predicted": null,
             "decided": false,
@@ -4676,7 +4676,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 9,
-                "processingTimeMs": 0.004
+                "processingTimeMs": 0.0039
             },
             "predicted": null,
             "decided": false,
@@ -4700,7 +4700,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 8,
-                "processingTimeMs": 0.0037
+                "processingTimeMs": 0.0036
             },
             "predicted": null,
             "decided": false,
@@ -4724,7 +4724,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.003
+                "processingTimeMs": 0.0029
             },
             "predicted": null,
             "decided": false,
@@ -4748,7 +4748,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0028
+                "processingTimeMs": 0.0029
             },
             "predicted": null,
             "decided": false,
@@ -4772,7 +4772,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0031
+                "processingTimeMs": 0.003
             },
             "predicted": null,
             "decided": false,
@@ -4820,7 +4820,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0031
+                "processingTimeMs": 0.0032
             },
             "predicted": null,
             "decided": false,
@@ -4878,7 +4878,7 @@
                 ],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0167
+                "processingTimeMs": 0.0173
             },
             "predicted": true,
             "decided": true,
@@ -4912,7 +4912,7 @@
                 ],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0102
+                "processingTimeMs": 0.0103
             },
             "predicted": true,
             "decided": true,
@@ -5037,7 +5037,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0031
+                "processingTimeMs": 0.0032
             },
             "predicted": null,
             "decided": false,
@@ -5060,7 +5060,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 9,
-                "processingTimeMs": 0.0041
+                "processingTimeMs": 0.0042
             },
             "predicted": null,
             "decided": false,
@@ -5106,7 +5106,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.0029
+                "processingTimeMs": 0.0031
             },
             "predicted": null,
             "decided": false,
@@ -5152,7 +5152,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 9,
-                "processingTimeMs": 0.005
+                "processingTimeMs": 0.0049
             },
             "predicted": null,
             "decided": false,
@@ -5175,7 +5175,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 6,
-                "processingTimeMs": 0.003
+                "processingTimeMs": 0.0032
             },
             "predicted": null,
             "decided": false,
@@ -5198,7 +5198,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 4,
-                "processingTimeMs": 0.0043
+                "processingTimeMs": 0.0039
             },
             "predicted": null,
             "decided": false,
@@ -5221,7 +5221,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 7,
-                "processingTimeMs": 0.0052
+                "processingTimeMs": 0.0036
             },
             "predicted": null,
             "decided": false,
@@ -5258,7 +5258,7 @@
                 "protections": [],
                 "suggestedSentence": null,
                 "tokenCount": 11,
-                "processingTimeMs": 0.0057
+                "processingTimeMs": 0.0102
             },
             "predicted": null,
             "decided": false,
