@@ -6,6 +6,10 @@ import { tokenizeGrammar } from './grammar.tokenizer.js';
 
 import { collectGrammarEvidence, collectGrammarProtections } from './grammar.rules.js';
 
+import { collectExpansionEvidence, filterLegacyAmbiguities } from './grammar.rules-v1.1.js';
+
+import type { GrammarEngineVersion } from './grammar.version.js';
+
 import type {
   GrammarDetectionResult,
   GrammarEvidence,
@@ -14,6 +18,12 @@ import type {
 } from './grammar.types.js';
 
 export class GrammarDetector {
+  constructor(private readonly version: GrammarEngineVersion = 'V1') {}
+
+  getVersion(): GrammarEngineVersion {
+    return this.version;
+  }
+
   detect(
     input: string,
     language: 'en' | 'id' | 'mixed' | 'unknown' = 'en',
@@ -25,41 +35,62 @@ export class GrammarDetector {
       input.trim().length === 0 ||
       input.length > GRAMMAR_CONFIG.MAX_INPUT_LENGTH
     ) {
-      return {
-        original: input,
-        status: 'skipped',
-        confidence: 0,
-        isCorrect: null,
-        errors: [],
-        protections: [],
-        suggestedSentence: null,
-        tokenCount: 0,
-        processingTimeMs: this.elapsed(startedAt),
-      };
+      return this.emptyResult(
+        input,
+
+        'skipped',
+
+        0,
+
+        startedAt,
+      );
     }
 
     const tokens = tokenizeGrammar(input);
 
-    // Avoid grading quoted examples, source code,
-    // or explicit metalinguistic discussion.
     const containsQuotedExample =
       /["“”`]/.test(input) || /(?:^|\s)['‘][^'’]+['’](?=\s|[?.!,;:]|$)/.test(input);
 
     if (containsQuotedExample) {
-      return {
-        original: input,
-        status: 'uncertain',
-        confidence: 0,
-        isCorrect: null,
-        errors: [],
-        protections: [],
-        suggestedSentence: null,
-        tokenCount: tokens.length,
-        processingTimeMs: this.elapsed(startedAt),
-      };
+      return this.emptyResult(
+        input,
+
+        'uncertain',
+
+        tokens.length,
+
+        startedAt,
+      );
     }
 
-    const errors = this.removeOverlappingEvidence(collectGrammarEvidence(tokens));
+    // ==========================================
+    // 1. COLLECT BASELINE EVIDENCE
+    // ==========================================
+
+    const baselineEvidence = collectGrammarEvidence(tokens);
+
+    // ==========================================
+    // 2. VERSION-SPECIFIC EXPANSION
+    // ==========================================
+
+    const evidence =
+      this.version === 'V1.1'
+        ? [
+            ...filterLegacyAmbiguities(
+              baselineEvidence,
+
+              tokens,
+            ),
+
+            ...collectExpansionEvidence(input),
+          ]
+        : baselineEvidence;
+
+    // ==========================================
+    // 3. RESOLVE OVERLAPPING EVIDENCE
+    // ==========================================
+
+    const errors = this.removeOverlappingEvidence(evidence);
 
     const protections = collectGrammarProtections(input);
 
@@ -67,19 +98,51 @@ export class GrammarDetector {
       (error) => error.confidence >= GRAMMAR_CONFIG.MIN_RULE_CONFIDENCE,
     );
 
-    const status = this.resolveStatus(errors, strongErrors, protections);
+    // ==========================================
+    // 4. CLASSIFICATION
+    // ==========================================
+
+    const status = this.resolveStatus(
+      errors,
+
+      strongErrors,
+
+      protections,
+    );
 
     const isCorrect = status === 'incorrect' ? false : status === 'valid' ? true : null;
+
+    // ==========================================
+    // 5. CONFIDENCE
+    // ==========================================
 
     const confidence =
       status === 'incorrect'
         ? Math.max(...strongErrors.map((item) => item.confidence))
         : status === 'valid'
           ? Math.max(...protections.map((item) => item.confidence))
-          : Math.max(0, ...errors.map((item) => item.confidence));
+          : Math.max(
+              0,
+
+              ...errors.map((item) => item.confidence),
+            );
+
+    // ==========================================
+    // 6. GENERATE LOCAL SUGGESTION
+    // ==========================================
 
     const suggestedSentence =
-      status === 'incorrect' ? this.applyCorrections(input, strongErrors) : null;
+      status === 'incorrect'
+        ? this.applyCorrections(
+            input,
+
+            strongErrors,
+          )
+        : null;
+
+    // ==========================================
+    // 7. RETURN RESULT
+    // ==========================================
 
     return {
       original: input,
@@ -104,7 +167,9 @@ export class GrammarDetector {
 
   private resolveStatus(
     errors: GrammarEvidence[],
+
     strongErrors: GrammarEvidence[],
+
     protections: GrammarProtection[],
   ): GrammarStatus {
     if (strongErrors.length > 0) {
@@ -144,7 +209,11 @@ export class GrammarDetector {
     return selected.sort((a, b) => a.startIndex - b.startIndex);
   }
 
-  private applyCorrections(input: string, errors: GrammarEvidence[]): string {
+  private applyCorrections(
+    input: string,
+
+    errors: GrammarEvidence[],
+  ): string {
     let output = input;
 
     const sorted = [...errors].sort((a, b) => b.startIndex - a.startIndex);
@@ -152,7 +221,6 @@ export class GrammarDetector {
     for (const error of sorted) {
       let endIndex = error.endIndex;
 
-      // Remove following whitespace with deleted words.
       if (error.replacement === '') {
         while (endIndex < output.length && /[ \t]/.test(output[endIndex])) {
           endIndex++;
@@ -165,9 +233,43 @@ export class GrammarDetector {
     return output;
   }
 
+  private emptyResult(
+    input: string,
+
+    status: GrammarStatus,
+
+    tokenCount: number,
+
+    startedAt: number,
+  ): GrammarDetectionResult {
+    return {
+      original: input,
+
+      status,
+
+      confidence: 0,
+
+      isCorrect: null,
+
+      errors: [],
+
+      protections: [],
+
+      suggestedSentence: null,
+
+      tokenCount,
+
+      processingTimeMs: this.elapsed(startedAt),
+    };
+  }
+
   private elapsed(startedAt: number): number {
     return Number((performance.now() - startedAt).toFixed(4));
   }
 }
 
-export const grammarDetector = new GrammarDetector();
+// Preserve existing V1 behavior.
+export const grammarDetector = new GrammarDetector('V1');
+
+// Explicit expansion version for local testing.
+export const grammarDetectorV11 = new GrammarDetector('V1.1');
