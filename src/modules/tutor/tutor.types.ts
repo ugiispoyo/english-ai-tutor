@@ -10,6 +10,8 @@ import type { LanguageDetectionResult } from '../language/language.types.js';
 
 import type { ConversationRoutingVersion } from '../conversation/conversation.routing.js';
 
+import type { GrammarDetectionResult } from '../grammar/grammar.types.js';
+
 export type TutorIntent = 'conversation' | 'translation' | 'language_question';
 
 export type TutorStatus = 'completed' | 'degraded';
@@ -80,5 +82,7 @@ export interface TutorInferenceEngine {
     languageDetection?: LanguageDetectionResult,
 
     routingVersion?: ConversationRoutingVersion,
+
+    grammarDetection?: GrammarDetectionResult,
   ): Promise<ConversationResult>;
 }

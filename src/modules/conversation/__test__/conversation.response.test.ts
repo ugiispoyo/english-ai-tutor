@@ -10,6 +10,8 @@ import { resolveConversationRoute } from '../conversation.routing.js';
 
 import { parseConversationResponse } from '../conversation.response.js';
 
+import { grammarDetector } from '../../grammar/grammar.detector.js';
+
 import type { ConversationRoutingVersion } from '../conversation.routing.js';
 
 const indonesianConversation = {
@@ -424,4 +426,138 @@ test('keeps existing idiom context guard active', () => {
   );
 
   assert.ok(result.normalizedFields.some((field) => field.startsWith('Context conflict:')));
+});
+
+test('prevents R005 false correction through response pipeline', () => {
+  const message = 'Neither of the answers is correct.';
+
+  const context = conversationContextBuilder.build(
+    message,
+
+    'bilingual',
+
+    [],
+  );
+
+  const languageDetection = languageDetector.detect(message);
+
+  const routing = resolveConversationRoute(
+    context,
+
+    languageDetection,
+
+    'V7.3',
+  );
+
+  const grammarDetection = grammarDetector.detect(message);
+
+  const result = parseConversationResponse({
+    raw: JSON.stringify({
+      lang: 'en',
+
+      correct: false,
+
+      fix: 'Neither of the answers are correct.',
+
+      why: 'Use are instead of is.',
+
+      edits: [
+        {
+          from: 'is',
+
+          to: 'are',
+        },
+      ],
+
+      idioms: [],
+
+      reply: 'What were the questions?',
+    }),
+
+    mode: 'bilingual',
+
+    context,
+
+    routing,
+
+    languageDetection,
+
+    grammarDetection,
+  });
+
+  assert.equal(result.validSchema, true);
+
+  assert.equal(result.data?.isCorrect, true);
+
+  assert.equal(result.data?.correctedSentence, null);
+
+  assert.deepEqual(result.data?.corrections, []);
+
+  assert.ok(result.normalizedFields.includes('False correction prevented: GP001'));
+
+  assert.equal(result.data?.speech, 'Could you tell me more?');
+});
+
+test('preserves V7.3 response when grammar engine is omitted', () => {
+  const message = 'Neither of the answers is correct.';
+
+  const context = conversationContextBuilder.build(
+    message,
+
+    'bilingual',
+
+    [],
+  );
+
+  const detection = languageDetector.detect(message);
+
+  const routing = resolveConversationRoute(
+    context,
+
+    detection,
+
+    'V7.3',
+  );
+
+  const result = parseConversationResponse({
+    raw: JSON.stringify({
+      lang: 'en',
+
+      correct: false,
+
+      fix: 'Neither of the answers are correct.',
+
+      why: 'Use are instead of is.',
+
+      edits: [
+        {
+          from: 'is',
+
+          to: 'are',
+        },
+      ],
+
+      idioms: [],
+
+      reply: 'What were the questions?',
+    }),
+
+    mode: 'bilingual',
+
+    context,
+
+    routing,
+
+    languageDetection: detection,
+  });
+
+  assert.equal(result.validSchema, true);
+
+  assert.equal(result.data?.isCorrect, false);
+
+  assert.equal(
+    result.normalizedFields.some((field) => field.startsWith('False correction prevented:')),
+
+    false,
+  );
 });

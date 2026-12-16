@@ -525,3 +525,45 @@ test('passes routing version to inference engine without retry', async () => {
     TUTOR_CONFIG.ENGINE_VERSION,
   );
 });
+
+test('passes local grammar evidence without an additional inference', async () => {
+  let calls = 0;
+
+  const engine: TutorInferenceEngine = {
+    async generate(
+      _input,
+
+      _signal,
+
+      _language,
+
+      _version,
+
+      grammar,
+    ) {
+      calls++;
+
+      if (TUTOR_CONFIG.GRAMMAR_ENGINE_ENABLED && TUTOR_CONFIG.LANGUAGE_CONSISTENCY_ENABLED) {
+        assert.equal(grammar?.status, 'incorrect');
+
+        assert.equal(grammar?.suggestedSentence, 'I did not understand the question.');
+      } else {
+        assert.equal(grammar, undefined);
+      }
+
+      return makeResult();
+    },
+  };
+
+  const orchestrator = new TutorOrchestrator(engine);
+
+  const result = await orchestrator.execute(makeInput('I did not understood the question.'));
+
+  assert.equal(calls, 1);
+
+  assert.equal(
+    result.meta.metrics.inferenceAttempts,
+
+    1,
+  );
+});
