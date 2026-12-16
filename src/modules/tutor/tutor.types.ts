@@ -8,6 +8,8 @@ import type { TutorRequest } from './tutor.schema.js';
 
 import type { LanguageDetectionResult } from '../language/language.types.js';
 
+import type { ConversationRoutingVersion } from '../conversation/conversation.routing.js';
+
 export type TutorIntent = 'conversation' | 'translation' | 'language_question';
 
 export type TutorStatus = 'completed' | 'degraded';
@@ -72,7 +74,11 @@ export interface TutorExecutionInput {
 export interface TutorInferenceEngine {
   generate(
     input: ConversationInput,
+
     signal?: AbortSignal,
+
     languageDetection?: LanguageDetectionResult,
+
+    routingVersion?: ConversationRoutingVersion,
   ): Promise<ConversationResult>;
 }

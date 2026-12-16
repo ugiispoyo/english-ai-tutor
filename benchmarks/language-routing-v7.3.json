@@ -1,0 +1,1854 @@
+{
+    "startedAt": "2026-12-16T08:05:45.481Z",
+    "finishedAt": "2026-12-16T08:06:16.617Z",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "localDetectionEnabled": true,
+    "deadlineMs": 8000,
+    "expectedTotal": 24,
+    "complete": true,
+    "summary": [
+        {
+            "version": "V7.2.1",
+            "total": 12,
+            "providerResponses": 12,
+            "providerFailures": 0,
+            "usableRate": 75,
+            "languageAccuracy": 75,
+            "grammarDetection": 100,
+            "exactCorrection": 100,
+            "correctSentenceRate": 50,
+            "indonesianConversationRate": 0,
+            "mixedRate": 0,
+            "answerPresenceRate": 100,
+            "automatedPassRate": 50,
+            "averageLatencyMs": 1361.08,
+            "p95LatencyMs": 2896,
+            "averageTtftMs": 662.13
+        },
+        {
+            "version": "V7.3",
+            "total": 12,
+            "providerResponses": 12,
+            "providerFailures": 0,
+            "usableRate": 100,
+            "languageAccuracy": 100,
+            "grammarDetection": 100,
+            "exactCorrection": 100,
+            "correctSentenceRate": 50,
+            "indonesianConversationRate": 100,
+            "mixedRate": 100,
+            "answerPresenceRate": 100,
+            "automatedPassRate": 91.67,
+            "averageLatencyMs": 1227.08,
+            "p95LatencyMs": 1712,
+            "averageTtftMs": 659.07
+        }
+    ],
+    "failedCases": [
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R005",
+                "category": "english_conversation",
+                "message": "Neither of the answers is correct.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"Neither of the answers are correct.\",\"why\":\"Kata 'neither' dengan frasa 'of the' biasanya menggunakan kata ganti jamak (are) daripada tunggal (is).\",\"edits\":[{\"from\":\"is\",\"to\":\"are\"}],\"idioms\":[],\"reply\":\"What is the correct answer?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "Neither of the answers are correct.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "is",
+                            "corrected": "are",
+                            "reason": "Kata 'neither' dengan frasa 'of the' biasanya menggunakan kata ganti jamak (are) daripada tunggal (is)."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'neither' dengan frasa 'of the' biasanya menggunakan kata ganti jamak (are) daripada tunggal (is).",
+                    "reply": "What is the correct answer?",
+                    "speech": "Kalimat yang benar adalah: Neither of the answers are correct. Kata 'neither' dengan frasa 'of the' biasanya menggunakan kata ganti jamak (are) daripada tunggal (is). What is the correct answer?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 809.82,
+                    "totalTimeMs": 1518,
+                    "generationTimeMs": 704.89,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 35,
+                    "responseCharacters": 270,
+                    "speechWords": 30,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.62
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 1518
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R005",
+                "category": "english_conversation",
+                "message": "Neither of the answers is correct.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"Neither of the answers are correct.\",\"why\":\"Kata 'neither of' dengan frasa nomina plural ('the answers') biasanya menggunakan kata kerja jamak 'are'.\",\"edits\":[{\"from\":\"is\",\"to\":\"are\"}],\"idioms\":[],\"reply\":\"What were the questions?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "Neither of the answers are correct.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "is",
+                            "corrected": "are",
+                            "reason": "Kata 'neither of' dengan frasa nomina plural ('the answers') biasanya menggunakan kata kerja jamak 'are'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'neither of' dengan frasa nomina plural ('the answers') biasanya menggunakan kata kerja jamak 'are'.",
+                    "reply": "What were the questions?",
+                    "speech": "Kalimat yang benar adalah: Neither of the answers are correct. Kata 'neither of' dengan frasa nomina plural ('the answers') biasanya menggunakan kata kerja jamak 'are'. What were the questions?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 659.73,
+                    "totalTimeMs": 1712,
+                    "generationTimeMs": 1034.39,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 35,
+                    "responseCharacters": 269,
+                    "speechWords": 29,
+                    "promptCharacters": 3248,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 0.88
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 1712
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R006",
+                "category": "indonesian_conversation",
+                "message": "Saya sedang memperbaiki bug di server.",
+                "expectedLanguage": "id",
+                "expectedCorrect": null
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Good luck with that!\",\n  \"idioms\": []\n}",
+                "data": null,
+                "validJson": true,
+                "validSchema": false,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": "[{\"code\":\"custom\",\"path\":[\"why\"],\"message\":\"Indonesian questions require an answer\"}]",
+                "metrics": {
+                    "ttftMs": 617.16,
+                    "totalTimeMs": 1119,
+                    "generationTimeMs": 497.74,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 19,
+                    "responseCharacters": 149,
+                    "speechWords": null,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 1.82
+                }
+            },
+            "error": null,
+            "usable": false,
+            "languagePassed": false,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 1119
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R007",
+                "category": "indonesian_conversation",
+                "message": "Saya sudah menyelesaikan pekerjaan hari ini.",
+                "expectedLanguage": "id",
+                "expectedCorrect": null
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Good job! Did you enjoy your day off?\"\n}",
+                "data": null,
+                "validJson": true,
+                "validSchema": false,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": "[{\"code\":\"custom\",\"path\":[\"why\"],\"message\":\"Indonesian questions require an answer\"}]",
+                "metrics": {
+                    "ttftMs": 609.32,
+                    "totalTimeMs": 1068,
+                    "generationTimeMs": 456.86,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 20,
+                    "responseCharacters": 150,
+                    "speechWords": null,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.47
+                }
+            },
+            "error": null,
+            "usable": false,
+            "languagePassed": false,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 1068
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R008",
+                "category": "indonesian_conversation",
+                "message": "Aku ingin belajar bahasa Inggris setiap hari.",
+                "expectedLanguage": "id",
+                "expectedCorrect": null
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"That's a great goal! How long have you been learning English?\"\n}",
+                "data": null,
+                "validJson": true,
+                "validSchema": false,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": "[{\"code\":\"custom\",\"path\":[\"why\"],\"message\":\"Indonesian questions require an answer\"}]",
+                "metrics": {
+                    "ttftMs": 636.77,
+                    "totalTimeMs": 1090,
+                    "generationTimeMs": 450.84,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 20,
+                    "responseCharacters": 174,
+                    "speechWords": null,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.55
+                }
+            },
+            "error": null,
+            "usable": false,
+            "languagePassed": false,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 1091
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R011",
+                "category": "mixed",
+                "message": "Saya sudah selesai, but I need your help.",
+                "expectedLanguage": "mixed",
+                "expectedCorrect": null
+            },
+            "localLanguage": "mixed",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"mixed\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Great! How can I help you today?\"\n}",
+                "data": {
+                    "detectedLanguage": "mixed",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Great! How can I help you today?",
+                    "speech": "Great! How can I help you today?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 618.95,
+                    "totalTimeMs": 953,
+                    "generationTimeMs": 332.09,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 18,
+                    "responseCharacters": 148,
+                    "speechWords": 7,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.36
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 953
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R012",
+                "category": "mixed",
+                "message": "I am working sekarang dan belum selesai.",
+                "expectedLanguage": "mixed",
+                "expectedCorrect": null
+            },
+            "localLanguage": "mixed",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"mixed\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"How long have you been working?\"\n}",
+                "data": {
+                    "detectedLanguage": "mixed",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "How long have you been working?",
+                    "speech": "How long have you been working?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 615.76,
+                    "totalTimeMs": 876,
+                    "generationTimeMs": 257.85,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 17,
+                    "responseCharacters": 147,
+                    "speechWords": 6,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.29
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 877
+        }
+    ],
+    "results": [
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R001",
+                "category": "grammar",
+                "message": "I did not understood the question.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I did not understand the question."
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"I did not understand the question.\",\n  \"why\": \"Kata 'did' adalah kata bantu lampau, sehingga kata kerja utama harus berupa bentuk dasar (base form). 'Understood' adalah bentuk lampau, jadi harus diubah menjadi 'understand'.\",\n  \"edits\": [{\"from\": \"understood\", \"to\": \"understand\"}],\n  \"idioms\": [],\n  \"reply\": \"I'm sorry, could you repeat the question?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I did not understand the question.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "understood",
+                            "corrected": "understand",
+                            "reason": "Kata 'did' adalah kata bantu lampau, sehingga kata kerja utama harus berupa bentuk dasar (base form). 'Understood' adalah bentuk lampau, jadi harus diubah menjadi 'understand'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'did' adalah kata bantu lampau, sehingga kata kerja utama harus berupa bentuk dasar (base form). 'Understood' adalah bentuk lampau, jadi harus diubah menjadi 'understand'.",
+                    "reply": "I'm sorry, could you repeat the question?",
+                    "speech": "Kalimat yang benar adalah: I did not understand the question. Kata 'did' adalah kata bantu lampau, sehingga kata kerja utama harus berupa bentuk dasar (base form). 'Understood' adalah bentuk lampau, jadi harus diubah menjadi 'understand'. I'm sorry, could you repeat the question?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 627.52,
+                    "totalTimeMs": 1546,
+                    "generationTimeMs": 887.95,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 46,
+                    "responseCharacters": 403,
+                    "speechWords": 42,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 5.19
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": true,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 1547
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R001",
+                "category": "grammar",
+                "message": "I did not understood the question.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I did not understand the question."
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"I did not understand the question.\",\"why\":\"Kata 'understood' adalah bentuk lalai. Setelah 'did not', gunakan bentuk dasar kerja (understand).\",\"edits\":[{\"from\":\"understood\",\"to\":\"understand\"}],\"idioms\":[],\"reply\":\"What was the question about?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I did not understand the question.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "understood",
+                            "corrected": "understand",
+                            "reason": "Kata 'understood' adalah bentuk lalai. Setelah 'did not', gunakan bentuk dasar kerja (understand)."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'understood' adalah bentuk lalai. Setelah 'did not', gunakan bentuk dasar kerja (understand).",
+                    "reply": "What was the question about?",
+                    "speech": "Kalimat yang benar adalah: I did not understand the question. Kata 'understood' adalah bentuk lalai. Setelah 'did not', gunakan bentuk dasar kerja (understand). What was the question about?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 618.5,
+                    "totalTimeMs": 1422,
+                    "generationTimeMs": 794.44,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 36,
+                    "responseCharacters": 280,
+                    "speechWords": 28,
+                    "promptCharacters": 3248,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 3.46
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": true,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 1424
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R002",
+                "category": "grammar",
+                "message": "There are too much people in this room.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "There are too many people in this room."
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"There are too many people in this room.\",\n  \"why\": \"Kata 'many' digunakan untuk jumlah yang dapat dihitung (countable), sedangkan 'much' digunakan untuk jumlah yang tidak dapat dihitung (uncountable).\",\n  \"edits\": [{\"from\": \"much\", \"to\": \"many\"}],\n  \"idioms\": [],\n  \"reply\": \"Is this room usually this crowded?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "There are too many people in this room.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "much",
+                            "corrected": "many",
+                            "reason": "Kata 'many' digunakan untuk jumlah yang dapat dihitung (countable), sedangkan 'much' digunakan untuk jumlah yang tidak dapat dihitung (uncountable)."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'many' digunakan untuk jumlah yang dapat dihitung (countable), sedangkan 'much' digunakan untuk jumlah yang tidak dapat dihitung (uncountable).",
+                    "reply": "Is this room usually this crowded?",
+                    "speech": "Kalimat yang benar adalah: There are too many people in this room. Kata 'many' digunakan untuk jumlah yang dapat dihitung (countable), sedangkan 'much' digunakan untuk jumlah yang tidak dapat dihitung (uncountable). Is this room usually this crowded?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 641.42,
+                    "totalTimeMs": 1479,
+                    "generationTimeMs": 836.25,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 43,
+                    "responseCharacters": 361,
+                    "speechWords": 37,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.66
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": true,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 1480
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R002",
+                "category": "grammar",
+                "message": "There are too much people in this room.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "There are too many people in this room."
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"There are too many people in this room.\",\n  \"why\": \"Kata 'too much' digunakan untuk jumlah tidak dapat dihitung (uncountable), sedangkan 'people' adalah jamak dari 'person' yang dapat dihitung. Gunakan 'too many' untuk benda yang dapat dihitung.\",\n  \"edits\": [\n    {\n      \"from\": \"too much\",\n      \"to\": \"too many\"\n    }\n  ],\n  \"idioms\": [],\n  \"reply\": \"Is this room usually this crowded?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "There are too many people in this room.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "too much",
+                            "corrected": "too many",
+                            "reason": "Kata 'too much' digunakan untuk jumlah tidak dapat dihitung (uncountable), sedangkan 'people' adalah jamak dari 'person' yang dapat dihitung. Gunakan 'too many' untuk benda yang dapat dihitung."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'too much' digunakan untuk jumlah tidak dapat dihitung (uncountable), sedangkan 'people' adalah jamak dari 'person' yang dapat dihitung. Gunakan 'too many' untuk benda yang dapat dihitung.",
+                    "reply": "Is this room usually this crowded?",
+                    "speech": "Kalimat yang benar adalah: There are too many people in this room. Kata 'too much' digunakan untuk jumlah tidak dapat dihitung (uncountable), sedangkan 'people' adalah jamak dari 'person' yang dapat dihitung. Gunakan 'too many' untuk benda yang dapat dihitung. Is this room usually this crowded?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 633.5,
+                    "totalTimeMs": 1619,
+                    "generationTimeMs": 966.45,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 50,
+                    "responseCharacters": 440,
+                    "speechWords": 45,
+                    "promptCharacters": 3248,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 0.64
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": true,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 1619
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R003",
+                "category": "grammar",
+                "message": "My brother have two children.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "My brother has two children."
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"My brother has two children.\",\n  \"why\": \"Subjek my brother membutuhkan kata kerja has. Tenses present simple untuk kejadian rutin atau fakta.\",\n  \"edits\": [{\"from\": \"have\", \"to\": \"has\"}],\n  \"idioms\": [],\n  \"reply\": \"How old are his children?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "My brother has two children.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "have",
+                            "corrected": "has",
+                            "reason": "Subjek my brother membutuhkan kata kerja has. Tenses present simple untuk kejadian rutin atau fakta."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Subjek my brother membutuhkan kata kerja has. Tenses present simple untuk kejadian rutin atau fakta.",
+                    "reply": "How old are his children?",
+                    "speech": "Kalimat yang benar adalah: My brother has two children. Subjek my brother membutuhkan kata kerja has. Tenses present simple untuk kejadian rutin atau fakta. How old are his children?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 613.6,
+                    "totalTimeMs": 1184,
+                    "generationTimeMs": 554.29,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 35,
+                    "responseCharacters": 292,
+                    "speechWords": 29,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.68
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": true,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 1184
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R003",
+                "category": "grammar",
+                "message": "My brother have two children.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "My brother has two children."
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"My brother has two children.\",\n  \"why\": \"Subjek my brother membutuhkan kata kerja has. Tenses: present simple untuk fakta umum.\",\n  \"edits\": [{\"from\": \"have\", \"to\": \"has\"}],\n  \"idioms\": [],\n  \"reply\": \"How old are his children?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "My brother has two children.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "have",
+                            "corrected": "has",
+                            "reason": "Subjek my brother membutuhkan kata kerja has. Tenses: present simple untuk fakta umum."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Subjek my brother membutuhkan kata kerja has. Tenses: present simple untuk fakta umum.",
+                    "reply": "How old are his children?",
+                    "speech": "Kalimat yang benar adalah: My brother has two children. Subjek my brother membutuhkan kata kerja has. Tenses: present simple untuk fakta umum. How old are his children?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 657.66,
+                    "totalTimeMs": 1295,
+                    "generationTimeMs": 618.98,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 33,
+                    "responseCharacters": 278,
+                    "speechWords": 27,
+                    "promptCharacters": 3250,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 0.68
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": true,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 1295
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R004",
+                "category": "english_conversation",
+                "message": "I have been working here for three years.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"How long do you plan to stay?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "How long do you plan to stay?",
+                    "speech": "How long do you plan to stay?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 662.28,
+                    "totalTimeMs": 1050,
+                    "generationTimeMs": 381.49,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 17,
+                    "responseCharacters": 142,
+                    "speechWords": 7,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.76
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 1051
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R004",
+                "category": "english_conversation",
+                "message": "I have been working here for three years.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"That's impressive! How long do you plan to stay?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "That's impressive! How long do you plan to stay?",
+                    "speech": "That's impressive! How long do you plan to stay?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 742.38,
+                    "totalTimeMs": 1076,
+                    "generationTimeMs": 307.87,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 19,
+                    "responseCharacters": 161,
+                    "speechWords": 9,
+                    "promptCharacters": 3248,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 0.5
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 1077
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R005",
+                "category": "english_conversation",
+                "message": "Neither of the answers is correct.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"Neither of the answers are correct.\",\"why\":\"Kata 'neither' dengan frasa 'of the' biasanya menggunakan kata ganti jamak (are) daripada tunggal (is).\",\"edits\":[{\"from\":\"is\",\"to\":\"are\"}],\"idioms\":[],\"reply\":\"What is the correct answer?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "Neither of the answers are correct.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "is",
+                            "corrected": "are",
+                            "reason": "Kata 'neither' dengan frasa 'of the' biasanya menggunakan kata ganti jamak (are) daripada tunggal (is)."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'neither' dengan frasa 'of the' biasanya menggunakan kata ganti jamak (are) daripada tunggal (is).",
+                    "reply": "What is the correct answer?",
+                    "speech": "Kalimat yang benar adalah: Neither of the answers are correct. Kata 'neither' dengan frasa 'of the' biasanya menggunakan kata ganti jamak (are) daripada tunggal (is). What is the correct answer?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 809.82,
+                    "totalTimeMs": 1518,
+                    "generationTimeMs": 704.89,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 35,
+                    "responseCharacters": 270,
+                    "speechWords": 30,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.62
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 1518
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R005",
+                "category": "english_conversation",
+                "message": "Neither of the answers is correct.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "localLanguage": "en",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"Neither of the answers are correct.\",\"why\":\"Kata 'neither of' dengan frasa nomina plural ('the answers') biasanya menggunakan kata kerja jamak 'are'.\",\"edits\":[{\"from\":\"is\",\"to\":\"are\"}],\"idioms\":[],\"reply\":\"What were the questions?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "Neither of the answers are correct.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "is",
+                            "corrected": "are",
+                            "reason": "Kata 'neither of' dengan frasa nomina plural ('the answers') biasanya menggunakan kata kerja jamak 'are'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'neither of' dengan frasa nomina plural ('the answers') biasanya menggunakan kata kerja jamak 'are'.",
+                    "reply": "What were the questions?",
+                    "speech": "Kalimat yang benar adalah: Neither of the answers are correct. Kata 'neither of' dengan frasa nomina plural ('the answers') biasanya menggunakan kata kerja jamak 'are'. What were the questions?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 659.73,
+                    "totalTimeMs": 1712,
+                    "generationTimeMs": 1034.39,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 35,
+                    "responseCharacters": 269,
+                    "speechWords": 29,
+                    "promptCharacters": 3248,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 0.88
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 1712
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R006",
+                "category": "indonesian_conversation",
+                "message": "Saya sedang memperbaiki bug di server.",
+                "expectedLanguage": "id",
+                "expectedCorrect": null
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Good luck with that!\",\n  \"idioms\": []\n}",
+                "data": null,
+                "validJson": true,
+                "validSchema": false,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": "[{\"code\":\"custom\",\"path\":[\"why\"],\"message\":\"Indonesian questions require an answer\"}]",
+                "metrics": {
+                    "ttftMs": 617.16,
+                    "totalTimeMs": 1119,
+                    "generationTimeMs": 497.74,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 19,
+                    "responseCharacters": 149,
+                    "speechWords": null,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 1.82
+                }
+            },
+            "error": null,
+            "usable": false,
+            "languagePassed": false,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 1119
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R006",
+                "category": "indonesian_conversation",
+                "message": "Saya sedang memperbaiki bug di server.",
+                "expectedLanguage": "id",
+                "expectedCorrect": null
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"id\",\"correct\":null,\"fix\":null,\"why\":\"\",\"edits\":[],\"idioms\":[],\"reply\":\"That sounds challenging! What kind of bug are you dealing with?\"}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "That sounds challenging! What kind of bug are you dealing with?",
+                    "speech": "That sounds challenging! What kind of bug are you dealing with?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 634.02,
+                    "totalTimeMs": 869,
+                    "generationTimeMs": 219.61,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 15,
+                    "responseCharacters": 145,
+                    "speechWords": 11,
+                    "promptCharacters": 1646,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [
+                        "Language route: indonesian_conversation"
+                    ],
+                    "processingTimeMs": 1.02
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 870
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R007",
+                "category": "indonesian_conversation",
+                "message": "Saya sudah menyelesaikan pekerjaan hari ini.",
+                "expectedLanguage": "id",
+                "expectedCorrect": null
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Good job! Did you enjoy your day off?\"\n}",
+                "data": null,
+                "validJson": true,
+                "validSchema": false,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": "[{\"code\":\"custom\",\"path\":[\"why\"],\"message\":\"Indonesian questions require an answer\"}]",
+                "metrics": {
+                    "ttftMs": 609.32,
+                    "totalTimeMs": 1068,
+                    "generationTimeMs": 456.86,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 20,
+                    "responseCharacters": 150,
+                    "speechWords": null,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.47
+                }
+            },
+            "error": null,
+            "usable": false,
+            "languagePassed": false,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 1068
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R007",
+                "category": "indonesian_conversation",
+                "message": "Saya sudah menyelesaikan pekerjaan hari ini.",
+                "expectedLanguage": "id",
+                "expectedCorrect": null
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"id\",\"correct\":null,\"fix\":null,\"why\":\"\",\"edits\":[],\"idioms\":[],\"reply\":\"That's great! What would you like to practice next?\"}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "That's great! What would you like to practice next?",
+                    "speech": "That's great! What would you like to practice next?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 699.85,
+                    "totalTimeMs": 1035,
+                    "generationTimeMs": 312.45,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 15,
+                    "responseCharacters": 133,
+                    "speechWords": 9,
+                    "promptCharacters": 1646,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [
+                        "Language route: indonesian_conversation"
+                    ],
+                    "processingTimeMs": 0.39
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 1036
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R008",
+                "category": "indonesian_conversation",
+                "message": "Aku ingin belajar bahasa Inggris setiap hari.",
+                "expectedLanguage": "id",
+                "expectedCorrect": null
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"That's a great goal! How long have you been learning English?\"\n}",
+                "data": null,
+                "validJson": true,
+                "validSchema": false,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": "[{\"code\":\"custom\",\"path\":[\"why\"],\"message\":\"Indonesian questions require an answer\"}]",
+                "metrics": {
+                    "ttftMs": 636.77,
+                    "totalTimeMs": 1090,
+                    "generationTimeMs": 450.84,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 20,
+                    "responseCharacters": 174,
+                    "speechWords": null,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.55
+                }
+            },
+            "error": null,
+            "usable": false,
+            "languagePassed": false,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 1091
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R008",
+                "category": "indonesian_conversation",
+                "message": "Aku ingin belajar bahasa Inggris setiap hari.",
+                "expectedLanguage": "id",
+                "expectedCorrect": null
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"id\",\"correct\":null,\"fix\":null,\"why\":\"\",\"edits\":[],\"idioms\":[],\"reply\":\"That's a great goal! How many minutes per day would you like to practice?\"}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "That's a great goal! How many minutes per day would you like to practice?",
+                    "speech": "That's a great goal! How many minutes per day would you like to practice?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 677.75,
+                    "totalTimeMs": 969,
+                    "generationTimeMs": 273.25,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 18,
+                    "responseCharacters": 155,
+                    "speechWords": 14,
+                    "promptCharacters": 1646,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [
+                        "Language route: indonesian_conversation"
+                    ],
+                    "processingTimeMs": 0.45
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 969
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R009",
+                "category": "language_question",
+                "message": "Apa perbedaan antara borrow dan lend?",
+                "expectedLanguage": "id",
+                "expectedCorrect": null,
+                "requiresAnswer": true
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": \"Borrow berarti meminjam (mengambil sementara), sedangkan lend berarti meminjamkan (memberikan sementara). Borrow fokus pada orang yang menerima, sedangkan lend fokus pada orang yang memberikan.\",\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Can you make a sentence with both?\"\n}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "Borrow berarti meminjam (mengambil sementara), sedangkan lend berarti meminjamkan (memberikan sementara). Borrow fokus pada orang yang menerima, sedangkan lend fokus pada orang yang memberikan.",
+                    "reply": "Can you make a sentence with both?",
+                    "speech": "Borrow berarti meminjam (mengambil sementara), sedangkan lend berarti meminjamkan (memberikan sementara). Borrow fokus pada orang yang menerima, sedangkan lend fokus pada orang yang memberikan. Can you make a sentence with both?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 838.4,
+                    "totalTimeMs": 2896,
+                    "generationTimeMs": 2051.41,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 37,
+                    "responseCharacters": 338,
+                    "speechWords": 31,
+                    "promptCharacters": 2431,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.59
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": true,
+            "passed": true,
+            "wallTimeMs": 2896
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R009",
+                "category": "language_question",
+                "message": "Apa perbedaan antara borrow dan lend?",
+                "expectedLanguage": "id",
+                "expectedCorrect": null,
+                "requiresAnswer": true
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"id\",\"correct\":null,\"fix\":null,\"why\":\"'Borrow' berarti meminjam (menerima sesuatu sementara dengan harapan mengembalikannya), sedangkan 'lend' berarti meminjamkan (memberikan sesuatu sementara kepada orang lain). Perbedaan utamanya adalah sudut pandang: borrow fokus pada orang yang menerima, sedangkan lend fokus pada orang yang memberikan.\",\"edits\":[],\"idioms\":[],\"reply\":\"What would you like to practice?\"}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "'Borrow' berarti meminjam (menerima sesuatu sementara dengan harapan mengembalikannya), sedangkan 'lend' berarti meminjamkan (memberikan sesuatu sementara kepada orang lain). Perbedaan utamanya adalah sudut pandang: borrow fokus pada orang yang menerima, sedangkan lend fokus pada orang yang memberikan.",
+                    "reply": "What would you like to practice?",
+                    "speech": "'Borrow' berarti meminjam (menerima sesuatu sementara dengan harapan mengembalikannya), sedangkan 'lend' berarti meminjamkan (memberikan sesuatu sementara kepada orang lain). Perbedaan utamanya adalah sudut pandang: borrow fokus pada orang yang menerima, sedangkan lend fokus pada orang yang memberikan. What would you like to practice?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 655.17,
+                    "totalTimeMs": 1510,
+                    "generationTimeMs": 836.62,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 46,
+                    "responseCharacters": 417,
+                    "speechWords": 43,
+                    "promptCharacters": 1527,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [
+                        "Language route: indonesian_question"
+                    ],
+                    "processingTimeMs": 0.54
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": true,
+            "passed": true,
+            "wallTimeMs": 1510
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R010",
+                "category": "translation",
+                "message": "Bagaimana cara mengatakan saya belum selesai bekerja?",
+                "expectedLanguage": "id",
+                "expectedCorrect": null,
+                "requiresAnswer": true
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"id\",\n  \"correct\": null,\n  \"fix\": null,\n  \"why\": \"Frasa 'I am not finished working' adalah cara paling umum untuk mengatakan Anda belum selesai bekerja. Anda juga bisa mengatakan 'I haven't finished my work yet'.\",\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Can you make a sentence?\",\n  \"idiom_context\": null\n}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "Frasa 'I am not finished working' adalah cara paling umum untuk mengatakan Anda belum selesai bekerja. Anda juga bisa mengatakan 'I haven't finished my work yet'.",
+                    "reply": "Can you make a sentence?",
+                    "speech": "Frasa 'I am not finished working' adalah cara paling umum untuk mengatakan Anda belum selesai bekerja. Anda juga bisa mengatakan 'I haven't finished my work yet'. Can you make a sentence?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 654.57,
+                    "totalTimeMs": 1549,
+                    "generationTimeMs": 891.28,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 38,
+                    "responseCharacters": 322,
+                    "speechWords": 31,
+                    "promptCharacters": 2425,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.27
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": true,
+            "passed": true,
+            "wallTimeMs": 1549
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R010",
+                "category": "translation",
+                "message": "Bagaimana cara mengatakan saya belum selesai bekerja?",
+                "expectedLanguage": "id",
+                "expectedCorrect": null,
+                "requiresAnswer": true
+            },
+            "localLanguage": "id",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"id\",\"correct\":null,\"fix\":null,\"why\":\"Untuk mengatakan 'saya belum selesai bekerja', Anda bisa menggunakan kalimat: 'I haven't finished working yet.' Kata 'yet' digunakan di akhir kalimat untuk menunjukkan bahwa tindakan tersebut belum selesai pada saat ini. Jika ingin lebih spesifik, Anda bisa mengatakan 'I haven't finished my work yet.'\",\"edits\":[],\"idioms\":[],\"reply\":\"What would you like to practice?\"}",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "Untuk mengatakan 'saya belum selesai bekerja', Anda bisa menggunakan kalimat: 'I haven't finished working yet.' Kata 'yet' digunakan di akhir kalimat untuk menunjukkan bahwa tindakan tersebut belum selesai pada saat ini. Jika ingin lebih spesifik, Anda bisa mengatakan 'I haven't finished my work yet.'",
+                    "reply": "What would you like to practice?",
+                    "speech": "Untuk mengatakan 'saya belum selesai bekerja', Anda bisa menggunakan kalimat: 'I haven't finished working yet.' Kata 'yet' digunakan di akhir kalimat untuk menunjukkan bahwa tindakan tersebut belum selesai pada saat ini. Jika ingin lebih spesifik, Anda bisa mengatakan 'I haven't finished my work yet.'. What would you like to practice?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 597.32,
+                    "totalTimeMs": 1395,
+                    "generationTimeMs": 796.14,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 43,
+                    "responseCharacters": 416,
+                    "speechWords": 50,
+                    "promptCharacters": 1750,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [
+                        "Language route: indonesian_question"
+                    ],
+                    "processingTimeMs": 0.35
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": true,
+            "passed": true,
+            "wallTimeMs": 1395
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R011",
+                "category": "mixed",
+                "message": "Saya sudah selesai, but I need your help.",
+                "expectedLanguage": "mixed",
+                "expectedCorrect": null
+            },
+            "localLanguage": "mixed",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"mixed\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"Great! How can I help you today?\"\n}",
+                "data": {
+                    "detectedLanguage": "mixed",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Great! How can I help you today?",
+                    "speech": "Great! How can I help you today?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 618.95,
+                    "totalTimeMs": 953,
+                    "generationTimeMs": 332.09,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 18,
+                    "responseCharacters": 148,
+                    "speechWords": 7,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.36
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 953
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R011",
+                "category": "mixed",
+                "message": "Saya sudah selesai, but I need your help.",
+                "expectedLanguage": "mixed",
+                "expectedCorrect": null
+            },
+            "localLanguage": "mixed",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"mixed\",\"correct\":null,\"fix\":null,\"why\":\"\",\"edits\":[],\"idioms\":[],\"reply\":\"What would you like help with?\"}",
+                "data": {
+                    "detectedLanguage": "mixed",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "What would you like help with?",
+                    "speech": "What would you like help with?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 676.2,
+                    "totalTimeMs": 885,
+                    "generationTimeMs": 190.45,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 13,
+                    "responseCharacters": 115,
+                    "speechWords": 6,
+                    "promptCharacters": 1586,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [
+                        "Language route: mixed"
+                    ],
+                    "processingTimeMs": 0.66
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 885
+        },
+        {
+            "version": "V7.2.1",
+            "test": {
+                "id": "R012",
+                "category": "mixed",
+                "message": "I am working sekarang dan belum selesai.",
+                "expectedLanguage": "mixed",
+                "expectedCorrect": null
+            },
+            "localLanguage": "mixed",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"mixed\",\n  \"correct\": true,\n  \"fix\": null,\n  \"why\": null,\n  \"edits\": [],\n  \"idioms\": [],\n  \"reply\": \"How long have you been working?\"\n}",
+                "data": {
+                    "detectedLanguage": "mixed",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "How long have you been working?",
+                    "speech": "How long have you been working?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 615.76,
+                    "totalTimeMs": 876,
+                    "generationTimeMs": 257.85,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 17,
+                    "responseCharacters": 147,
+                    "speechWords": 6,
+                    "promptCharacters": 2698,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [],
+                    "processingTimeMs": 0.29
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": false,
+            "wallTimeMs": 877
+        },
+        {
+            "version": "V7.3",
+            "test": {
+                "id": "R012",
+                "category": "mixed",
+                "message": "I am working sekarang dan belum selesai.",
+                "expectedLanguage": "mixed",
+                "expectedCorrect": null
+            },
+            "localLanguage": "mixed",
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"mixed\",\"correct\":null,\"fix\":null,\"why\":\"\",\"edits\":[],\"idioms\":[],\"reply\":\"What would you like to practice?\"}",
+                "data": {
+                    "detectedLanguage": "mixed",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "What would you like to practice?",
+                    "speech": "What would you like to practice?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 656.8,
+                    "totalTimeMs": 933,
+                    "generationTimeMs": 273.78,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 13,
+                    "responseCharacters": 117,
+                    "speechWords": 6,
+                    "promptCharacters": 1586,
+                    "promptModules": [
+                        "base",
+                        "language"
+                    ],
+                    "normalizedFields": [
+                        "Language route: mixed"
+                    ],
+                    "processingTimeMs": 0.33
+                }
+            },
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "correctionExactMatch": null,
+            "answerPresent": null,
+            "passed": true,
+            "wallTimeMs": 933
+        }
+    ]
+}

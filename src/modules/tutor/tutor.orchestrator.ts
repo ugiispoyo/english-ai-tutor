@@ -55,13 +55,21 @@ export class TutorOrchestrator {
           return this.inferenceEngine.generate(
             {
               model: TUTOR_CONFIG.MODEL,
+
               message: body.message,
+
               mode: body.mode,
+
               level: body.level,
+
               history: body.history,
             },
+
             inferenceSignal,
+
             languageDetection,
+
+            TUTOR_CONFIG.ENGINE_VERSION,
           );
         },
         this.deadlineMs,

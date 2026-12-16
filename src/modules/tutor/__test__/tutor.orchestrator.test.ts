@@ -475,3 +475,53 @@ test('passes language detection according to configuration', async () => {
 
   assert.equal(calls, 1);
 });
+
+test('passes routing version to inference engine without retry', async () => {
+  let calls = 0;
+
+  const engine: TutorInferenceEngine = {
+    async generate(
+      _input,
+
+      _signal,
+
+      detection,
+
+      version,
+    ) {
+      calls++;
+
+      assert.equal(
+        version,
+
+        TUTOR_CONFIG.ENGINE_VERSION,
+      );
+
+      assert.equal(
+        detection?.language,
+
+        'en',
+      );
+
+      return makeResult();
+    },
+  };
+
+  const orchestrator = new TutorOrchestrator(engine);
+
+  const result = await orchestrator.execute(makeInput('I did not understood the question.'));
+
+  assert.equal(calls, 1);
+
+  assert.equal(
+    result.meta.metrics.inferenceAttempts,
+
+    1,
+  );
+
+  assert.equal(
+    result.meta.engineVersion,
+
+    TUTOR_CONFIG.ENGINE_VERSION,
+  );
+});
