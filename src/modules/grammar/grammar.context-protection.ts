@@ -104,9 +104,36 @@ const rules: readonly ProtectionRule[] = [
     pattern: /^(?:I|You|He|She|We|They) did (works of charity)[.!]?$/d,
 
     candidates: () => [
-      candidate('charity work', 'works of charity', 'charity work', {
-        naturalAlternative: true,
-      }),
+      // Variant 1:
+      // Model reports the complete phrase replacement.
+
+      candidate(
+        'charity work',
+
+        'works of charity',
+
+        'charity work',
+
+        {
+          naturalAlternative: true,
+        },
+      ),
+
+      // Variant 2:
+      // Model reports only the noun replacement,
+      // but the full fix contains the phrase rewrite.
+
+      candidate(
+        'charity work',
+
+        'works',
+
+        'work',
+
+        {
+          naturalAlternative: true,
+        },
+      ),
     ],
   },
 

@@ -460,3 +460,65 @@ test('does not activate protection when grammar is disabled', () => {
 
   assert.ok(!result.normalizedFields.includes('False correction prevented: GP007'));
 });
+
+test('GP003 handles actual NVIDIA partial edit response', () => {
+  const result = parse(
+    'I did works of charity.',
+
+    {
+      lang: 'en',
+
+      correct: false,
+
+      fix: 'I did charity work.',
+
+      why: 'Kata kerja did sudah menunjukkan masa lalu, ' + 'jadi works harus diubah menjadi work.',
+
+      edits: [
+        {
+          from: 'works',
+
+          to: 'work',
+        },
+      ],
+
+      idioms: [],
+
+      reply: 'What kind of charity work do you do?',
+    },
+  );
+
+  assert.equal(result.validJson, true);
+
+  assert.equal(result.validSchema, true);
+
+  assert.equal(result.validationError, null);
+
+  assert.equal(result.data?.isCorrect, true);
+
+  assert.equal(
+    result.data?.correctedSentence,
+
+    null,
+  );
+
+  assert.equal(
+    result.data?.naturalAlternative,
+
+    'I did charity work.',
+  );
+
+  assert.deepEqual(
+    result.data?.corrections,
+
+    [],
+  );
+
+  assert.equal(result.data?.explanation, '');
+
+  assert.ok(result.normalizedFields.includes('False correction prevented: GP003'));
+
+  assert.ok(
+    result.normalizedFields.includes('Correction unverified: edits do not reconstruct fix'),
+  );
+});
