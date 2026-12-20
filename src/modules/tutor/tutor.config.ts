@@ -2,7 +2,11 @@ import type { ConversationModelId } from '../conversation/conversation.models.js
 
 import type { ConversationRoutingVersion } from '../conversation/conversation.routing.js';
 
+import { parseGrammarEngineMode } from '../grammar/grammar.version.js';
+
 const engineVersion: ConversationRoutingVersion = 'V7.3';
+
+const grammarEngineMode = parseGrammarEngineMode(process.env.GRAMMAR_ENGINE_MODE);
 
 export const TUTOR_CONFIG = {
   ENGINE_VERSION: engineVersion,
@@ -27,5 +31,8 @@ export const TUTOR_CONFIG = {
 
   LANGUAGE_CONSISTENCY_ENABLED: true,
 
-  GRAMMAR_ENGINE_ENABLED: false,
+  GRAMMAR_ENGINE_MODE: grammarEngineMode,
+
+  // Backward compatibility with previous tests.
+  GRAMMAR_ENGINE_ENABLED: grammarEngineMode !== 'off',
 } as const;

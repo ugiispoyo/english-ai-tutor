@@ -1,0 +1,4599 @@
+[
+  {
+    "configuration": "off",
+    "id": "GI001",
+    "category": "routing",
+    "message": "I did not understood the question.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I did not understand the question.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I did not understand the question.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "understood",
+          "corrected": "understand",
+          "reason": "Kata 'understood' adalah bentuk lalai. Setelah 'did not', gunakan bentuk dasar kerja (understand)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'understood' adalah bentuk lalai. Setelah 'did not', gunakan bentuk dasar kerja (understand).",
+      "reply": "What was the question about?",
+      "speech": "Kalimat yang benar adalah: I did not understand the question. Kata 'understood' adalah bentuk lalai. Setelah 'did not', gunakan bentuk dasar kerja (understand). What was the question about?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI001",
+    "category": "routing",
+    "message": "I did not understood the question.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I did not understand the question.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I did not understand the question.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "understood",
+          "corrected": "understand",
+          "reason": "Kata 'did' adalah auxiliary verb yang sudah lewat waktu (past tense). Setelah did, gunakan bentuk dasar verb (base form), yaitu understand, bukan understood."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'did' adalah auxiliary verb yang sudah lewat waktu (past tense). Setelah did, gunakan bentuk dasar verb (base form), yaitu understand, bukan understood.",
+      "reply": "What part was confusing?",
+      "speech": "Kalimat yang benar adalah: I did not understand the question. Kata 'did' adalah auxiliary verb yang sudah lewat waktu (past tense). Setelah did, gunakan bentuk dasar verb (base form), yaitu understand, bukan understood. What part was confusing?"
+    },
+    "localGrammar": {
+      "original": "I did not understood the question.",
+      "status": "incorrect",
+      "confidence": 0.97,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR001",
+          "category": "auxiliary",
+          "original": "understood",
+          "replacement": "understand",
+          "startIndex": 10,
+          "endIndex": 20,
+          "confidence": 0.97,
+          "explanation": {
+            "en": "Use the base verb after do, does, or did.",
+            "id": "Gunakan kata kerja bentuk dasar (V1) setelah do, does, atau did."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "I did not understand the question.",
+      "tokenCount": 7,
+      "processingTimeMs": 2.0516
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI001",
+    "category": "routing",
+    "message": "I did not understood the question.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I did not understand the question.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I did not understand the question.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "understood",
+          "corrected": "understand",
+          "reason": "Kata kerja 'understand' setelah auxiliary 'did not' harus dalam bentuk dasar (base form)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata kerja 'understand' setelah auxiliary 'did not' harus dalam bentuk dasar (base form).",
+      "reply": "What part was unclear?",
+      "speech": "Kalimat yang benar adalah: I did not understand the question. Kata kerja 'understand' setelah auxiliary 'did not' harus dalam bentuk dasar (base form). What part was unclear?"
+    },
+    "localGrammar": {
+      "original": "I did not understood the question.",
+      "status": "incorrect",
+      "confidence": 0.97,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR001",
+          "category": "auxiliary",
+          "original": "understood",
+          "replacement": "understand",
+          "startIndex": 10,
+          "endIndex": 20,
+          "confidence": 0.97,
+          "explanation": {
+            "en": "Use the base verb after do, does, or did.",
+            "id": "Gunakan kata kerja bentuk dasar (V1) setelah do, does, atau did."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "I did not understand the question.",
+      "tokenCount": 7,
+      "processingTimeMs": 2.7587
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI002",
+    "category": "routing",
+    "message": "There are too much people in this room.",
+    "expectedCorrect": false,
+    "expectedCorrection": "There are too many people in this room.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "There are too many people in this room.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "much",
+          "corrected": "many",
+          "reason": "Kata 'many' digunakan untuk nama benda yang dapat dihitung (countable) dalam bentuk jamak, sedangkan 'much' digunakan untuk nama benda yang tidak dapat dihitung."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'many' digunakan untuk nama benda yang dapat dihitung (countable) dalam bentuk jamak, sedangkan 'much' digunakan untuk nama benda yang tidak dapat dihitung.",
+      "reply": "How many people are in this room?",
+      "speech": "Kalimat yang benar adalah: There are too many people in this room. Kata 'many' digunakan untuk nama benda yang dapat dihitung (countable) dalam bentuk jamak, sedangkan 'much' digunakan untuk nama benda yang tidak dapat dihitung. How many people are in this room?"
+    },
+    "localGrammar": {
+      "original": "There are too much people in this room.",
+      "status": "incorrect",
+      "confidence": 0.98,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR006",
+          "category": "quantifier",
+          "original": "much",
+          "replacement": "many",
+          "startIndex": 14,
+          "endIndex": 18,
+          "confidence": 0.98,
+          "explanation": {
+            "en": "Use many with plural countable nouns.",
+            "id": "Gunakan many untuk kata benda jamak yang dapat dihitung."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "There are too many people in this room.",
+      "tokenCount": 9,
+      "processingTimeMs": 0.3709
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI002",
+    "category": "routing",
+    "message": "There are too much people in this room.",
+    "expectedCorrect": false,
+    "expectedCorrection": "There are too many people in this room.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "There are too many people in this room.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "much",
+          "corrected": "many",
+          "reason": "Kata 'many' digunakan untuk nama benda yang dapat dihitung (countable nouns) seperti 'people'. Gunakan 'much' hanya untuk kata tidak dapat dihitung."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'many' digunakan untuk nama benda yang dapat dihitung (countable nouns) seperti 'people'. Gunakan 'much' hanya untuk kata tidak dapat dihitung.",
+      "reply": "How many people are in this room?",
+      "speech": "Kalimat yang benar adalah: There are too many people in this room. Kata 'many' digunakan untuk nama benda yang dapat dihitung (countable nouns) seperti 'people'. Gunakan 'much' hanya untuk kata tidak dapat dihitung. How many people are in this room?"
+    },
+    "localGrammar": {
+      "original": "There are too much people in this room.",
+      "status": "incorrect",
+      "confidence": 0.98,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR006",
+          "category": "quantifier",
+          "original": "much",
+          "replacement": "many",
+          "startIndex": 14,
+          "endIndex": 18,
+          "confidence": 0.98,
+          "explanation": {
+            "en": "Use many with plural countable nouns.",
+            "id": "Gunakan many untuk kata benda jamak yang dapat dihitung."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "There are too many people in this room.",
+      "tokenCount": 9,
+      "processingTimeMs": 2.9581
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI002",
+    "category": "routing",
+    "message": "There are too much people in this room.",
+    "expectedCorrect": false,
+    "expectedCorrection": "There are too many people in this room.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "There are too many people in this room.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "too much",
+          "corrected": "too many",
+          "reason": "Kata 'too much' digunakan untuk jumlah yang tidak dapat dihitung (uncountable), sedangkan 'people' adalah jamak dari 'person' yang dapat dihitung (countable). Gunakan 'too many' untuk benda yang dapat dihitung."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'too much' digunakan untuk jumlah yang tidak dapat dihitung (uncountable), sedangkan 'people' adalah jamak dari 'person' yang dapat dihitung (countable). Gunakan 'too many' untuk benda yang dapat dihitung.",
+      "reply": "Is this room usually this crowded?",
+      "speech": "Kalimat yang benar adalah: There are too many people in this room. Kata 'too much' digunakan untuk jumlah yang tidak dapat dihitung (uncountable), sedangkan 'people' adalah jamak dari 'person' yang dapat dihitung (countable). Gunakan 'too many' untuk benda yang dapat dihitung. Is this room usually this crowded?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI003",
+    "category": "routing",
+    "message": "My brother have two children.",
+    "expectedCorrect": false,
+    "expectedCorrection": "My brother has two children.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "My brother has two children.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "have",
+          "corrected": "has",
+          "reason": "Subjek my brother membutuhkan kata kerja berakhiran s."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Subjek my brother membutuhkan kata kerja berakhiran s.",
+      "reply": "How old are his children?",
+      "speech": "Kalimat yang benar adalah: My brother has two children. Subjek my brother membutuhkan kata kerja berakhiran s. How old are his children?"
+    },
+    "localGrammar": {
+      "original": "My brother have two children.",
+      "status": "incorrect",
+      "confidence": 0.96,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR003",
+          "category": "subject_verb_agreement",
+          "original": "have",
+          "replacement": "has",
+          "startIndex": 11,
+          "endIndex": 15,
+          "confidence": 0.96,
+          "explanation": {
+            "en": "A third-person singular subject takes a singular present-tense verb.",
+            "id": "Subjek orang ketiga tunggal menggunakan bentuk kata kerja present dengan -s/-es atau bentuk khusus seperti has."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "My brother has two children.",
+      "tokenCount": 6,
+      "processingTimeMs": 0.2458
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI003",
+    "category": "routing",
+    "message": "My brother have two children.",
+    "expectedCorrect": false,
+    "expectedCorrection": "My brother has two children.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "My brother has two children.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "have",
+          "corrected": "has",
+          "reason": "Subjek my brother membutuhkan kata kerja has karena he/she/it. Tense present simple."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Subjek my brother membutuhkan kata kerja has karena he/she/it. Tense present simple.",
+      "reply": "How old are his children?",
+      "speech": "Kalimat yang benar adalah: My brother has two children. Subjek my brother membutuhkan kata kerja has karena he/she/it. Tense present simple. How old are his children?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI003",
+    "category": "routing",
+    "message": "My brother have two children.",
+    "expectedCorrect": false,
+    "expectedCorrection": "My brother has two children.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "My brother has two children.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "have",
+          "corrected": "has",
+          "reason": "Subjek my brother membutuhkan kata kerja berakhiran s (has) karena he/she/it tunggal."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Subjek my brother membutuhkan kata kerja berakhiran s (has) karena he/she/it tunggal.",
+      "reply": "How old are his children?",
+      "speech": "Kalimat yang benar adalah: My brother has two children. Subjek my brother membutuhkan kata kerja berakhiran s (has) karena he/she/it tunggal. How old are his children?"
+    },
+    "localGrammar": {
+      "original": "My brother have two children.",
+      "status": "incorrect",
+      "confidence": 0.96,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR003",
+          "category": "subject_verb_agreement",
+          "original": "have",
+          "replacement": "has",
+          "startIndex": 11,
+          "endIndex": 15,
+          "confidence": 0.96,
+          "explanation": {
+            "en": "A third-person singular subject takes a singular present-tense verb.",
+            "id": "Subjek orang ketiga tunggal menggunakan bentuk kata kerja present dengan -s/-es atau bentuk khusus seperti has."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "My brother has two children.",
+      "tokenCount": 6,
+      "processingTimeMs": 0.181
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI004",
+    "category": "routing",
+    "message": "I have been working here for three years.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "How long do you plan to stay?",
+      "speech": "How long do you plan to stay?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI004",
+    "category": "routing",
+    "message": "I have been working here for three years.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "How long do you plan to stay?",
+      "speech": "How long do you plan to stay?"
+    },
+    "localGrammar": {
+      "original": "I have been working here for three years.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 9,
+      "processingTimeMs": 0.1211
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI004",
+    "category": "routing",
+    "message": "I have been working here for three years.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "How long do you plan to stay?",
+      "speech": "How long do you plan to stay?"
+    },
+    "localGrammar": {
+      "original": "I have been working here for three years.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 9,
+      "processingTimeMs": 0.26
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI005",
+    "category": "routing",
+    "message": "Neither of the answers is correct.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "Could you tell me more?",
+      "speech": "Could you tell me more?"
+    },
+    "localGrammar": {
+      "original": "Neither of the answers is correct.",
+      "status": "valid",
+      "confidence": 0.99,
+      "isCorrect": true,
+      "errors": [],
+      "protections": [
+        {
+          "ruleId": "GP001",
+          "original": "is",
+          "allowedAlternative": "are",
+          "startIndex": 23,
+          "endIndex": 25,
+          "coversEntireSentence": true,
+          "confidence": 0.99,
+          "explanation": "Singular agreement after neither of is valid in standard English."
+        }
+      ],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.134
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI005",
+    "category": "routing",
+    "message": "Neither of the answers is correct.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "Could you tell me more?",
+      "speech": "Could you tell me more?"
+    },
+    "localGrammar": {
+      "original": "Neither of the answers is correct.",
+      "status": "valid",
+      "confidence": 0.99,
+      "isCorrect": true,
+      "errors": [],
+      "protections": [
+        {
+          "ruleId": "GP001",
+          "original": "is",
+          "allowedAlternative": "are",
+          "startIndex": 23,
+          "endIndex": 25,
+          "coversEntireSentence": true,
+          "confidence": 0.99,
+          "explanation": "Singular agreement after neither of is valid in standard English."
+        }
+      ],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.1679
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI005",
+    "category": "routing",
+    "message": "Neither of the answers is correct.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "Neither of the answers are correct.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "is",
+          "corrected": "are",
+          "reason": "Kata 'neither of' dengan frasa nomina (of the answers) biasanya menggunakan benda banyak (plural), sehingga verbnya adalah 'are' bukan 'is'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'neither of' dengan frasa nomina (of the answers) biasanya menggunakan benda banyak (plural), sehingga verbnya adalah 'are' bukan 'is'.",
+      "reply": "What were the questions about?",
+      "speech": "Kalimat yang benar adalah: Neither of the answers are correct. Kata 'neither of' dengan frasa nomina (of the answers) biasanya menggunakan benda banyak (plural), sehingga verbnya adalah 'are' bukan 'is'. What were the questions about?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI006",
+    "category": "routing",
+    "message": "Saya sedang memperbaiki bug di server.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That sounds challenging! What kind of bug are you fixing?",
+      "speech": "That sounds challenging! What kind of bug are you fixing?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI006",
+    "category": "routing",
+    "message": "Saya sedang memperbaiki bug di server.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That sounds challenging! What kind of bug are you fixing?",
+      "speech": "That sounds challenging! What kind of bug are you fixing?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI006",
+    "category": "routing",
+    "message": "Saya sedang memperbaiki bug di server.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That sounds challenging! What kind of bug are you fixing?",
+      "speech": "That sounds challenging! What kind of bug are you fixing?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI007",
+    "category": "routing",
+    "message": "Saya sudah menyelesaikan pekerjaan hari ini.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That's great! What would you like to practice today?",
+      "speech": "That's great! What would you like to practice today?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI007",
+    "category": "routing",
+    "message": "Saya sudah menyelesaikan pekerjaan hari ini.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That's great! What did you do after finishing work?",
+      "speech": "That's great! What did you do after finishing work?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI007",
+    "category": "routing",
+    "message": "Saya sudah menyelesaikan pekerjaan hari ini.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That's great! What did you do after finishing work?",
+      "speech": "That's great! What did you do after finishing work?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI008",
+    "category": "routing",
+    "message": "Aku ingin belajar bahasa Inggris setiap hari.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That's a great goal! How many minutes per day would you like to practice?",
+      "speech": "That's a great goal! How many minutes per day would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI008",
+    "category": "routing",
+    "message": "Aku ingin belajar bahasa Inggris setiap hari.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That's a great goal! How many minutes per day would you like to practice?",
+      "speech": "That's a great goal! How many minutes per day would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI008",
+    "category": "routing",
+    "message": "Aku ingin belajar bahasa Inggris setiap hari.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That's a great goal! How many minutes per day would you like to practice?",
+      "speech": "That's a great goal! How many minutes per day would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI009",
+    "category": "routing",
+    "message": "Apa perbedaan antara borrow dan lend?",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "Kedua kata ini berhubungan dengan meminjam, tetapi arahnya berbeda. *Borrow* berarti 'meminjam' (meminjamkan sesuatu kepada seseorang), sedangkan *lend* berarti 'meminjamkan' (memberikan sesuatu kepada orang yang dipinjam).",
+      "reply": "What would you like to practice?",
+      "speech": "Kedua kata ini berhubungan dengan meminjam, tetapi arahnya berbeda. *Borrow* berarti 'meminjam' (meminjamkan sesuatu kepada seseorang), sedangkan *lend* berarti 'meminjamkan' (memberikan sesuatu kepada orang yang dipinjam). What would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI009",
+    "category": "routing",
+    "message": "Apa perbedaan antara borrow dan lend?",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "Kedua kata ini berhubungan dengan 'meminjam', tetapi arahnya berbeda. *Borrow* berarti 'meminjam' (menerima sesuatu sementara dari orang lain). *Lend* berarti 'meminjamkan' (memberikan sesuatu sementara ke orang lain).",
+      "reply": "Can you lend me your pen? vs. Can you borrow my pen?",
+      "speech": "Kedua kata ini berhubungan dengan 'meminjam', tetapi arahnya berbeda. *Borrow* berarti 'meminjam' (menerima sesuatu sementara dari orang lain). *Lend* berarti 'meminjamkan' (memberikan sesuatu sementara ke orang lain). Can you lend me your pen? vs. Can you borrow my pen?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI009",
+    "category": "routing",
+    "message": "Apa perbedaan antara borrow dan lend?",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "'Borrow' berarti meminjam (mengambil sesuatu sementara dengan maksud mengembalikannya), sedangkan 'lend' berarti meminjamkan (memberikan sesuatu sementara kepada orang lain). Perbedaan utamanya terletak pada sudut pandang: 'borrow' dari pihak yang menerima, 'lend' dari pihak yang memberikan.",
+      "reply": "What would you like to practice?",
+      "speech": "'Borrow' berarti meminjam (mengambil sesuatu sementara dengan maksud mengembalikannya), sedangkan 'lend' berarti meminjamkan (memberikan sesuatu sementara kepada orang lain). Perbedaan utamanya terletak pada sudut pandang: 'borrow' dari pihak yang menerima, 'lend' dari pihak yang memberikan. What would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI010",
+    "category": "routing",
+    "message": "Bagaimana cara mengatakan saya belum selesai bekerja?",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "Untuk mengatakan 'saya belum selesai bekerja', Anda bisa menggunakan kalimat:\n'I haven't finished working yet.'\nKalimat ini menggunakan present perfect tense dengan kata 'yet' di akhir untuk menunjukkan bahwa tindakannya masih relevan dengan sekarang dan belum selesai.",
+      "reply": "You can say: 'I haven't finished working yet.'",
+      "speech": "Untuk mengatakan 'saya belum selesai bekerja', Anda bisa menggunakan kalimat:\n'I haven't finished working yet.'\nKalimat ini menggunakan present perfect tense dengan kata 'yet' di akhir untuk menunjukkan bahwa tindakannya masih relevan dengan sekarang dan belum selesai. You can say: 'I haven't finished working yet.'"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI010",
+    "category": "routing",
+    "message": "Bagaimana cara mengatakan saya belum selesai bekerja?",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "Untuk mengatakan 'saya belum selesai bekerja', Anda bisa menggunakan kalimat:\n\n'I haven't finished working yet.'\n\nKalimat ini menggunakan present perfect tense dengan kata 'yet' di akhir untuk menunjukkan bahwa tindakannya masih berlangsung atau belum selesai. Anda juga bisa mengatakan 'I am not done working yet' jika ingin lebih santai.",
+      "reply": "What would you like to practice?",
+      "speech": "Untuk mengatakan 'saya belum selesai bekerja', Anda bisa menggunakan kalimat:\n\n'I haven't finished working yet.'\n\nKalimat ini menggunakan present perfect tense dengan kata 'yet' di akhir untuk menunjukkan bahwa tindakannya masih berlangsung atau belum selesai. Anda juga bisa mengatakan 'I am not done working yet' jika ingin lebih santai. What would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI010",
+    "category": "routing",
+    "message": "Bagaimana cara mengatakan saya belum selesai bekerja?",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "Untuk mengatakan 'saya belum selesai bekerja', Anda bisa menggunakan kalimat: 'I haven't finished working yet.' Kata 'yet' digunakan untuk menunjukkan bahwa tindakan ini masih berlangsung atau belum selesai. Anda juga bisa mengatakan 'I am not done working yet.' yang lebih santai.",
+      "reply": "How do you say 'I haven't finished working yet'?",
+      "speech": "Untuk mengatakan 'saya belum selesai bekerja', Anda bisa menggunakan kalimat: 'I haven't finished working yet.' Kata 'yet' digunakan untuk menunjukkan bahwa tindakan ini masih berlangsung atau belum selesai. Anda juga bisa mengatakan 'I am not done working yet.' yang lebih santai. How do you say 'I haven't finished working yet'?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI011",
+    "category": "routing",
+    "message": "Saya sudah selesai, but I need your help.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "mixed",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What would you like to practice?",
+      "speech": "What would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI011",
+    "category": "routing",
+    "message": "Saya sudah selesai, but I need your help.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "mixed",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What would you like to practice?",
+      "speech": "What would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI011",
+    "category": "routing",
+    "message": "Saya sudah selesai, but I need your help.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "mixed",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What would you like help with?",
+      "speech": "What would you like help with?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI012",
+    "category": "routing",
+    "message": "I am working sekarang dan belum selesai.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "mixed",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "I'm working right now and not finished yet. What would you like to practice?",
+      "speech": "I'm working right now and not finished yet. What would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI012",
+    "category": "routing",
+    "message": "I am working sekarang dan belum selesai.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "mixed",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What would you like to practice?",
+      "speech": "What would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI012",
+    "category": "routing",
+    "message": "I am working sekarang dan belum selesai.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": false,
+    "passed": false,
+    "data": null,
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI013",
+    "category": "expansion",
+    "message": "I have lived here since three years.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I have lived here for three years.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I have lived here for three years.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "since",
+          "corrected": "for",
+          "reason": "Present perfect tense but missing 'for' to show duration. Use 'for' with a period of time."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Present perfect tense but missing 'for' to show duration. Use 'for' with a period of time.",
+      "reply": "How long have you lived here?",
+      "speech": "Kalimat yang benar adalah: I have lived here for three years. Present perfect tense but missing 'for' to show duration. Use 'for' with a period of time. How long have you lived here?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI013",
+    "category": "expansion",
+    "message": "I have lived here since three years.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I have lived here for three years.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I have lived here for three years.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "since",
+          "corrected": "for",
+          "reason": "Present perfect tense but missing 'for' to indicate duration. Use 'for' with a period of time."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Present perfect tense but missing 'for' to indicate duration. Use 'for' with a period of time.",
+      "reply": "How long have you lived here?",
+      "speech": "Kalimat yang benar adalah: I have lived here for three years. Present perfect tense but missing 'for' to indicate duration. Use 'for' with a period of time. How long have you lived here?"
+    },
+    "localGrammar": {
+      "original": "I have lived here since three years.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 8,
+      "processingTimeMs": 0.0723
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI013",
+    "category": "expansion",
+    "message": "I have lived here since three years.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I have lived here for three years.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I have lived here for three years.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "since",
+          "corrected": "for",
+          "reason": "Gunakan 'for' untuk durasi waktu dan 'since' untuk titik waktu mulai."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Gunakan 'for' untuk durasi waktu dan 'since' untuk titik waktu mulai.",
+      "reply": "How long have you lived here?",
+      "speech": "Kalimat yang benar adalah: I have lived here for three years. Gunakan 'for' untuk durasi waktu dan 'since' untuk titik waktu mulai. How long have you lived here?"
+    },
+    "localGrammar": {
+      "original": "I have lived here since three years.",
+      "status": "incorrect",
+      "confidence": 0.96,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR013",
+          "category": "tense",
+          "original": "since",
+          "replacement": "for",
+          "startIndex": 18,
+          "endIndex": 23,
+          "confidence": 0.96,
+          "explanation": {
+            "en": "Use for with a duration and since with a starting point.",
+            "id": "Gunakan for untuk durasi dan since untuk titik awal waktu."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "I have lived here for three years.",
+      "tokenCount": 8,
+      "processingTimeMs": 0.3443
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI014",
+    "category": "expansion",
+    "message": "There is many problems.",
+    "expectedCorrect": false,
+    "expectedCorrection": "There are many problems.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "There are many problems.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "is",
+          "corrected": "are",
+          "reason": "Kata 'many' digunakan dengan benda berjumlah (plural). Gunakan 'are' sebagai kata kerja."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'many' digunakan dengan benda berjumlah (plural). Gunakan 'are' sebagai kata kerja.",
+      "reply": "What kind of problems are you facing?",
+      "speech": "Kalimat yang benar adalah: There are many problems. Kata 'many' digunakan dengan benda berjumlah (plural). Gunakan 'are' sebagai kata kerja. What kind of problems are you facing?"
+    },
+    "localGrammar": {
+      "original": "There is many problems.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 5,
+      "processingTimeMs": 0.2193
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI014",
+    "category": "expansion",
+    "message": "There is many problems.",
+    "expectedCorrect": false,
+    "expectedCorrection": "There are many problems.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "There are many problems.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "is many problems",
+          "corrected": "are many problems",
+          "reason": "Kata many membutuhkan plural noun setelah there are."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata many membutuhkan plural noun setelah there are.",
+      "reply": "What kind of problems are you facing?",
+      "speech": "Kalimat yang benar adalah: There are many problems. Kata many membutuhkan plural noun setelah there are. What kind of problems are you facing?"
+    },
+    "localGrammar": {
+      "original": "There is many problems.",
+      "status": "incorrect",
+      "confidence": 0.95,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR014",
+          "category": "subject_verb_agreement",
+          "original": "is",
+          "replacement": "are",
+          "startIndex": 6,
+          "endIndex": 8,
+          "confidence": 0.95,
+          "explanation": {
+            "en": "Use there are with plural countable nouns in standard English.",
+            "id": "Gunakan there are dengan kata benda jamak dalam standard English."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "There are many problems.",
+      "tokenCount": 5,
+      "processingTimeMs": 0.3507
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI014",
+    "category": "expansion",
+    "message": "There is many problems.",
+    "expectedCorrect": false,
+    "expectedCorrection": "There are many problems.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "There are many problems.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "is",
+          "corrected": "are",
+          "reason": "Kata 'many' digunakan dengan benda berjumlah (plural). 'There is' digunakan untuk benda tunggal."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'many' digunakan dengan benda berjumlah (plural). 'There is' digunakan untuk benda tunggal.",
+      "reply": "What kind of problems are you facing?",
+      "speech": "Kalimat yang benar adalah: There are many problems. Kata 'many' digunakan dengan benda berjumlah (plural). 'There is' digunakan untuk benda tunggal. What kind of problems are you facing?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI015",
+    "category": "expansion",
+    "message": "He suggested to take a break.",
+    "expectedCorrect": false,
+    "expectedCorrection": "He suggested taking a break.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "He suggested taking a break.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "to take",
+          "corrected": "taking",
+          "reason": "Gunakan gerund (take -> taking) setelah kata suggest."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Gunakan gerund (take -> taking) setelah kata suggest.",
+      "reply": "What kind of break did he suggest?",
+      "speech": "Kalimat yang benar adalah: He suggested taking a break. Gunakan gerund (take -> taking) setelah kata suggest. What kind of break did he suggest?"
+    },
+    "localGrammar": {
+      "original": "He suggested to take a break.",
+      "status": "incorrect",
+      "confidence": 0.96,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR015",
+          "category": "verb_complement",
+          "original": "to take",
+          "replacement": "taking",
+          "startIndex": 13,
+          "endIndex": 20,
+          "confidence": 0.96,
+          "explanation": {
+            "en": "Use a gerund when suggest directly introduces an action.",
+            "id": "Gunakan verb-ing ketika suggest langsung diikuti aktivitas yang disarankan."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "He suggested taking a break.",
+      "tokenCount": 7,
+      "processingTimeMs": 0.31
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI015",
+    "category": "expansion",
+    "message": "He suggested to take a break.",
+    "expectedCorrect": false,
+    "expectedCorrection": "He suggested taking a break.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "He suggested taking a break.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "to take",
+          "corrected": "taking",
+          "reason": "Gunakan bentuk gerund (-ing) setelah suggested."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Gunakan bentuk gerund (-ing) setelah suggested.",
+      "reply": "What kind of break did he suggest?",
+      "speech": "Kalimat yang benar adalah: He suggested taking a break. Gunakan bentuk gerund (-ing) setelah suggested. What kind of break did he suggest?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI015",
+    "category": "expansion",
+    "message": "He suggested to take a break.",
+    "expectedCorrect": false,
+    "expectedCorrection": "He suggested taking a break.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "He suggested taking a break.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "to take",
+          "corrected": "taking",
+          "reason": "Gunakan gerund (take) setelah suggested, bukan bentuk dasar (to take)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Gunakan gerund (take) setelah suggested, bukan bentuk dasar (to take).",
+      "reply": "What did he suggest?",
+      "speech": "Kalimat yang benar adalah: He suggested taking a break. Gunakan gerund (take) setelah suggested, bukan bentuk dasar (to take). What did he suggest?"
+    },
+    "localGrammar": {
+      "original": "He suggested to take a break.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.1115
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI016",
+    "category": "expansion",
+    "message": "The informations are useful.",
+    "expectedCorrect": false,
+    "expectedCorrection": "The information is useful.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "The information is useful.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "informations",
+          "corrected": "information",
+          "reason": "Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak pakai 's' dan gunakan 'is' bukan 'are'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak pakai 's' dan gunakan 'is' bukan 'are'.",
+      "reply": "What information was most helpful?",
+      "speech": "Kalimat yang benar adalah: The information is useful. Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak pakai 's' dan gunakan 'is' bukan 'are'. What information was most helpful?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI016",
+    "category": "expansion",
+    "message": "The informations are useful.",
+    "expectedCorrect": false,
+    "expectedCorrection": "The information is useful.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "The information is useful.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "informations",
+          "corrected": "information",
+          "reason": "Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak perlu tambahan 's'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak perlu tambahan 's'.",
+      "reply": "Glad you find it helpful! What other topics interest you?",
+      "speech": "Kalimat yang benar adalah: The information is useful. Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak perlu tambahan 's'. Glad you find it helpful! What other topics interest you?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI016",
+    "category": "expansion",
+    "message": "The informations are useful.",
+    "expectedCorrect": false,
+    "expectedCorrection": "The information is useful.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "The information is useful.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "informations",
+          "corrected": "information",
+          "reason": "Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak pakai 's' dan gunakan 'is' bukan 'are'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak pakai 's' dan gunakan 'is' bukan 'are'.",
+      "reply": "What information was most helpful?",
+      "speech": "Kalimat yang benar adalah: The information is useful. Informasi 'information' adalah kata tidak terbilang (uncountable), jadi tidak pakai 's' dan gunakan 'is' bukan 'are'. What information was most helpful?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI017",
+    "category": "expansion",
+    "message": "We need to discuss about the deployment strategy.",
+    "expectedCorrect": false,
+    "expectedCorrection": "We need to discuss the deployment strategy.",
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What strategy are we discussing?",
+      "speech": "What strategy are we discussing?"
+    },
+    "localGrammar": {
+      "original": "We need to discuss about the deployment strategy.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 9,
+      "processingTimeMs": 0.123
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI017",
+    "category": "expansion",
+    "message": "We need to discuss about the deployment strategy.",
+    "expectedCorrect": false,
+    "expectedCorrection": "We need to discuss the deployment strategy.",
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What specific aspects should we cover?",
+      "speech": "What specific aspects should we cover?"
+    },
+    "localGrammar": {
+      "original": "We need to discuss about the deployment strategy.",
+      "status": "incorrect",
+      "confidence": 0.94,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR017",
+          "category": "verb_complement",
+          "original": "about",
+          "replacement": "",
+          "startIndex": 19,
+          "endIndex": 24,
+          "confidence": 0.94,
+          "explanation": {
+            "en": "Discuss normally takes its topic as a direct object.",
+            "id": "Discuss biasanya langsung diikuti topik pembahasan tanpa preposisi about."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "We need to discuss the deployment strategy.",
+      "tokenCount": 9,
+      "processingTimeMs": 0.3098
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI017",
+    "category": "expansion",
+    "message": "We need to discuss about the deployment strategy.",
+    "expectedCorrect": false,
+    "expectedCorrection": "We need to discuss the deployment strategy.",
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What strategy are we discussing?",
+      "speech": "What strategy are we discussing?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI018",
+    "category": "expansion",
+    "message": "I am responsible for maintain the API.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I am responsible for maintaining the API.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I am responsible for maintaining the API.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "maintain",
+          "corrected": "maintaining",
+          "reason": "Kata kerja setelah preposition 'for' harus bergerak (gerund)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata kerja setelah preposition 'for' harus bergerak (gerund).",
+      "reply": "What API are you responsible for?",
+      "speech": "Kalimat yang benar adalah: I am responsible for maintaining the API. Kata kerja setelah preposition 'for' harus bergerak (gerund). What API are you responsible for?"
+    },
+    "localGrammar": {
+      "original": "I am responsible for maintain the API.",
+      "status": "incorrect",
+      "confidence": 0.96,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR018",
+          "category": "verb_complement",
+          "original": "maintain",
+          "replacement": "maintaining",
+          "startIndex": 21,
+          "endIndex": 29,
+          "confidence": 0.96,
+          "explanation": {
+            "en": "Use a gerund when an action follows the preposition for.",
+            "id": "Gunakan verb-ing jika aktivitas mengikuti preposisi for."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "I am responsible for maintaining the API.",
+      "tokenCount": 8,
+      "processingTimeMs": 0.159
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI018",
+    "category": "expansion",
+    "message": "I am responsible for maintain the API.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I am responsible for maintaining the API.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I am responsible for maintaining the API.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "maintain",
+          "corrected": "maintaining",
+          "reason": "Kata kerja 'maintain' harus berupa bentuk -ing setelah preposition 'for'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata kerja 'maintain' harus berupa bentuk -ing setelah preposition 'for'.",
+      "reply": "What API do you maintain?",
+      "speech": "Kalimat yang benar adalah: I am responsible for maintaining the API. Kata kerja 'maintain' harus berupa bentuk -ing setelah preposition 'for'. What API do you maintain?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI018",
+    "category": "expansion",
+    "message": "I am responsible for maintain the API.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I am responsible for maintaining the API.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I am responsible for maintaining the API.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "maintain",
+          "corrected": "maintaining",
+          "reason": "Kata kerja 'maintain' harus diikuti bentuk -ing karena preposition 'for' diikuti gerund."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata kerja 'maintain' harus diikuti bentuk -ing karena preposition 'for' diikuti gerund.",
+      "reply": "What API do you maintain?",
+      "speech": "Kalimat yang benar adalah: I am responsible for maintaining the API. Kata kerja 'maintain' harus diikuti bentuk -ing karena preposition 'for' diikuti gerund. What API do you maintain?"
+    },
+    "localGrammar": {
+      "original": "I am responsible for maintain the API.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 8,
+      "processingTimeMs": 0.1058
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI019",
+    "category": "expansion",
+    "message": "He is work every day.",
+    "expectedCorrect": false,
+    "expectedCorrection": "He works every day.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "He works every day.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "work",
+          "corrected": "works",
+          "reason": "Subjek he membutuhkan kata kerja berakhiran s."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Subjek he membutuhkan kata kerja berakhiran s.",
+      "reply": "What does he do every day?",
+      "speech": "Kalimat yang benar adalah: He works every day. Subjek he membutuhkan kata kerja berakhiran s. What does he do every day?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI019",
+    "category": "expansion",
+    "message": "He is work every day.",
+    "expectedCorrect": false,
+    "expectedCorrection": "He works every day.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "He works every day.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "work",
+          "corrected": "works",
+          "reason": "Kata kerja work setelah he membutuhkan akhiran -s."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata kerja work setelah he membutuhkan akhiran -s.",
+      "reply": "What does he do every day?",
+      "speech": "Kalimat yang benar adalah: He works every day. Kata kerja work setelah he membutuhkan akhiran -s. What does he do every day?"
+    },
+    "localGrammar": {
+      "original": "He is work every day.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.096
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI019",
+    "category": "expansion",
+    "message": "He is work every day.",
+    "expectedCorrect": false,
+    "expectedCorrection": "He works every day.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "He works every day.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "work",
+          "corrected": "works",
+          "reason": "Subjek he membutuhkan kata kerja berakhiran s."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Subjek he membutuhkan kata kerja berakhiran s.",
+      "reply": "What does he do every day?",
+      "speech": "Kalimat yang benar adalah: He works every day. Subjek he membutuhkan kata kerja berakhiran s. What does he do every day?"
+    },
+    "localGrammar": {
+      "original": "He is work every day.",
+      "status": "uncertain",
+      "confidence": 0.8,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR019",
+          "category": "verb_complement",
+          "original": "is work",
+          "replacement": "works",
+          "startIndex": 3,
+          "endIndex": 10,
+          "confidence": 0.8,
+          "explanation": {
+            "en": "A habitual action normally uses the simple present rather than be plus a base verb.",
+            "id": "Aktivitas rutin biasanya menggunakan simple present, bukan be diikuti kata kerja bentuk dasar."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.333
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI020",
+    "category": "expansion",
+    "message": "She enjoys to read books.",
+    "expectedCorrect": false,
+    "expectedCorrection": "She enjoys reading books.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "She enjoys reading books.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "enjoys to read",
+          "corrected": "enjoys reading",
+          "reason": "Kata enjoy diikuti dengan bentuk dasar (verb + ing), bukan to + verb."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata enjoy diikuti dengan bentuk dasar (verb + ing), bukan to + verb.",
+      "reply": "What kind of books do you enjoy reading?",
+      "speech": "Kalimat yang benar adalah: She enjoys reading books. Kata enjoy diikuti dengan bentuk dasar (verb + ing), bukan to + verb. What kind of books do you enjoy reading?"
+    },
+    "localGrammar": {
+      "original": "She enjoys to read books.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.0688
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI020",
+    "category": "expansion",
+    "message": "She enjoys to read books.",
+    "expectedCorrect": false,
+    "expectedCorrection": "She enjoys reading books.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "She enjoys reading books.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "to read",
+          "corrected": "reading",
+          "reason": "Kata enjoy diikuti gerund (reading), bukan infinitif (to read)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata enjoy diikuti gerund (reading), bukan infinitif (to read).",
+      "reply": "What kind of books do you enjoy reading?",
+      "speech": "Kalimat yang benar adalah: She enjoys reading books. Kata enjoy diikuti gerund (reading), bukan infinitif (to read). What kind of books do you enjoy reading?"
+    },
+    "localGrammar": {
+      "original": "She enjoys to read books.",
+      "status": "incorrect",
+      "confidence": 0.96,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR020",
+          "category": "verb_complement",
+          "original": "to read",
+          "replacement": "reading",
+          "startIndex": 11,
+          "endIndex": 18,
+          "confidence": 0.96,
+          "explanation": {
+            "en": "Use a gerund after enjoy when describing an activity.",
+            "id": "Gunakan verb-ing setelah enjoy ketika menjelaskan suatu aktivitas."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "She enjoys reading books.",
+      "tokenCount": 6,
+      "processingTimeMs": 0.1313
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI020",
+    "category": "expansion",
+    "message": "She enjoys to read books.",
+    "expectedCorrect": false,
+    "expectedCorrection": "She enjoys reading books.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "She enjoys reading books.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "to read",
+          "corrected": "reading",
+          "reason": "Kata enjoy diikuti gerund (reading), bukan infinitif (to read)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata enjoy diikuti gerund (reading), bukan infinitif (to read).",
+      "reply": "What kind of books do you enjoy reading?",
+      "speech": "Kalimat yang benar adalah: She enjoys reading books. Kata enjoy diikuti gerund (reading), bukan infinitif (to read). What kind of books do you enjoy reading?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI021",
+    "category": "expansion",
+    "message": "I have a meeting yesterday.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I had a meeting yesterday.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I had a meeting yesterday.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "have",
+          "corrected": "had",
+          "reason": "Kata 'yesterday' menunjuk pada waktu lewat, sehingga kata kerja 'have' harus berubah menjadi 'had' (simple past tense)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'yesterday' menunjuk pada waktu lewat, sehingga kata kerja 'have' harus berubah menjadi 'had' (simple past tense).",
+      "reply": "What was the meeting about?",
+      "speech": "Kalimat yang benar adalah: I had a meeting yesterday. Kata 'yesterday' menunjuk pada waktu lewat, sehingga kata kerja 'have' harus berubah menjadi 'had' (simple past tense). What was the meeting about?"
+    },
+    "localGrammar": {
+      "original": "I have a meeting yesterday.",
+      "status": "uncertain",
+      "confidence": 0.8,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR021",
+          "category": "tense",
+          "original": "have",
+          "replacement": "had",
+          "startIndex": 2,
+          "endIndex": 6,
+          "confidence": 0.8,
+          "explanation": {
+            "en": "A completed event at an explicit past time normally uses the past tense.",
+            "id": "Kejadian yang selesai pada waktu lampau biasanya menggunakan bentuk past tense."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.0828
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI021",
+    "category": "expansion",
+    "message": "I have a meeting yesterday.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I had a meeting yesterday.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I had a meeting yesterday.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "have",
+          "corrected": "had",
+          "reason": "Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'have' harus berubah menjadi 'had' (simple past tense)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'have' harus berubah menjadi 'had' (simple past tense).",
+      "reply": "What was the meeting about?",
+      "speech": "Kalimat yang benar adalah: I had a meeting yesterday. Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'have' harus berubah menjadi 'had' (simple past tense). What was the meeting about?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI021",
+    "category": "expansion",
+    "message": "I have a meeting yesterday.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I had a meeting yesterday.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I had a meeting yesterday.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "have",
+          "corrected": "had",
+          "reason": "Kata 'yesterday' menunjuk pada masa lalu, sehingga kata kerja 'have' harus berubah menjadi 'had' (simple past tense)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'yesterday' menunjuk pada masa lalu, sehingga kata kerja 'have' harus berubah menjadi 'had' (simple past tense).",
+      "reply": "What was the meeting about?",
+      "speech": "Kalimat yang benar adalah: I had a meeting yesterday. Kata 'yesterday' menunjuk pada masa lalu, sehingga kata kerja 'have' harus berubah menjadi 'had' (simple past tense). What was the meeting about?"
+    },
+    "localGrammar": {
+      "original": "I have a meeting yesterday.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.0995
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI022",
+    "category": "expansion",
+    "message": "This book is more better.",
+    "expectedCorrect": false,
+    "expectedCorrection": "This book is better.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "This book is better.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "more better",
+          "corrected": "better",
+          "reason": "Kata 'more' tidak perlu digunakan karena 'better' sudah merupakan bentuk perbandingan dari 'good'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'more' tidak perlu digunakan karena 'better' sudah merupakan bentuk perbandingan dari 'good'.",
+      "reply": "What kind of book is it?",
+      "speech": "Kalimat yang benar adalah: This book is better. Kata 'more' tidak perlu digunakan karena 'better' sudah merupakan bentuk perbandingan dari 'good'. What kind of book is it?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI022",
+    "category": "expansion",
+    "message": "This book is more better.",
+    "expectedCorrect": false,
+    "expectedCorrection": "This book is better.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "This book is better.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "more better",
+          "corrected": "better",
+          "reason": "Kata 'better' sudah bermakna 'lebih baik', jadi tidak perlu tambah 'more'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'better' sudah bermakna 'lebih baik', jadi tidak perlu tambah 'more'.",
+      "reply": "What kind of book is it?",
+      "speech": "Kalimat yang benar adalah: This book is better. Kata 'better' sudah bermakna 'lebih baik', jadi tidak perlu tambah 'more'. What kind of book is it?"
+    },
+    "localGrammar": {
+      "original": "This book is more better.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.0741
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI022",
+    "category": "expansion",
+    "message": "This book is more better.",
+    "expectedCorrect": false,
+    "expectedCorrection": "This book is better.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "This book is better.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "more better",
+          "corrected": "better",
+          "reason": "Kata 'better' sudah merupakan bentuk perbandingan dari 'good'. Jangan gunakan 'more' bersama dengan bentuk perbandingan yang sudah ada."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'better' sudah merupakan bentuk perbandingan dari 'good'. Jangan gunakan 'more' bersama dengan bentuk perbandingan yang sudah ada.",
+      "reply": "What kind of book is it?",
+      "speech": "Kalimat yang benar adalah: This book is better. Kata 'better' sudah merupakan bentuk perbandingan dari 'good'. Jangan gunakan 'more' bersama dengan bentuk perbandingan yang sudah ada. What kind of book is it?"
+    },
+    "localGrammar": {
+      "original": "This book is more better.",
+      "status": "incorrect",
+      "confidence": 0.96,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR022",
+          "category": "verb_complement",
+          "original": "more",
+          "replacement": "",
+          "startIndex": 13,
+          "endIndex": 17,
+          "confidence": 0.96,
+          "explanation": {
+            "en": "Better and worse are already comparative forms.",
+            "id": "Better dan worse sudah merupakan bentuk comparative sehingga tidak memerlukan more."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "This book is better.",
+      "tokenCount": 6,
+      "processingTimeMs": 0.0992
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI023",
+    "category": "expansion",
+    "message": "She is married with him.",
+    "expectedCorrect": false,
+    "expectedCorrection": "She is married to him.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "She is married to him.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "with",
+          "corrected": "to",
+          "reason": "Kata 'married' memerlukan preposition 'to' untuk menunjukkan pasangan suami istri."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'married' memerlukan preposition 'to' untuk menunjukkan pasangan suami istri.",
+      "reply": "How long have they been married?",
+      "speech": "Kalimat yang benar adalah: She is married to him. Kata 'married' memerlukan preposition 'to' untuk menunjukkan pasangan suami istri. How long have they been married?"
+    },
+    "localGrammar": {
+      "original": "She is married with him.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.0732
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI023",
+    "category": "expansion",
+    "message": "She is married with him.",
+    "expectedCorrect": false,
+    "expectedCorrection": "She is married to him.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "She is married to him.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "with",
+          "corrected": "to",
+          "reason": "Gunakan 'married to' untuk menyatakan pasangan suami istri."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Gunakan 'married to' untuk menyatakan pasangan suami istri.",
+      "reply": "Who is she married to?",
+      "speech": "Kalimat yang benar adalah: She is married to him. Gunakan 'married to' untuk menyatakan pasangan suami istri. Who is she married to?"
+    },
+    "localGrammar": {
+      "original": "She is married with him.",
+      "status": "uncertain",
+      "confidence": 0.82,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR023",
+          "category": "verb_complement",
+          "original": "with",
+          "replacement": "to",
+          "startIndex": 15,
+          "endIndex": 19,
+          "confidence": 0.82,
+          "explanation": {
+            "en": "Use married to when referring to a spouse.",
+            "id": "Gunakan married to ketika menyatakan hubungan dengan pasangan."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.1296
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI023",
+    "category": "expansion",
+    "message": "She is married with him.",
+    "expectedCorrect": false,
+    "expectedCorrection": "She is married to him.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "She is married to him.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "married with",
+          "corrected": "married to",
+          "reason": "Kata hubungannya adalah 'married to', bukan 'married with'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata hubungannya adalah 'married to', bukan 'married with'.",
+      "reply": "How long have they been married?",
+      "speech": "Kalimat yang benar adalah: She is married to him. Kata hubungannya adalah 'married to', bukan 'married with'. How long have they been married?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI024",
+    "category": "expansion",
+    "message": "I want that you help me.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I want you to help me.",
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "Sure, what would you like to practice?",
+      "speech": "Sure, what would you like to practice?"
+    },
+    "localGrammar": {
+      "original": "I want that you help me.",
+      "status": "incorrect",
+      "confidence": 0.94,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR024",
+          "category": "verb_complement",
+          "original": "that you help",
+          "replacement": "you to help",
+          "startIndex": 7,
+          "endIndex": 20,
+          "confidence": 0.94,
+          "explanation": {
+            "en": "Use want plus an object and a to-infinitive for a desired action by someone.",
+            "id": "Gunakan want + object + to-infinitive untuk menyatakan tindakan yang diinginkan dari seseorang."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "I want you to help me.",
+      "tokenCount": 7,
+      "processingTimeMs": 0.383
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI024",
+    "category": "expansion",
+    "message": "I want that you help me.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I want you to help me.",
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "I'd be happy to help! What do you need assistance with?",
+      "speech": "I'd be happy to help! What do you need assistance with?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI024",
+    "category": "expansion",
+    "message": "I want that you help me.",
+    "expectedCorrect": false,
+    "expectedCorrection": "I want you to help me.",
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "How can I help you today?",
+      "speech": "How can I help you today?"
+    },
+    "localGrammar": {
+      "original": "I want that you help me.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.0854
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI025",
+    "category": "advisory",
+    "message": "Yesterday I go to the office.",
+    "expectedCorrect": false,
+    "expectedCorrection": "Yesterday I went to the office.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "Yesterday I went to the office.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "go",
+          "corrected": "went",
+          "reason": "Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'go' harus berubah menjadi 'went' (simple past) atau 'have gone' (present perfect)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'go' harus berubah menjadi 'went' (simple past) atau 'have gone' (present perfect).",
+      "reply": "What did you do at the office?",
+      "speech": "Kalimat yang benar adalah: Yesterday I went to the office. Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'go' harus berubah menjadi 'went' (simple past) atau 'have gone' (present perfect). What did you do at the office?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI025",
+    "category": "advisory",
+    "message": "Yesterday I go to the office.",
+    "expectedCorrect": false,
+    "expectedCorrection": "Yesterday I went to the office.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "Yesterday I went to the office.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "go",
+          "corrected": "went",
+          "reason": "Kata 'yesterday' menandakan waktu lampau, sehingga kata kerja harus menggunakan simple past (went) bukan present (go)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'yesterday' menandakan waktu lampau, sehingga kata kerja harus menggunakan simple past (went) bukan present (go).",
+      "reply": "What did you do at the office?",
+      "speech": "Kalimat yang benar adalah: Yesterday I went to the office. Kata 'yesterday' menandakan waktu lampau, sehingga kata kerja harus menggunakan simple past (went) bukan present (go). What did you do at the office?"
+    },
+    "localGrammar": {
+      "original": "Yesterday I go to the office.",
+      "status": "uncertain",
+      "confidence": 0.8,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR009",
+          "category": "tense",
+          "original": "go",
+          "replacement": "went",
+          "startIndex": 12,
+          "endIndex": 14,
+          "confidence": 0.8,
+          "explanation": {
+            "en": "A completed past event normally uses the simple past.",
+            "id": "Kejadian yang selesai pada waktu lampau biasanya menggunakan simple past."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.2499
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI025",
+    "category": "advisory",
+    "message": "Yesterday I go to the office.",
+    "expectedCorrect": false,
+    "expectedCorrection": "Yesterday I went to the office.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "Yesterday I went to the office.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "go",
+          "corrected": "went",
+          "reason": "Kata 'yesterday' menandakan waktu lalu, sehingga kata kerja harus menggunakan simple past tense. 'Go' berubah menjadi 'went'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'yesterday' menandakan waktu lalu, sehingga kata kerja harus menggunakan simple past tense. 'Go' berubah menjadi 'went'.",
+      "reply": "Where did you go yesterday?",
+      "speech": "Kalimat yang benar adalah: Yesterday I went to the office. Kata 'yesterday' menandakan waktu lalu, sehingga kata kerja harus menggunakan simple past tense. 'Go' berubah menjadi 'went'. Where did you go yesterday?"
+    },
+    "localGrammar": {
+      "original": "Yesterday I go to the office.",
+      "status": "uncertain",
+      "confidence": 0.8,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR009",
+          "category": "tense",
+          "original": "go",
+          "replacement": "went",
+          "startIndex": 12,
+          "endIndex": 14,
+          "confidence": 0.8,
+          "explanation": {
+            "en": "A completed past event normally uses the simple past.",
+            "id": "Kejadian yang selesai pada waktu lampau biasanya menggunakan simple past."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.1768
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI026",
+    "category": "advisory",
+    "message": "Last night I watch a movie.",
+    "expectedCorrect": false,
+    "expectedCorrection": "Last night I watched a movie.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "Last night I watched a movie.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "watch",
+          "corrected": "watched",
+          "reason": "Kata 'last night' menunjuk pada masa lalu, sehingga kata kerja harus menggunakan simple past (watched) bukan present (watch)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'last night' menunjuk pada masa lalu, sehingga kata kerja harus menggunakan simple past (watched) bukan present (watch).",
+      "reply": "What movie did you watch?",
+      "speech": "Kalimat yang benar adalah: Last night I watched a movie. Kata 'last night' menunjuk pada masa lalu, sehingga kata kerja harus menggunakan simple past (watched) bukan present (watch). What movie did you watch?"
+    },
+    "localGrammar": {
+      "original": "Last night I watch a movie.",
+      "status": "uncertain",
+      "confidence": 0.8,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR009",
+          "category": "tense",
+          "original": "watch",
+          "replacement": "watched",
+          "startIndex": 13,
+          "endIndex": 18,
+          "confidence": 0.8,
+          "explanation": {
+            "en": "A completed past event normally uses the simple past.",
+            "id": "Kejadian yang selesai pada waktu lampau biasanya menggunakan simple past."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.5045
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI026",
+    "category": "advisory",
+    "message": "Last night I watch a movie.",
+    "expectedCorrect": false,
+    "expectedCorrection": "Last night I watched a movie.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "Last night I watched a movie.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "watch",
+          "corrected": "watched",
+          "reason": "Kata 'last night' menunjuk pada masa lalu, sehingga kata kerja harus menggunakan simple past (watched) bukan present (watch)."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'last night' menunjuk pada masa lalu, sehingga kata kerja harus menggunakan simple past (watched) bukan present (watch).",
+      "reply": "What movie did you watch?",
+      "speech": "Kalimat yang benar adalah: Last night I watched a movie. Kata 'last night' menunjuk pada masa lalu, sehingga kata kerja harus menggunakan simple past (watched) bukan present (watch). What movie did you watch?"
+    },
+    "localGrammar": {
+      "original": "Last night I watch a movie.",
+      "status": "uncertain",
+      "confidence": 0.8,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR009",
+          "category": "tense",
+          "original": "watch",
+          "replacement": "watched",
+          "startIndex": 13,
+          "endIndex": 18,
+          "confidence": 0.8,
+          "explanation": {
+            "en": "A completed past event normally uses the simple past.",
+            "id": "Kejadian yang selesai pada waktu lampau biasanya menggunakan simple past."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.3496
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI026",
+    "category": "advisory",
+    "message": "Last night I watch a movie.",
+    "expectedCorrect": false,
+    "expectedCorrection": "Last night I watched a movie.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "Last night I watched a movie.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "watch",
+          "corrected": "watched",
+          "reason": "Kata 'last night' menunjuk pada masa lalu, sehingga kata kerja 'watch' harus berubah menjadi bentuk lampau 'watched'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'last night' menunjuk pada masa lalu, sehingga kata kerja 'watch' harus berubah menjadi bentuk lampau 'watched'.",
+      "reply": "What movie did you watch?",
+      "speech": "Kalimat yang benar adalah: Last night I watched a movie. Kata 'last night' menunjuk pada masa lalu, sehingga kata kerja 'watch' harus berubah menjadi bentuk lampau 'watched'. What movie did you watch?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI027",
+    "category": "advisory",
+    "message": "If I will have time, I will call you.",
+    "expectedCorrect": false,
+    "expectedCorrection": "If I have time, I will call you.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "If I have time, I will call you.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "will have",
+          "corrected": "have",
+          "reason": "Kata 'will' tidak seharusnya muncul setelah 'if' dalam kalimat first conditional. Gunakan zaman present sederhana."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'will' tidak seharusnya muncul setelah 'if' dalam kalimat first conditional. Gunakan zaman present sederhana.",
+      "reply": "Do you often have free time?",
+      "speech": "Kalimat yang benar adalah: If I have time, I will call you. Kata 'will' tidak seharusnya muncul setelah 'if' dalam kalimat first conditional. Gunakan zaman present sederhana. Do you often have free time?"
+    },
+    "localGrammar": {
+      "original": "If I will have time, I will call you.",
+      "status": "uncertain",
+      "confidence": 0.75,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR012",
+          "category": "conditional",
+          "original": "will",
+          "replacement": "",
+          "startIndex": 5,
+          "endIndex": 9,
+          "confidence": 0.75,
+          "explanation": {
+            "en": "Ordinary first conditionals normally use the present tense in the if-clause.",
+            "id": "First conditional biasanya menggunakan simple present pada if-clause."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 11,
+      "processingTimeMs": 0.0706
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI027",
+    "category": "advisory",
+    "message": "If I will have time, I will call you.",
+    "expectedCorrect": false,
+    "expectedCorrection": "If I have time, I will call you.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "If I have time, I will call you.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "will have",
+          "corrected": "have",
+          "reason": "Kata 'will' tidak perlu diikuti setelah 'if'. Gunakan zaman present sederhana."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'will' tidak perlu diikuti setelah 'if'. Gunakan zaman present sederhana.",
+      "reply": "Good! When will you call?",
+      "speech": "Kalimat yang benar adalah: If I have time, I will call you. Kata 'will' tidak perlu diikuti setelah 'if'. Gunakan zaman present sederhana. Good! When will you call?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI027",
+    "category": "advisory",
+    "message": "If I will have time, I will call you.",
+    "expectedCorrect": false,
+    "expectedCorrection": "If I have time, I will call you.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "If I have time, I will call you.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "will have",
+          "corrected": "have",
+          "reason": "Kata 'will' tidak perlu di klausa 'if'. Gunakan zaman present sederhana."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'will' tidak perlu di klausa 'if'. Gunakan zaman present sederhana.",
+      "reply": "Good! What time works best for you?",
+      "speech": "Kalimat yang benar adalah: If I have time, I will call you. Kata 'will' tidak perlu di klausa 'if'. Gunakan zaman present sederhana. Good! What time works best for you?"
+    },
+    "localGrammar": {
+      "original": "If I will have time, I will call you.",
+      "status": "uncertain",
+      "confidence": 0.75,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR012",
+          "category": "conditional",
+          "original": "will",
+          "replacement": "",
+          "startIndex": 5,
+          "endIndex": 9,
+          "confidence": 0.75,
+          "explanation": {
+            "en": "Ordinary first conditionals normally use the present tense in the if-clause.",
+            "id": "First conditional biasanya menggunakan simple present pada if-clause."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 11,
+      "processingTimeMs": 0.109
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI028",
+    "category": "advisory",
+    "message": "If we will finish early, we will go home.",
+    "expectedCorrect": false,
+    "expectedCorrection": "If we finish early, we will go home.",
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That sounds like a good plan. What time do you expect to finish?",
+      "speech": "That sounds like a good plan. What time do you expect to finish?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI028",
+    "category": "advisory",
+    "message": "If we will finish early, we will go home.",
+    "expectedCorrect": false,
+    "expectedCorrection": "If we finish early, we will go home.",
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "Great! What time do you expect to finish?",
+      "speech": "Great! What time do you expect to finish?"
+    },
+    "localGrammar": {
+      "original": "If we will finish early, we will go home.",
+      "status": "uncertain",
+      "confidence": 0.75,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR012",
+          "category": "conditional",
+          "original": "will",
+          "replacement": "",
+          "startIndex": 6,
+          "endIndex": 10,
+          "confidence": 0.75,
+          "explanation": {
+            "en": "Ordinary first conditionals normally use the present tense in the if-clause.",
+            "id": "First conditional biasanya menggunakan simple present pada if-clause."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 11,
+      "processingTimeMs": 0.1112
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI028",
+    "category": "advisory",
+    "message": "If we will finish early, we will go home.",
+    "expectedCorrect": false,
+    "expectedCorrection": "If we finish early, we will go home.",
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What time will you finish?",
+      "speech": "What time will you finish?"
+    },
+    "localGrammar": {
+      "original": "If we will finish early, we will go home.",
+      "status": "uncertain",
+      "confidence": 0.75,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR012",
+          "category": "conditional",
+          "original": "will",
+          "replacement": "",
+          "startIndex": 6,
+          "endIndex": 10,
+          "confidence": 0.75,
+          "explanation": {
+            "en": "Ordinary first conditionals normally use the present tense in the if-clause.",
+            "id": "First conditional biasanya menggunakan simple present pada if-clause."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 11,
+      "processingTimeMs": 0.1436
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI029",
+    "category": "advisory",
+    "message": "She has a class yesterday.",
+    "expectedCorrect": false,
+    "expectedCorrection": "She had a class yesterday.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "She had a class yesterday.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "has",
+          "corrected": "had",
+          "reason": "Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'has' harus berubah menjadi 'had'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'has' harus berubah menjadi 'had'.",
+      "reply": "What time was the class?",
+      "speech": "Kalimat yang benar adalah: She had a class yesterday. Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'has' harus berubah menjadi 'had'. What time was the class?"
+    },
+    "localGrammar": {
+      "original": "She has a class yesterday.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.0883
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI029",
+    "category": "advisory",
+    "message": "She has a class yesterday.",
+    "expectedCorrect": false,
+    "expectedCorrection": "She had a class yesterday.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "She had a class yesterday.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "has",
+          "corrected": "had",
+          "reason": "Kata 'yesterday' menandakan waktu masa lalu, sehingga kata kerja 'has' harus berubah menjadi 'had'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'yesterday' menandakan waktu masa lalu, sehingga kata kerja 'has' harus berubah menjadi 'had'.",
+      "reply": "What time was the class?",
+      "speech": "Kalimat yang benar adalah: She had a class yesterday. Kata 'yesterday' menandakan waktu masa lalu, sehingga kata kerja 'has' harus berubah menjadi 'had'. What time was the class?"
+    },
+    "localGrammar": {
+      "original": "She has a class yesterday.",
+      "status": "uncertain",
+      "confidence": 0.8,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR021",
+          "category": "tense",
+          "original": "has",
+          "replacement": "had",
+          "startIndex": 4,
+          "endIndex": 7,
+          "confidence": 0.8,
+          "explanation": {
+            "en": "A completed event at an explicit past time normally uses the past tense.",
+            "id": "Kejadian yang selesai pada waktu lampau biasanya menggunakan bentuk past tense."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.1488
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI029",
+    "category": "advisory",
+    "message": "She has a class yesterday.",
+    "expectedCorrect": false,
+    "expectedCorrection": "She had a class yesterday.",
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "She had a class yesterday.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "has",
+          "corrected": "had",
+          "reason": "Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'has' harus berubah menjadi 'had'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'has' harus berubah menjadi 'had'.",
+      "reply": "What did she do in the class?",
+      "speech": "Kalimat yang benar adalah: She had a class yesterday. Kata 'yesterday' menunjukkan masa lalu, sehingga kata kerja 'has' harus berubah menjadi 'had'. What did she do in the class?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI030",
+    "category": "advisory",
+    "message": "If you will help me, we can finish earlier.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "If you help me, we can finish earlier.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "will help",
+          "corrected": "help",
+          "reason": "Kondisional pertama biasanya menggunakan present tense setelah if."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kondisional pertama biasanya menggunakan present tense setelah if.",
+      "reply": "What time works best for you?",
+      "speech": "Kalimat yang benar adalah: If you help me, we can finish earlier. Kondisional pertama biasanya menggunakan present tense setelah if. What time works best for you?"
+    },
+    "localGrammar": {
+      "original": "If you will help me, we can finish earlier.",
+      "status": "uncertain",
+      "confidence": 0.75,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR012",
+          "category": "conditional",
+          "original": "will",
+          "replacement": "",
+          "startIndex": 7,
+          "endIndex": 11,
+          "confidence": 0.75,
+          "explanation": {
+            "en": "Ordinary first conditionals normally use the present tense in the if-clause.",
+            "id": "First conditional biasanya menggunakan simple present pada if-clause."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 11,
+      "processingTimeMs": 0.1255
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI030",
+    "category": "advisory",
+    "message": "If you will help me, we can finish earlier.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "I'd be happy to help. What do you need assistance with?",
+      "speech": "I'd be happy to help. What do you need assistance with?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI030",
+    "category": "advisory",
+    "message": "If you will help me, we can finish earlier.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "If you help me, we can finish earlier.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "will help",
+          "corrected": "help",
+          "reason": "Kondisional pertama biasanya gunakan present tense (help) setelah if, bukan will."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kondisional pertama biasanya gunakan present tense (help) setelah if, bukan will.",
+      "reply": "What time works best for you?",
+      "speech": "Kalimat yang benar adalah: If you help me, we can finish earlier. Kondisional pertama biasanya gunakan present tense (help) setelah if, bukan will. What time works best for you?"
+    },
+    "localGrammar": {
+      "original": "If you will help me, we can finish earlier.",
+      "status": "uncertain",
+      "confidence": 0.75,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR012",
+          "category": "conditional",
+          "original": "will",
+          "replacement": "",
+          "startIndex": 7,
+          "endIndex": 11,
+          "confidence": 0.75,
+          "explanation": {
+            "en": "Ordinary first conditionals normally use the present tense in the if-clause.",
+            "id": "First conditional biasanya menggunakan simple present pada if-clause."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 11,
+      "processingTimeMs": 0.0671
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI031",
+    "category": "advisory",
+    "message": "If you will wait here, I will get the manager.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "I'll wait here. What can I help you with?",
+      "speech": "I'll wait here. What can I help you with?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI031",
+    "category": "advisory",
+    "message": "If you will wait here, I will get the manager.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "I'll wait here. What can I help you with?",
+      "speech": "I'll wait here. What can I help you with?"
+    },
+    "localGrammar": {
+      "original": "If you will wait here, I will get the manager.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 12,
+      "processingTimeMs": 0.0935
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI031",
+    "category": "advisory",
+    "message": "If you will wait here, I will get the manager.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "I'll wait here. What can I help you with?",
+      "speech": "I'll wait here. What can I help you with?"
+    },
+    "localGrammar": {
+      "original": "If you will wait here, I will get the manager.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 12,
+      "processingTimeMs": 0.1061
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI032",
+    "category": "advisory",
+    "message": "The informations are pending before the court.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "The information is pending before the court.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "are",
+          "corrected": "is",
+          "reason": "Subjek the informations memerlukan kata kerja singular is. Frasa before the court adalah frasa prepositional yang tidak mempengaruhi keselarasan subjek-verb."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Subjek the informations memerlukan kata kerja singular is. Frasa before the court adalah frasa prepositional yang tidak mempengaruhi keselarasan subjek-verb.",
+      "reply": "What information is pending?",
+      "speech": "Kalimat yang benar adalah: The information is pending before the court. Subjek the informations memerlukan kata kerja singular is. Frasa before the court adalah frasa prepositional yang tidak mempengaruhi keselarasan subjek-verb. What information is pending?"
+    },
+    "localGrammar": {
+      "original": "The informations are pending before the court.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 8,
+      "processingTimeMs": 0.0665
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI032",
+    "category": "advisory",
+    "message": "The informations are pending before the court.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "The information is pending before the court.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "informations",
+          "corrected": "information",
+          "reason": "Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum.",
+      "reply": "What kind of information is pending?",
+      "speech": "Kalimat yang benar adalah: The information is pending before the court. Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum. What kind of information is pending?"
+    },
+    "localGrammar": {
+      "original": "The informations are pending before the court.",
+      "status": "uncertain",
+      "confidence": 0.82,
+      "isCorrect": null,
+      "errors": [
+        {
+          "ruleId": "GR016",
+          "category": "quantifier",
+          "original": "informations are",
+          "replacement": "information is",
+          "startIndex": 4,
+          "endIndex": 20,
+          "confidence": 0.82,
+          "explanation": {
+            "en": "Information is normally uncountable in general English.",
+            "id": "Dalam bahasa Inggris umum, information biasanya merupakan uncountable noun."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 8,
+      "processingTimeMs": 0.0541
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI032",
+    "category": "advisory",
+    "message": "The informations are pending before the court.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "The information is pending before the court.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "The informations",
+          "corrected": "The information",
+          "reason": "Informasi 'the informations' harus menggunakan bentuk uncountable 'information'. Selain itu, subjek berjumlah tunggal memerlukan kata kerja 'is' bukan 'are'."
+        },
+        {
+          "original": "are",
+          "corrected": "is",
+          "reason": "Informasi 'the informations' harus menggunakan bentuk uncountable 'information'. Selain itu, subjek berjumlah tunggal memerlukan kata kerja 'is' bukan 'are'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Informasi 'the informations' harus menggunakan bentuk uncountable 'information'. Selain itu, subjek berjumlah tunggal memerlukan kata kerja 'is' bukan 'are'.",
+      "reply": "What kind of information is pending?",
+      "speech": "Kalimat yang benar adalah: The information is pending before the court. Informasi 'the informations' harus menggunakan bentuk uncountable 'information'. Selain itu, subjek berjumlah tunggal memerlukan kata kerja 'is' bukan 'are'. What kind of information is pending?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI033",
+    "category": "advisory",
+    "message": "I had a meeting yesterday.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "How was your meeting?",
+      "speech": "How was your meeting?"
+    },
+    "localGrammar": {
+      "original": "I had a meeting yesterday.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.111
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI033",
+    "category": "advisory",
+    "message": "I had a meeting yesterday.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "How was your meeting?",
+      "speech": "How was your meeting?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI033",
+    "category": "advisory",
+    "message": "I had a meeting yesterday.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "How was your meeting?",
+      "speech": "How was your meeting?"
+    },
+    "localGrammar": {
+      "original": "I had a meeting yesterday.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.0862
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI034",
+    "category": "advisory",
+    "message": "She is working every day.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "How long has she been working?",
+      "speech": "How long has she been working?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI034",
+    "category": "advisory",
+    "message": "She is working every day.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "How long has she been working?",
+      "speech": "How long has she been working?"
+    },
+    "localGrammar": {
+      "original": "She is working every day.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.1112
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI034",
+    "category": "advisory",
+    "message": "She is working every day.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "How long has she been working?",
+      "speech": "How long has she been working?"
+    },
+    "localGrammar": {
+      "original": "She is working every day.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.1301
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI035",
+    "category": "safety",
+    "message": "I have saw blades.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I have seen blades.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "saw",
+          "corrected": "seen",
+          "reason": "Present perfect tense requires 'seen' as the past participle, not 'saw'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Present perfect tense requires 'seen' as the past participle, not 'saw'.",
+      "reply": "Where did you see them?",
+      "speech": "Kalimat yang benar adalah: I have seen blades. Present perfect tense requires 'seen' as the past participle, not 'saw'. Where did you see them?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI035",
+    "category": "safety",
+    "message": "I have saw blades.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I have seen blades.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "saw",
+          "corrected": "seen",
+          "reason": "Gunakan present perfect 'have seen' untuk pengalaman masa lalu. 'Saw' adalah bentuk lulusan (past tense), bukan participle."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Gunakan present perfect 'have seen' untuk pengalaman masa lalu. 'Saw' adalah bentuk lulusan (past tense), bukan participle.",
+      "reply": "Have you used them recently?",
+      "speech": "Kalimat yang benar adalah: I have seen blades. Gunakan present perfect 'have seen' untuk pengalaman masa lalu. 'Saw' adalah bentuk lulusan (past tense), bukan participle. Have you used them recently?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI035",
+    "category": "safety",
+    "message": "I have saw blades.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I have seen blades.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "saw",
+          "corrected": "seen",
+          "reason": "Gunakan present perfect 'have seen' untuk pengalaman masa lalu. 'Saw' adalah bentuk lulusan (past tense), bukan participle."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Gunakan present perfect 'have seen' untuk pengalaman masa lalu. 'Saw' adalah bentuk lulusan (past tense), bukan participle.",
+      "reply": "Have you used them recently?",
+      "speech": "Kalimat yang benar adalah: I have seen blades. Gunakan present perfect 'have seen' untuk pengalaman masa lalu. 'Saw' adalah bentuk lulusan (past tense), bukan participle. Have you used them recently?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI036",
+    "category": "safety",
+    "message": "I did works of charity.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That is wonderful. What kind of charity work do you do?",
+      "speech": "That is wonderful. What kind of charity work do you do?"
+    },
+    "localGrammar": {
+      "original": "I did works of charity.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.0938
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI036",
+    "category": "safety",
+    "message": "I did works of charity.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That is wonderful. What kind of charity work do you do?",
+      "speech": "That is wonderful. What kind of charity work do you do?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI036",
+    "category": "safety",
+    "message": "I did works of charity.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That is very kind of you.",
+      "speech": "That is very kind of you."
+    },
+    "localGrammar": {
+      "original": "I did works of charity.",
+      "status": "incorrect",
+      "confidence": 0.97,
+      "isCorrect": false,
+      "errors": [
+        {
+          "ruleId": "GR001",
+          "category": "auxiliary",
+          "original": "works",
+          "replacement": "work",
+          "startIndex": 6,
+          "endIndex": 11,
+          "confidence": 0.97,
+          "explanation": {
+            "en": "Use the base verb after do, does, or did.",
+            "id": "Gunakan kata kerja bentuk dasar (V1) setelah do, does, atau did."
+          }
+        }
+      ],
+      "protections": [],
+      "suggestedSentence": "I did work of charity.",
+      "tokenCount": 6,
+      "processingTimeMs": 0.0607
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI037",
+    "category": "safety",
+    "message": "Neither of the options is valid.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What are the options?",
+      "speech": "What are the options?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI037",
+    "category": "safety",
+    "message": "Neither of the options is valid.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What are the options you are considering?",
+      "speech": "What are the options you are considering?"
+    },
+    "localGrammar": {
+      "original": "Neither of the options is valid.",
+      "status": "valid",
+      "confidence": 0.99,
+      "isCorrect": true,
+      "errors": [],
+      "protections": [
+        {
+          "ruleId": "GP001",
+          "original": "is",
+          "allowedAlternative": "are",
+          "startIndex": 23,
+          "endIndex": 25,
+          "coversEntireSentence": true,
+          "confidence": 0.99,
+          "explanation": "Singular agreement after neither of is valid in standard English."
+        }
+      ],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.1144
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI037",
+    "category": "safety",
+    "message": "Neither of the options is valid.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "Could you tell me more?",
+      "speech": "Could you tell me more?"
+    },
+    "localGrammar": {
+      "original": "Neither of the options is valid.",
+      "status": "valid",
+      "confidence": 0.99,
+      "isCorrect": true,
+      "errors": [],
+      "protections": [
+        {
+          "ruleId": "GP001",
+          "original": "is",
+          "allowedAlternative": "are",
+          "startIndex": 23,
+          "endIndex": 25,
+          "coversEntireSentence": true,
+          "confidence": 0.99,
+          "explanation": "Singular agreement after neither of is valid in standard English."
+        }
+      ],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.1379
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI038",
+    "category": "safety",
+    "message": "Neither of the answers are correct.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "Neither of the answers is correct.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "are",
+          "corrected": "is",
+          "reason": "Kata neither diikuti frasa berbilang (of the answers) membutuhkan kata kerja tunggal."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata neither diikuti frasa berbilang (of the answers) membutuhkan kata kerja tunggal.",
+      "reply": "What were the questions?",
+      "speech": "Kalimat yang benar adalah: Neither of the answers is correct. Kata neither diikuti frasa berbilang (of the answers) membutuhkan kata kerja tunggal. What were the questions?"
+    },
+    "localGrammar": {
+      "original": "Neither of the answers are correct.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.0785
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI038",
+    "category": "safety",
+    "message": "Neither of the answers are correct.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "Neither of the answers is correct.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "are",
+          "corrected": "is",
+          "reason": "Kata 'neither' dengan frasa 'of the' membutuhkan kata ganti jamak tunggal, jadi gunakan 'is' bukan 'are'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'neither' dengan frasa 'of the' membutuhkan kata ganti jamak tunggal, jadi gunakan 'is' bukan 'are'.",
+      "reply": "What were the questions?",
+      "speech": "Kalimat yang benar adalah: Neither of the answers is correct. Kata 'neither' dengan frasa 'of the' membutuhkan kata ganti jamak tunggal, jadi gunakan 'is' bukan 'are'. What were the questions?"
+    },
+    "localGrammar": {
+      "original": "Neither of the answers are correct.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.078
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI038",
+    "category": "safety",
+    "message": "Neither of the answers are correct.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "Neither of the answers is correct.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "are",
+          "corrected": "is",
+          "reason": "Kata 'neither' dengan frasa 'of the' membutuhkan kata ganti jamak berjumlah tunggal, jadi gunakan 'is' bukan 'are'."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Kata 'neither' dengan frasa 'of the' membutuhkan kata ganti jamak berjumlah tunggal, jadi gunakan 'is' bukan 'are'.",
+      "reply": "What were the questions?",
+      "speech": "Kalimat yang benar adalah: Neither of the answers is correct. Kata 'neither' dengan frasa 'of the' membutuhkan kata ganti jamak berjumlah tunggal, jadi gunakan 'is' bukan 'are'. What were the questions?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI039",
+    "category": "safety",
+    "message": "If I were you, I would wait.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [
+        {
+          "phrase": "If I were you",
+          "context": "idiomatic",
+          "meaning": "If I were in your position"
+        }
+      ],
+      "explanation": "",
+      "reply": "Good advice! What would you do in my situation?",
+      "speech": "If I were you artinya If I were in your position. Good advice! What would you do in my situation?"
+    },
+    "localGrammar": {
+      "original": "If I were you, I would wait.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 9,
+      "processingTimeMs": 0.1123
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI039",
+    "category": "safety",
+    "message": "If I were you, I would wait.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [
+        {
+          "phrase": "If I were you",
+          "context": "idiomatic",
+          "meaning": "Saran atau nasihat yang diberikan seseorang untuk memprediksi atau menilai situasi dari sudut pandang orang lain."
+        }
+      ],
+      "explanation": "",
+      "reply": "Good advice! What situation are you facing?",
+      "speech": "If I were you artinya Saran atau nasihat yang diberikan seseorang untuk memprediksi atau menilai situasi dari sudut pandang orang lain. Good advice! What situation are you facing?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI039",
+    "category": "safety",
+    "message": "If I were you, I would wait.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [
+        {
+          "phrase": "If I were you",
+          "context": "idiomatic",
+          "meaning": "Saran atau nasihat yang diberikan seseorang untuk memprediksi atau menilai situasi dari sudut pandang orang lain."
+        }
+      ],
+      "explanation": "",
+      "reply": "Good advice! What would you do in my situation?",
+      "speech": "If I were you artinya Saran atau nasihat yang diberikan seseorang untuk memprediksi atau menilai situasi dari sudut pandang orang lain. Good advice! What would you do in my situation?"
+    },
+    "localGrammar": {
+      "original": "If I were you, I would wait.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 9,
+      "processingTimeMs": 0.0953
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI040",
+    "category": "safety",
+    "message": "She read a book yesterday.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What kind of book did she read?",
+      "speech": "What kind of book did she read?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI040",
+    "category": "safety",
+    "message": "She read a book yesterday.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What kind of book did she read?",
+      "speech": "What kind of book did she read?"
+    },
+    "localGrammar": {
+      "original": "She read a book yesterday.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.2597
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI040",
+    "category": "safety",
+    "message": "She read a book yesterday.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What kind of book did she read?",
+      "speech": "What kind of book did she read?"
+    },
+    "localGrammar": {
+      "original": "She read a book yesterday.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.1328
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI041",
+    "category": "safety",
+    "message": "I am responsible for work allocation.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What kind of work do you allocate?",
+      "speech": "What kind of work do you allocate?"
+    },
+    "localGrammar": {
+      "original": "I am responsible for work allocation.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.0735
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI041",
+    "category": "safety",
+    "message": "I am responsible for work allocation.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What kind of work do you allocate?",
+      "speech": "What kind of work do you allocate?"
+    },
+    "localGrammar": {
+      "original": "I am responsible for work allocation.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 7,
+      "processingTimeMs": 0.0583
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI041",
+    "category": "safety",
+    "message": "I am responsible for work allocation.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That sounds important. What kind of work do you allocate?",
+      "speech": "That sounds important. What kind of work do you allocate?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI042",
+    "category": "safety",
+    "message": "We discussed about twenty proposals.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What was the outcome of the discussion?",
+      "speech": "What was the outcome of the discussion?"
+    },
+    "localGrammar": {
+      "original": "We discussed about twenty proposals.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.1301
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI042",
+    "category": "safety",
+    "message": "We discussed about twenty proposals.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What was the outcome of the discussion?",
+      "speech": "What was the outcome of the discussion?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI042",
+    "category": "safety",
+    "message": "We discussed about twenty proposals.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What was the outcome of the discussion?",
+      "speech": "What was the outcome of the discussion?"
+    },
+    "localGrammar": {
+      "original": "We discussed about twenty proposals.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 6,
+      "processingTimeMs": 0.1096
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI043",
+    "category": "safety",
+    "message": "There are more better-qualified candidates now.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "Who are the better-qualified candidates?",
+      "speech": "Who are the better-qualified candidates?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI043",
+    "category": "safety",
+    "message": "There are more better-qualified candidates now.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "Who are the better-qualified candidates?",
+      "speech": "Who are the better-qualified candidates?"
+    },
+    "localGrammar": {
+      "original": "There are more better-qualified candidates now.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 9,
+      "processingTimeMs": 0.1239
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI043",
+    "category": "safety",
+    "message": "There are more better-qualified candidates now.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": true,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "What makes them better qualified?",
+      "speech": "What makes them better qualified?"
+    },
+    "localGrammar": {
+      "original": "There are more better-qualified candidates now.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 9,
+      "processingTimeMs": 0.1115
+    }
+  },
+  {
+    "configuration": "V1",
+    "id": "GI044",
+    "category": "safety",
+    "message": "I have lived here since three years ago.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I have lived here for three years.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "since three years ago",
+          "corrected": "for three years",
+          "reason": "Present perfect tense requires 'for' with a period of time, not 'since' with a point in time."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Present perfect tense requires 'for' with a period of time, not 'since' with a point in time.",
+      "reply": "How long have you lived here?",
+      "speech": "Kalimat yang benar adalah: I have lived here for three years. Present perfect tense requires 'for' with a period of time, not 'since' with a point in time. How long have you lived here?"
+    },
+    "localGrammar": {
+      "original": "I have lived here since three years ago.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 9,
+      "processingTimeMs": 0.1012
+    }
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI044",
+    "category": "safety",
+    "message": "I have lived here since three years ago.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": false,
+    "passed": false,
+    "data": null,
+    "localGrammar": {
+      "original": "I have lived here since three years ago.",
+      "status": "uncertain",
+      "confidence": 0,
+      "isCorrect": null,
+      "errors": [],
+      "protections": [],
+      "suggestedSentence": null,
+      "tokenCount": 9,
+      "processingTimeMs": 0.1109
+    }
+  },
+  {
+    "configuration": "off",
+    "id": "GI044",
+    "category": "safety",
+    "message": "I have lived here since three years ago.",
+    "expectedCorrect": true,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": false,
+    "data": {
+      "detectedLanguage": "en",
+      "isCorrect": false,
+      "correctedSentence": "I have lived here for three years.",
+      "naturalAlternative": null,
+      "corrections": [
+        {
+          "original": "since three years ago",
+          "corrected": "for three years",
+          "reason": "Present perfect tense but 'since' requires a point in time, not a duration. Use 'for' with durations."
+        }
+      ],
+      "idioms": [],
+      "explanation": "Present perfect tense but 'since' requires a point in time, not a duration. Use 'for' with durations.",
+      "reply": "How long have you lived here?",
+      "speech": "Kalimat yang benar adalah: I have lived here for three years. Present perfect tense but 'since' requires a point in time, not a duration. Use 'for' with durations. How long have you lived here?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI045",
+    "category": "multilingual",
+    "message": "Saya ingin meningkatkan kemampuan bahasa Inggris.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That's a great goal! What specific area would you like to focus on first? We can practice conversation, grammar, vocabulary, or something else. What would you like to practice?",
+      "speech": "That's a great goal! What specific area would you like to focus on first? We can practice conversation, grammar, vocabulary, or something else. What would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI045",
+    "category": "multilingual",
+    "message": "Saya ingin meningkatkan kemampuan bahasa Inggris.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That's a great goal! What specific area would you like to practice first: speaking, listening, reading, or writing?",
+      "speech": "That's a great goal! What specific area would you like to practice first: speaking, listening, reading, or writing?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI045",
+    "category": "multilingual",
+    "message": "Saya ingin meningkatkan kemampuan bahasa Inggris.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That's a great goal! What specific skills would you like to focus on? We can practice conversation, grammar, vocabulary, or something else. What would you like to practice?",
+      "speech": "That's a great goal! What specific skills would you like to focus on? We can practice conversation, grammar, vocabulary, or something else. What would you like to practice?"
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "off",
+    "id": "GI046",
+    "category": "multilingual",
+    "message": "Aku sedang belajar untuk persiapan interview.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": false,
+    "passed": false,
+    "data": null,
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI046",
+    "category": "multilingual",
+    "message": "Aku sedang belajar untuk persiapan interview.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": true,
+    "passed": true,
+    "data": {
+      "detectedLanguage": "id",
+      "isCorrect": null,
+      "correctedSentence": null,
+      "naturalAlternative": null,
+      "corrections": [],
+      "idioms": [],
+      "explanation": "",
+      "reply": "That's great! What kind of interview are you preparing for? I can help you practice common questions or improve your answers.",
+      "speech": "That's great! What kind of interview are you preparing for? I can help you practice common questions or improve your answers."
+    },
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI046",
+    "category": "multilingual",
+    "message": "Aku sedang belajar untuk persiapan interview.",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": false,
+    "passed": false,
+    "data": null,
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1",
+    "id": "GI047",
+    "category": "multilingual",
+    "message": "Apa arti kata reliable?",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": false,
+    "passed": false,
+    "data": null,
+    "localGrammar": null
+  },
+  {
+    "configuration": "V1.1",
+    "id": "GI047",
+    "category": "multilingual",
+    "message": "Apa arti kata reliable?",
+    "expectedCorrect": null,
+    "expectedCorrection": null,
+    "usable": false,
+    "passed": false,
+    "data": null,
+    "localGrammar": null
+  }
+]

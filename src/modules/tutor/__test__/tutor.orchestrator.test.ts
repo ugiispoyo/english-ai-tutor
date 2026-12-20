@@ -567,3 +567,35 @@ test('passes local grammar evidence without an additional inference', async () =
     1,
   );
 });
+
+test('keeps one inference attempt for selected grammar mode', async () => {
+  let calls = 0;
+
+  const engine: TutorInferenceEngine = {
+    async generate(_input, _signal, language, routingVersion, grammar) {
+      calls++;
+
+      assert.equal(routingVersion, TUTOR_CONFIG.ENGINE_VERSION);
+
+      assert.equal(language?.language, 'en');
+
+      if (TUTOR_CONFIG.GRAMMAR_ENGINE_MODE === 'V1.1') {
+        assert.ok(grammar?.errors.some((item) => item.ruleId === 'GR013'));
+      } else if (TUTOR_CONFIG.GRAMMAR_ENGINE_MODE === 'V1') {
+        assert.equal(grammar?.status, 'uncertain');
+      } else {
+        assert.equal(grammar, undefined);
+      }
+
+      return makeResult();
+    },
+  };
+
+  const orchestrator = new TutorOrchestrator(engine);
+
+  const result = await orchestrator.execute(makeInput('I have lived here since three years.'));
+
+  assert.equal(calls, 1);
+
+  assert.equal(result.meta.metrics.inferenceAttempts, 1);
+});

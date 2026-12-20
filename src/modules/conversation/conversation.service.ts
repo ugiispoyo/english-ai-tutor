@@ -12,17 +12,17 @@ import { buildLanguageAwarePrompt } from './prompts/language-aware.prompt.js';
 
 import { parseConversationResponse } from './conversation.response.js';
 
+import { buildGrammarEvidencePrompt } from '../grammar/grammar.prompt.js';
+
 import type { ConversationRoutingVersion } from './conversation.routing.js';
 
 import type { LanguageDetectionResult } from '../language/language.types.js';
 
+import type { GrammarDetectionResult } from '../grammar/grammar.types.js';
+
 import type { TutorResponse } from './conversation.schema.js';
 
 import type { ConversationInput, ConversationMetrics } from './conversation.types.js';
-
-import { buildGrammarEvidencePrompt } from '../grammar/grammar.prompt.js';
-
-import type { GrammarDetectionResult } from '../grammar/grammar.types.js';
 
 export interface ConversationResult {
   model: string;
@@ -60,9 +60,7 @@ export class ConversationService {
 
     const startedAt = performance.now();
 
-    // ==========================================
-    // 1. MODEL CONFIGURATION
-    // ==========================================
+    // 1. Model configuration.
 
     const model = conversationModels.find((item) => item.id === input.model);
 
@@ -70,64 +68,32 @@ export class ConversationService {
       throw new Error(`Unsupported conversation model: ${input.model}`);
     }
 
-    // ==========================================
-    // 2. CONVERSATION CONTEXT
-    // ==========================================
+    // 2. Context and routing.
 
     const context = conversationContextBuilder.build(
       input.message,
-
       input.mode,
-
       input.history ?? [],
     );
 
-    // ==========================================
-    // 3. LANGUAGE-AWARE ROUTING
-    // ==========================================
+    const routing = resolveConversationRoute(context, languageDetection, routingVersion);
 
-    const routing = resolveConversationRoute(
-      context,
+    const activeGrammarDetection =
+      routingVersion === 'V7.3' && routing.route === 'english' ? grammarDetection : undefined;
 
-      languageDetection,
+    // 3. Prompt construction.
 
-      routingVersion,
-    );
+    const basePrompt = buildLanguageAwarePrompt(input.mode, input.level, context, routing);
 
-    // ==========================================
-    // 4. PROMPT GENERATION
-    // ==========================================
-
-    const basePrompt = buildLanguageAwarePrompt(
-      input.mode,
-
-      input.level,
-
-      context,
-
-      routing,
-    );
-
-    const grammarGuidance =
-      routingVersion === 'V7.3' && routing.route === 'english' && grammarDetection
-        ? buildGrammarEvidencePrompt(grammarDetection)
-        : '';
+    const grammarGuidance = activeGrammarDetection
+      ? buildGrammarEvidencePrompt(activeGrammarDetection)
+      : '';
 
     const promptText = grammarGuidance
-      ? [basePrompt.prompt, grammarGuidance].join('\n\n')
+      ? `${basePrompt.prompt}\n\n${grammarGuidance}`
       : basePrompt.prompt;
 
-    const prompt = {
-      ...basePrompt,
-
-      prompt: promptText,
-
-      characters: promptText.length,
-    };
-
-    // ==========================================
-    // 5. PROVIDER OPTIONS
-    // ==========================================
+    // 4. Provider configuration.
 
     const providerOptions =
       model.enableThinking === false
@@ -140,27 +106,20 @@ export class ConversationService {
 
     signal?.throwIfAborted();
 
-    // ==========================================
-    // 6. STREAMING STATE
-    // ==========================================
+    // 5. Streaming state.
 
     let raw = '';
-
     let chunks = 0;
 
     let firstTokenAt: number | null = null;
-
     let lastTokenAt: number | null = null;
 
     let finishReason: string | null = null;
 
     let inputTokens: number | null = null;
-
     let outputTokens: number | null = null;
 
-    // ==========================================
-    // 7. NVIDIA INFERENCE
-    // ==========================================
+    // 6. Single NVIDIA inference.
 
     const inferenceStartedAt = performance.now();
 
@@ -171,15 +130,13 @@ export class ConversationService {
         messages: [
           {
             role: 'system',
-
-            content: prompt.prompt,
+            content: promptText,
           },
 
           ...(input.history ?? []),
 
           {
             role: 'user',
-
             content: input.message,
           },
         ],
@@ -197,16 +154,10 @@ export class ConversationService {
         ...providerOptions,
       },
 
-      signal
-        ? {
-            signal,
-          }
-        : undefined,
+      signal ? { signal } : undefined,
     );
 
-    // ==========================================
-    // 8. PROCESS STREAM
-    // ==========================================
+    // 7. Process streaming response.
 
     for await (const chunk of stream) {
       signal?.throwIfAborted();
@@ -250,9 +201,7 @@ export class ConversationService {
 
     signal?.throwIfAborted();
 
-    // ==========================================
-    // 9. RESPONSE PROCESSOR
-    // ==========================================
+    // 8. Response processor.
 
     const parsed = parseConversationResponse({
       raw,
@@ -265,13 +214,20 @@ export class ConversationService {
 
       languageDetection,
 
-      grammarDetection:
-        routingVersion === 'V7.3' && routing.route === 'english' ? grammarDetection : undefined,
+      grammarDetection: activeGrammarDetection,
     });
 
-    // ==========================================
-    // 10. COMPLETENESS
-    // ==========================================
+    const normalizedFields = [...parsed.normalizedFields];
+
+    if (activeGrammarDetection) {
+      normalizedFields.push(`Grammar status: ${activeGrammarDetection.status}`);
+    }
+
+    if (grammarGuidance) {
+      normalizedFields.push('Grammar evidence injected');
+    }
+
+    // 9. Completeness.
 
     const complete = finishReason === 'stop';
 
@@ -281,9 +237,7 @@ export class ConversationService {
       parsed.validationError ??
       (complete ? null : `Incomplete response: ${finishReason ?? 'unknown'}`);
 
-    // ==========================================
-    // 11. PERFORMANCE METRICS
-    // ==========================================
+    // 10. Metrics.
 
     const completedAt = performance.now();
 
@@ -299,13 +253,7 @@ export class ConversationService {
     const tokensPerSecond =
       outputTokens !== null && inferenceTimeMs > 0 ? outputTokens / (inferenceTimeMs / 1000) : null;
 
-    const processingTimeMs = Math.max(
-      0,
-
-      totalTimeMs - inferenceTimeMs,
-    );
-
-    const speechWords = data ? this.countWords(data.speech) : null;
+    const processingTimeMs = Math.max(0, totalTimeMs - inferenceTimeMs);
 
     const metrics: ConversationMetrics = {
       ttftMs: this.roundNullable(ttftMs),
@@ -324,22 +272,20 @@ export class ConversationService {
 
       responseCharacters: raw.length,
 
-      speechWords,
+      speechWords: data ? this.countWords(data.speech) : null,
 
-      promptCharacters: prompt.characters,
+      promptCharacters: promptText.length,
 
-      promptModules: prompt.modules,
+      promptModules: basePrompt.modules,
 
-      normalizedFields: parsed.normalizedFields,
+      normalizedFields,
 
       processingTimeMs: this.round(processingTimeMs),
     };
 
     signal?.throwIfAborted();
 
-    // ==========================================
-    // 12. FINAL RESULT
-    // ==========================================
+    // 11. Final response.
 
     return {
       model: model.id,
@@ -365,11 +311,7 @@ export class ConversationService {
   private countWords(value: string): number {
     const text = value.trim();
 
-    if (!text) {
-      return 0;
-    }
-
-    return text.split(/\s+/).length;
+    return text.length === 0 ? 0 : text.split(/\s+/).length;
   }
 
   private round(value: number): number {
