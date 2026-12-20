@@ -1,5 +1,7 @@
 import { GRAMMAR_CONFIG } from './grammar.config.js';
 
+import { compactResponseSchema } from '../conversation/conversation.compact.schema.js';
+
 import type { CompactResponse } from '../conversation/conversation.compact.schema.js';
 
 import type { GrammarDetectionResult } from './grammar.types.js';
@@ -30,33 +32,50 @@ export class GrammarConsistencyGuard {
       warnings: [],
     };
 
-    if (!detection || data.lang !== 'en') {
+    if (!detection || detection.status === 'skipped' || data.lang !== 'en') {
       return unchanged;
     }
 
-    // Strong local evidence conflicts with model acceptance.
-    // Record the conflict without inventing a new correction.
+    // ==========================================
+    // 1. STRONG EVIDENCE CONFLICT
+    // ==========================================
+
     if (detection.status === 'incorrect' && data.correct === true) {
-      const ruleIds = detection.errors
-        .filter((error) => error.confidence >= GRAMMAR_CONFIG.MIN_RULE_CONFIDENCE)
-        .map((error) => error.ruleId);
+      const ruleIds = [
+        ...new Set(
+          detection.errors
+            .filter((item) => item.confidence >= GRAMMAR_CONFIG.MIN_RULE_CONFIDENCE)
+            .map((item) => item.ruleId),
+        ),
+      ];
 
       return {
         data,
 
         status: 'conflict',
 
-        warnings: [`Grammar conflict: local=incorrect, model=correct, rules=${ruleIds.join(',')}`],
+        warnings: [
+          'Grammar conflict: local=incorrect, ' + 'model=correct, ' + `rules=${ruleIds.join(',')}`,
+        ],
       };
     }
 
-    if (
-      detection.status !== 'valid' ||
-      detection.errors.length > 0 ||
-      data.correct !== false ||
-      data.edits.length !== 1 ||
-      !data.fix
-    ) {
+    // ==========================================
+    // 2. ADVISORY EVIDENCE
+    // ==========================================
+
+    // Advisory candidates must never force
+    // grammar classification or correction.
+
+    if (detection.status !== 'valid' || detection.errors.length > 0) {
+      return unchanged;
+    }
+
+    // ==========================================
+    // 3. FALSE CORRECTION PROTECTION
+    // ==========================================
+
+    if (data.correct !== false || data.edits.length !== 1 || !data.fix) {
       return unchanged;
     }
 
@@ -67,6 +86,12 @@ export class GrammarConsistencyGuard {
         !protection.coversEntireSentence ||
         protection.confidence < GRAMMAR_CONFIG.MIN_PROTECTION_CONFIDENCE
       ) {
+        continue;
+      }
+
+      const originalSpan = detection.original.slice(protection.startIndex, protection.endIndex);
+
+      if (originalSpan !== protection.original) {
         continue;
       }
 
@@ -86,22 +111,30 @@ export class GrammarConsistencyGuard {
         continue;
       }
 
+      const repaired: CompactResponse = {
+        ...data,
+
+        correct: true,
+
+        fix: null,
+
+        why: '',
+
+        edits: [],
+
+        // Avoid retaining a reply that might
+        // repeat the false grammatical claim.
+        reply: 'Could you tell me more?',
+      };
+
+      const validation = compactResponseSchema.safeParse(repaired);
+
+      if (!validation.success) {
+        return unchanged;
+      }
+
       return {
-        data: {
-          ...data,
-
-          correct: true,
-
-          fix: null,
-
-          why: '',
-
-          edits: [],
-
-          // Use a neutral follow-up so an incorrect
-          // grammar claim in the model reply is not retained.
-          reply: 'Could you tell me more?',
-        },
+        data: validation.data,
 
         status: 'protected',
 

@@ -1,6 +1,10 @@
 import { languageConsistencyValidator } from '../language/language.consistency.js';
 
+import { grammarConsistencyGuard } from '../grammar/grammar.guard.js';
+
 import type { LanguageDetectionResult } from '../language/language.types.js';
+
+import type { GrammarDetectionResult } from '../grammar/grammar.types.js';
 
 import {
   compactResponseSchema,
@@ -22,10 +26,6 @@ import type { ConversationMode } from './conversation.types.js';
 import type { ConversationContext } from './conversation.context.js';
 
 import type { ConversationRoutingDecision } from './conversation.routing.js';
-
-import { grammarConsistencyGuard } from '../grammar/grammar.guard.js';
-
-import type { GrammarDetectionResult } from '../grammar/grammar.types.js';
 
 export interface ParsedConversationResponse {
   data: TutorResponse | null;
@@ -82,7 +82,10 @@ export function parseConversationResponse(
     normalizedFields.push(`Language route: ${routing.route}`);
   }
 
-  // 1. Parse raw JSON.
+  // ==========================================
+  // 1. JSON PARSING
+  // ==========================================
+
   let parsed: unknown;
 
   try {
@@ -97,25 +100,20 @@ export function parseConversationResponse(
     );
   }
 
-  // 2. Existing conservative language repair.
-  const consistency = languageDetection
-    ? languageConsistencyValidator.validate(
-        parsed,
+  // ==========================================
+  // 2. LANGUAGE CONSISTENCY
+  // ==========================================
 
-        languageDetection,
-      )
+  const consistency = languageDetection
+    ? languageConsistencyValidator.validate(parsed, languageDetection)
     : {
         data: parsed,
-
         status: 'unchanged' as const,
-
         warnings: [],
       };
 
   normalizedFields.push(...consistency.warnings);
 
-  // 3. V7.3 strict conflict protection.
-  // Do not pass a strongly conflicting response to the user.
   if (routing.version === 'V7.3' && routing.enforceLanguage && consistency.status === 'conflict') {
     return invalidResponse(
       'Unresolved high-confidence language conflict',
@@ -126,18 +124,15 @@ export function parseConversationResponse(
     );
   }
 
-  // 4. Select context-specific compact schema.
+  // ==========================================
+  // 3. CONTEXT-AWARE COMPACT SCHEMA
+  // ==========================================
+
   const schema = routing.allowEmptyIndonesianExplanation
     ? compactConversationResponseSchema
     : compactResponseSchema;
 
-  const compactValidation = conversationValidator.validate(
-    consistency.data,
-
-    context,
-
-    schema,
-  );
+  const compactValidation = conversationValidator.validate(consistency.data, context, schema);
 
   normalizedFields.push(...compactValidation.normalizedFields);
 
@@ -151,35 +146,38 @@ export function parseConversationResponse(
     );
   }
 
-  // 5. Preserve V7.2.1 idiom context protection.
+  // ==========================================
+  // 4. GRAMMAR GUARD
+  // ==========================================
+
+  const activeGrammarDetection =
+    routing.version === 'V7.3' && routing.route === 'english' ? grammarDetection : undefined;
+
   const grammarGuarded = grammarConsistencyGuard.apply(
     compactValidation.data,
-
-    routing.version === 'V7.3' && routing.route === 'english' ? grammarDetection : undefined,
+    activeGrammarDetection,
   );
 
   normalizedFields.push(...grammarGuarded.warnings);
 
-  const guarded = conversationIdiomGuard.apply(
-    grammarGuarded.data,
+  // ==========================================
+  // 5. IDIOM GUARD
+  // ==========================================
 
-    context,
+  const idiomGuarded = conversationIdiomGuard.apply(grammarGuarded.data, context, mode);
 
-    mode,
-  );
+  normalizedFields.push(...idiomGuarded.warnings);
 
-  normalizedFields.push(...guarded.warnings);
+  // ==========================================
+  // 6. FINAL RESPONSE COMPOSER
+  // ==========================================
 
-  normalizedFields.push(...guarded.warnings);
+  const composed = conversationComposer.compose(idiomGuarded.data, mode);
 
-  // 6. Build public tutor response.
-  const composed = conversationComposer.compose(
-    guarded.data,
+  // ==========================================
+  // 7. FINAL RESPONSE SCHEMA
+  // ==========================================
 
-    mode,
-  );
-
-  // 7. Final public schema validation.
   const validation = tutorResponseSchema.safeParse(composed);
 
   if (!validation.success) {

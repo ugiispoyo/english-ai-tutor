@@ -76,13 +76,9 @@ export interface TutorExecutionInput {
 export interface TutorInferenceEngine {
   generate(
     input: ConversationInput,
-
     signal?: AbortSignal,
-
     languageDetection?: LanguageDetectionResult,
-
     routingVersion?: ConversationRoutingVersion,
-
     grammarDetection?: GrammarDetectionResult,
   ): Promise<ConversationResult>;
 }

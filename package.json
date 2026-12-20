@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "tsx --env-file=.env --test src/modules/idiom/__test__/*.test.ts src/modules/conversation/__test__/*.test.ts src/modules/benchmark/holdout/__test__/*.test.ts src/modules/tutor/__test__/*.test.ts src/modules/language/__test__/*.test.ts src/modules/grammar/__test__/*.test.ts",
-    "dev": "tsx watch src/server.ts",
+    "test": "tsx --env-file=.env --test src/modules/idiom/__test__/*.test.ts src/modules/conversation/__test__/*.test.ts src/modules/benchmark/holdout/__test__/*.test.ts src/modules/tutor/__test__/*.test.ts src/modules/language/__test__/*.test.ts src/modules/grammar/__test__/*.test.ts src/modules/benchmark/grammar-integration/__test__/*.test.ts",
+    "dev": "tsx watch --env-file=.env src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
@@ -25,7 +25,9 @@
     "benchmark:routing": "tsx --env-file=.env scripts/language-routing-benchmark.ts",
     "benchmark:grammar": "tsx scripts/grammar-benchmark.ts",
     "test:grammar": "tsx --test src/modules/grammar/__test__/*.test.ts",
-    "benchmark:grammar:compare": "tsx scripts/grammar-comparison.ts"
+    "benchmark:grammar:compare": "tsx scripts/grammar-comparison.ts",
+    "benchmark:grammar:integration": "tsx --env-file=.env scripts/grammar-integration-benchmark.ts",
+    "test:grammar-integration": "tsx --test src/modules/benchmark/grammar-integration/__test__/*.test.ts"
   },
   "keywords": [],
   "author": "",

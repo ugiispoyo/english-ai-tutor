@@ -16,7 +16,7 @@ import { TutorCancelledError, TutorDeadlineError } from './tutor.errors.js';
 
 import { languageDetector } from '../language/language.detector.js';
 
-import { grammarDetector } from '../grammar/grammar.detector.js';
+import { detectGrammarForConversation } from '../grammar/grammar.selector.js';
 
 import type {
   TutorApiResponse,
@@ -47,12 +47,13 @@ export class TutorOrchestrator {
       ? languageDetector.detect(body.message)
       : undefined;
 
-    const grammarDetection =
-      TUTOR_CONFIG.GRAMMAR_ENGINE_ENABLED &&
-      languageDetection?.language === 'en' &&
-      languageDetection.confidenceLevel === 'high'
-        ? grammarDetector.detect(body.message, 'en')
-        : undefined;
+    const grammarDetection = detectGrammarForConversation(
+      body.message,
+
+      TUTOR_CONFIG.GRAMMAR_ENGINE_MODE,
+
+      languageDetection,
+    );
 
     let inferenceAttempts = 0;
 
@@ -130,17 +131,30 @@ export class TutorOrchestrator {
 
                 raw: result.raw,
 
+                // grammarDetection: grammarDetection
+                //   ? {
+                //       status: grammarDetection.status,
+
+                //       confidence: grammarDetection.confidence,
+
+                //       rules: grammarDetection.errors.map((error) => error.ruleId),
+
+                //       protections: grammarDetection.protections.map((item) => item.ruleId),
+
+                //       processingTimeMs: grammarDetection.processingTimeMs,
+                //     }
+                //   : null,
+                grammarEngineMode: TUTOR_CONFIG.GRAMMAR_ENGINE_MODE,
+
                 grammarDetection: grammarDetection
                   ? {
                       status: grammarDetection.status,
 
                       confidence: grammarDetection.confidence,
 
-                      rules: grammarDetection.errors.map((error) => error.ruleId),
+                      ruleIds: grammarDetection.errors.map((item) => item.ruleId),
 
-                      protections: grammarDetection.protections.map((item) => item.ruleId),
-
-                      processingTimeMs: grammarDetection.processingTimeMs,
+                      protectionIds: grammarDetection.protections.map((item) => item.ruleId),
                     }
                   : null,
               },

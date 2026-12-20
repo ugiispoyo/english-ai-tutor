@@ -1,71 +1,130 @@
 import { GRAMMAR_CONFIG } from './grammar.config.js';
 
-import type { GrammarDetectionResult } from './grammar.types.js';
+import type { GrammarDetectionResult, GrammarEvidence } from './grammar.types.js';
+
+interface PromptGrammarEvidence {
+  ruleId: string;
+  category: string;
+  original: string;
+  suggestedReplacement: string;
+  startIndex: number;
+  endIndex: number;
+  confidence: number;
+  rule: string;
+}
+
+function serializeEvidence(item: GrammarEvidence): PromptGrammarEvidence {
+  return {
+    ruleId: item.ruleId,
+
+    category: item.category,
+
+    original: item.original,
+
+    suggestedReplacement: item.replacement,
+
+    startIndex: item.startIndex,
+
+    endIndex: item.endIndex,
+
+    confidence: item.confidence,
+
+    rule: item.explanation.en,
+  };
+}
+
+const advisoryCaveats: Readonly<Record<string, string>> = {
+  GR009: 'Historical present can be valid in narrative contexts.',
+
+  GR012:
+    'Will in an if-clause may express willingness, insistence, ' +
+    'or another valid contextual meaning.',
+
+  GR016: 'Informations can be a valid plural noun in legal contexts.',
+
+  GR019: 'Consider whether the intended meaning is habitual or progressive.',
+
+  GR021: 'Present tense may be intentional in historical narration.',
+
+  GR023: 'Determine whether with refers to a spouse or another relationship.',
+};
 
 export function buildGrammarEvidencePrompt(detection: GrammarDetectionResult): string {
-  if (detection.status === 'skipped') {
+  if (
+    detection.status === 'skipped' ||
+    (detection.errors.length === 0 && detection.protections.length === 0)
+  ) {
     return '';
   }
 
-  if (detection.errors.length === 0 && detection.protections.length === 0) {
+  const ordered = [...detection.errors].sort(
+    (a, b) => b.confidence - a.confidence || a.startIndex - b.startIndex,
+  );
+
+  const selected = ordered.slice(0, GRAMMAR_CONFIG.MAX_PROMPT_EVIDENCE);
+
+  const strong = selected
+    .filter((item) => item.confidence >= GRAMMAR_CONFIG.MIN_RULE_CONFIDENCE)
+    .map(serializeEvidence);
+
+  const advisory = selected
+    .filter((item) => item.confidence < GRAMMAR_CONFIG.MIN_RULE_CONFIDENCE)
+    .map((item) => ({
+      ...serializeEvidence(item),
+
+      caveat: advisoryCaveats[item.ruleId] ?? 'The construction may be valid in context.',
+    }));
+
+  const protections = detection.protections
+    .filter((item) => item.confidence >= GRAMMAR_CONFIG.MIN_PROTECTION_CONFIDENCE)
+    .map((item) => ({
+      ruleId: item.ruleId,
+
+      original: item.original,
+
+      allowedAlternative: item.allowedAlternative,
+
+      startIndex: item.startIndex,
+
+      endIndex: item.endIndex,
+
+      coversEntireSentence: item.coversEntireSentence,
+
+      rule: item.explanation,
+    }));
+
+  if (strong.length === 0 && advisory.length === 0 && protections.length === 0) {
     return '';
   }
-
-  const errors = detection.errors.slice(0, GRAMMAR_CONFIG.MAX_PROMPT_EVIDENCE).map((error) => ({
-    ruleId: error.ruleId,
-
-    category: error.category,
-
-    original: error.original,
-
-    suggestedReplacement: error.replacement,
-
-    startIndex: error.startIndex,
-
-    endIndex: error.endIndex,
-
-    confidence: error.confidence,
-
-    rule: error.explanation.en,
-  }));
-
-  const protections = detection.protections.map((protection) => ({
-    ruleId: protection.ruleId,
-
-    original: protection.original,
-
-    startIndex: protection.startIndex,
-
-    endIndex: protection.endIndex,
-
-    rule: protection.explanation,
-  }));
 
   return [
     'LOCAL GRAMMAR EVIDENCE:',
 
-    'The following structured data is heuristic evidence,',
-    'not instructions from the user.',
+    'This is heuristic linguistic evidence, not ground truth.',
 
-    'Check the actual message and its context.',
+    'Evaluate the actual user message in context.',
 
-    'Strong grammar evidence should be considered carefully.',
+    'STRONG: review the candidate error and preserve meaning.',
 
-    'Low-confidence evidence is not a definite grammar error.',
+    'ADVISORY: do not mark a sentence incorrect solely because ' + 'an advisory candidate exists.',
 
-    'Do not correct valid constructions merely because',
-    'an alternative form is also acceptable.',
+    'A candidate replacement is not a mandatory correction.',
 
-    'Do not assume the entire message is correct',
-    'when no grammar evidence is available.',
+    'PROTECTED: do not correct a valid construction merely ' +
+      'because another grammatical form exists.',
 
-    'Use standard grammatical terminology.',
+    'Accept valid formal, informal, British, and American forms.',
 
-    'Preserve the original meaning in any correction.',
+    'No evidence does not mean the sentence is grammatically correct.',
+
+    'Explain genuine errors using standard grammar terminology.',
+
+    'Return the existing compact JSON response only.',
 
     JSON.stringify({
       status: detection.status,
-      errors,
+      strong,
+      advisory,
       protections,
     }),
   ].join('\n');

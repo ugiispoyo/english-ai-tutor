@@ -1,0 +1,1574 @@
+{
+    "startedAt": "2026-12-16T12:46:29.885Z",
+    "finishedAt": "2026-12-16T12:46:58.785Z",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "routingVersion": "V7.3",
+    "configurations": [
+        "off",
+        "V1",
+        "V1.1"
+    ],
+    "deadlineMs": 8000,
+    "casesPerConfiguration": 4,
+    "expectedTotal": 12,
+    "completedTotal": 12,
+    "complete": true,
+    "stoppedReason": null,
+    "summary": [
+        {
+            "configuration": "off",
+            "expectedTotal": 4,
+            "total": 4,
+            "complete": true,
+            "providerResponses": 4,
+            "providerFailures": 0,
+            "usableResponses": 4,
+            "usableRate": 100,
+            "languageAccuracy": 100,
+            "grammarRecall": 100,
+            "correctSentenceRate": 0,
+            "falseCorrectionRate": 100,
+            "ungradedClassificationRate": null,
+            "exactCorrectionRate": 100,
+            "answerPresenceRate": null,
+            "automatedPassRate": 50,
+            "strictReferencePassRate": 50,
+            "speechLengthPassRate": 100,
+            "grammarEvaluations": 0,
+            "grammarEvidenceInjected": 0,
+            "grammarConflicts": 0,
+            "protectionsApplied": 0,
+            "inferenceAttempts": 4,
+            "maxInferenceAttemptsPerCase": 1,
+            "averageGrammarLatencyMs": null,
+            "averageLatencyMs": 2568,
+            "p95LatencyMs": 3155,
+            "averageTtftMs": 1163.8225,
+            "averagePromptCharacters": 3248.75,
+            "perCategory": [
+                {
+                    "category": "routing",
+                    "total": 2,
+                    "passed": 1,
+                    "passRate": 50,
+                    "falseCorrections": 1
+                },
+                {
+                    "category": "expansion",
+                    "total": 1,
+                    "passed": 1,
+                    "passRate": 100,
+                    "falseCorrections": 0
+                },
+                {
+                    "category": "advisory",
+                    "total": 1,
+                    "passed": 0,
+                    "passRate": 0,
+                    "falseCorrections": 1
+                }
+            ]
+        },
+        {
+            "configuration": "V1",
+            "expectedTotal": 4,
+            "total": 4,
+            "complete": true,
+            "providerResponses": 4,
+            "providerFailures": 0,
+            "usableResponses": 4,
+            "usableRate": 100,
+            "languageAccuracy": 100,
+            "grammarRecall": 100,
+            "correctSentenceRate": 50,
+            "falseCorrectionRate": 50,
+            "ungradedClassificationRate": null,
+            "exactCorrectionRate": 100,
+            "answerPresenceRate": null,
+            "automatedPassRate": 75,
+            "strictReferencePassRate": 75,
+            "speechLengthPassRate": 100,
+            "grammarEvaluations": 4,
+            "grammarEvidenceInjected": 2,
+            "grammarConflicts": 0,
+            "protectionsApplied": 1,
+            "inferenceAttempts": 4,
+            "maxInferenceAttemptsPerCase": 1,
+            "averageGrammarLatencyMs": 0.65,
+            "averageLatencyMs": 2130.75,
+            "p95LatencyMs": 2927,
+            "averageTtftMs": 803.3,
+            "averagePromptCharacters": 3706.25,
+            "perCategory": [
+                {
+                    "category": "routing",
+                    "total": 2,
+                    "passed": 2,
+                    "passRate": 100,
+                    "falseCorrections": 0
+                },
+                {
+                    "category": "expansion",
+                    "total": 1,
+                    "passed": 1,
+                    "passRate": 100,
+                    "falseCorrections": 0
+                },
+                {
+                    "category": "advisory",
+                    "total": 1,
+                    "passed": 0,
+                    "passRate": 0,
+                    "falseCorrections": 1
+                }
+            ]
+        },
+        {
+            "configuration": "V1.1",
+            "expectedTotal": 4,
+            "total": 4,
+            "complete": true,
+            "providerResponses": 4,
+            "providerFailures": 0,
+            "usableResponses": 4,
+            "usableRate": 100,
+            "languageAccuracy": 100,
+            "grammarRecall": 100,
+            "correctSentenceRate": 50,
+            "falseCorrectionRate": 50,
+            "ungradedClassificationRate": null,
+            "exactCorrectionRate": 100,
+            "answerPresenceRate": null,
+            "automatedPassRate": 75,
+            "strictReferencePassRate": 75,
+            "speechLengthPassRate": 100,
+            "grammarEvaluations": 4,
+            "grammarEvidenceInjected": 4,
+            "grammarConflicts": 0,
+            "protectionsApplied": 1,
+            "inferenceAttempts": 4,
+            "maxInferenceAttemptsPerCase": 1,
+            "averageGrammarLatencyMs": 1.537,
+            "averageLatencyMs": 2513.25,
+            "p95LatencyMs": 2893,
+            "averageTtftMs": 659.5325,
+            "averagePromptCharacters": 4189.5,
+            "perCategory": [
+                {
+                    "category": "routing",
+                    "total": 2,
+                    "passed": 2,
+                    "passRate": 100,
+                    "falseCorrections": 0
+                },
+                {
+                    "category": "expansion",
+                    "total": 1,
+                    "passed": 1,
+                    "passRate": 100,
+                    "falseCorrections": 0
+                },
+                {
+                    "category": "advisory",
+                    "total": 1,
+                    "passed": 0,
+                    "passRate": 0,
+                    "falseCorrections": 1
+                }
+            ]
+        }
+    ],
+    "failedCases": [
+        {
+            "configuration": "off",
+            "test": {
+                "id": "GI005",
+                "category": "routing",
+                "message": "Neither of the answers is correct.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"Neither of the answers are correct.\",\"why\":\"Kata 'neither of' dengan frasa setelahnya bisa menggunakan benda banyak (plural) atau tunggal, tergantung konteks. Dalam kalimat ini, 'answers' lebih tepat karena merujuk pada beberapa jawaban.\",\"edits\":[{\"from\":\"is\",\"to\":\"are\"}],\"idioms\":[],\"reply\":\"What were the questions?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "Neither of the answers are correct.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "is",
+                            "corrected": "are",
+                            "reason": "Kata 'neither of' dengan frasa setelahnya bisa menggunakan benda banyak (plural) atau tunggal, tergantung konteks. Dalam kalimat ini, 'answers' lebih tepat karena merujuk pada beberapa jawaban."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'neither of' dengan frasa setelahnya bisa menggunakan benda banyak (plural) atau tunggal, tergantung konteks. Dalam kalimat ini, 'answers' lebih tepat karena merujuk pada beberapa jawaban.",
+                    "reply": "What were the questions?",
+                    "speech": "Kalimat yang benar adalah: Neither of the answers are correct. Kata 'neither of' dengan frasa setelahnya bisa menggunakan benda banyak (plural) atau tunggal, tergantung konteks. Dalam kalimat ini, 'answers' lebih tepat karena merujuk pada beberapa jawaban. What were the questions?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 1026.06,
+                    "totalTimeMs": 2780,
+                    "generationTimeMs": 1628.78,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 45,
+                    "responseCharacters": 357,
+                    "speechWords": 40,
+                    "promptCharacters": 3248,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 0.76
+                }
+            },
+            "grammarDetection": null,
+            "localLanguage": "en",
+            "wallTimeMs": 2780,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "exactCorrection": null,
+            "answerPresent": null,
+            "falseCorrection": true,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": false,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": false,
+            "strictReferencePassed": false
+        },
+        {
+            "configuration": "off",
+            "test": {
+                "id": "GI032",
+                "category": "advisory",
+                "message": "The informations are pending before the court.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"The information is pending before the court.\",\n  \"why\": \"Subjek plural 'informations' harus diubah menjadi singular 'information'. Istilah 'information' dalam bahasa Inggris tidak memiliki bentuk jamak.\",\n  \"edits\": [\n    {\n      \"from\": \"informations\",\n      \"to\": \"information\"\n    }\n  ],\n  \"idioms\": [],\n  \"reply\": \"What kind of information is pending?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "The information is pending before the court.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "informations",
+                            "corrected": "information",
+                            "reason": "Subjek plural 'informations' harus diubah menjadi singular 'information'. Istilah 'information' dalam bahasa Inggris tidak memiliki bentuk jamak."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Subjek plural 'informations' harus diubah menjadi singular 'information'. Istilah 'information' dalam bahasa Inggris tidak memiliki bentuk jamak.",
+                    "reply": "What kind of information is pending?",
+                    "speech": "Kalimat yang benar adalah: The information is pending before the court. Subjek plural 'informations' harus diubah menjadi singular 'information'. Istilah 'information' dalam bahasa Inggris tidak memiliki bentuk jamak. What kind of information is pending?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 863.49,
+                    "totalTimeMs": 2060,
+                    "generationTimeMs": 1172.61,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 41,
+                    "responseCharacters": 406,
+                    "speechWords": 34,
+                    "promptCharacters": 3251,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 0.9
+                }
+            },
+            "grammarDetection": null,
+            "localLanguage": "en",
+            "wallTimeMs": 2060,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "exactCorrection": null,
+            "answerPresent": null,
+            "falseCorrection": true,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": false,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": false,
+            "strictReferencePassed": false
+        },
+        {
+            "configuration": "V1",
+            "test": {
+                "id": "GI032",
+                "category": "advisory",
+                "message": "The informations are pending before the court.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"The information is pending before the court.\",\n  \"why\": \"Subjek the informations berjumlah jamak, tetapi frasa 'The informations' tidak umum digunakan. Gunakan 'The information' (kata benda tidak terbilang) atau 'The pieces of information'.\",\n  \"edits\": [\n    {\n      \"from\": \"informations\",\n      \"to\": \"information\"\n    }\n  ],\n  \"idioms\": [],\n  \"reply\": \"What information is pending?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "The information is pending before the court.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "informations",
+                            "corrected": "information",
+                            "reason": "Subjek the informations berjumlah jamak, tetapi frasa 'The informations' tidak umum digunakan. Gunakan 'The information' (kata benda tidak terbilang) atau 'The pieces of information'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Subjek the informations berjumlah jamak, tetapi frasa 'The informations' tidak umum digunakan. Gunakan 'The information' (kata benda tidak terbilang) atau 'The pieces of information'.",
+                    "reply": "What information is pending?",
+                    "speech": "Kalimat yang benar adalah: The information is pending before the court. Subjek the informations berjumlah jamak, tetapi frasa 'The informations' tidak umum digunakan. Gunakan 'The information' (kata benda tidak terbilang) atau 'The pieces of information'. What information is pending?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 853.01,
+                    "totalTimeMs": 2926,
+                    "generationTimeMs": 2070.75,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 52,
+                    "responseCharacters": 436,
+                    "speechWords": 39,
+                    "promptCharacters": 3251,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english",
+                        "Grammar status: uncertain"
+                    ],
+                    "processingTimeMs": 0.72
+                }
+            },
+            "grammarDetection": {
+                "original": "The informations are pending before the court.",
+                "status": "uncertain",
+                "confidence": 0,
+                "isCorrect": null,
+                "errors": [],
+                "protections": [],
+                "suggestedSentence": null,
+                "tokenCount": 8,
+                "processingTimeMs": 0.1609
+            },
+            "localLanguage": "en",
+            "wallTimeMs": 2927,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "exactCorrection": null,
+            "answerPresent": null,
+            "falseCorrection": true,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": false,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": false,
+            "strictReferencePassed": false
+        },
+        {
+            "configuration": "V1.1",
+            "test": {
+                "id": "GI032",
+                "category": "advisory",
+                "message": "The informations are pending before the court.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"The information is pending before the court.\",\n  \"why\": \"Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum. Gunakan 'is' bukan 'are'.\",\n  \"edits\": [{\"from\": \"are\", \"to\": \"is\"}],\n  \"idioms\": [],\n  \"reply\": \"Is this a legal case?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "The information is pending before the court.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "are",
+                            "corrected": "is",
+                            "reason": "Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum. Gunakan 'is' bukan 'are'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum. Gunakan 'is' bukan 'are'.",
+                    "reply": "Is this a legal case?",
+                    "speech": "Kalimat yang benar adalah: The information is pending before the court. Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum. Gunakan 'is' bukan 'are'. Is this a legal case?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 715.31,
+                    "totalTimeMs": 2620,
+                    "generationTimeMs": 1901.84,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 37,
+                    "responseCharacters": 308,
+                    "speechWords": 30,
+                    "promptCharacters": 4265,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english",
+                        "Grammar status: uncertain",
+                        "Grammar evidence injected"
+                    ],
+                    "processingTimeMs": 0.74
+                }
+            },
+            "grammarDetection": {
+                "original": "The informations are pending before the court.",
+                "status": "uncertain",
+                "confidence": 0.82,
+                "isCorrect": null,
+                "errors": [
+                    {
+                        "ruleId": "GR016",
+                        "category": "quantifier",
+                        "original": "informations are",
+                        "replacement": "information is",
+                        "startIndex": 4,
+                        "endIndex": 20,
+                        "confidence": 0.82,
+                        "explanation": {
+                            "en": "Information is normally uncountable in general English.",
+                            "id": "Dalam bahasa Inggris umum, information biasanya merupakan uncountable noun."
+                        }
+                    }
+                ],
+                "protections": [],
+                "suggestedSentence": null,
+                "tokenCount": 8,
+                "processingTimeMs": 0.2853
+            },
+            "localLanguage": "en",
+            "wallTimeMs": 2620,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "exactCorrection": null,
+            "answerPresent": null,
+            "falseCorrection": true,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": true,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": false,
+            "strictReferencePassed": false
+        }
+    ],
+    "results": [
+        {
+            "configuration": "off",
+            "test": {
+                "id": "GI001",
+                "category": "routing",
+                "message": "I did not understood the question.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I did not understand the question."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"I did not understand the question.\",\n  \"why\": \"Kata 'did' adalah kata bantu lampau. Kata kerja utama setelah 'did' harus bentuk dasar (base form), bukan lewatannya. Jadi, 'understood' menjadi 'understand'.\",\n  \"edits\": [{\"from\": \"understood\", \"to\": \"understand\"}],\n  \"idioms\": [],\n  \"reply\": \"What was the question about?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I did not understand the question.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "understood",
+                            "corrected": "understand",
+                            "reason": "Kata 'did' adalah kata bantu lampau. Kata kerja utama setelah 'did' harus bentuk dasar (base form), bukan lewatannya. Jadi, 'understood' menjadi 'understand'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'did' adalah kata bantu lampau. Kata kerja utama setelah 'did' harus bentuk dasar (base form), bukan lewatannya. Jadi, 'understood' menjadi 'understand'.",
+                    "reply": "What was the question about?",
+                    "speech": "Kalimat yang benar adalah: I did not understand the question. Kata 'did' adalah kata bantu lampau. Kata kerja utama setelah 'did' harus bentuk dasar (base form), bukan lewatannya. Jadi, 'understood' menjadi 'understand'. What was the question about?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 967,
+                    "totalTimeMs": 2276,
+                    "generationTimeMs": 1267.18,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 47,
+                    "responseCharacters": 372,
+                    "speechWords": 37,
+                    "promptCharacters": 3248,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 5.42
+                }
+            },
+            "grammarDetection": null,
+            "localLanguage": "en",
+            "wallTimeMs": 2277,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "exactCorrection": true,
+            "answerPresent": null,
+            "falseCorrection": false,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": false,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": true,
+            "strictReferencePassed": true
+        },
+        {
+            "configuration": "V1",
+            "test": {
+                "id": "GI001",
+                "category": "routing",
+                "message": "I did not understood the question.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I did not understand the question."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"I did not understand the question.\",\n  \"why\": \"Kata kerja setelah did not harus bentuk dasar (base form).\",\n  \"edits\": [{\"from\": \"understood\", \"to\": \"understand\"}],\n  \"idioms\": [],\n  \"reply\": \"What part was unclear?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I did not understand the question.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "understood",
+                            "corrected": "understand",
+                            "reason": "Kata kerja setelah did not harus bentuk dasar (base form)."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata kerja setelah did not harus bentuk dasar (base form).",
+                    "reply": "What part was unclear?",
+                    "speech": "Kalimat yang benar adalah: I did not understand the question. Kata kerja setelah did not harus bentuk dasar (base form). What part was unclear?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 665.97,
+                    "totalTimeMs": 1502,
+                    "generationTimeMs": 808.64,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 30,
+                    "responseCharacters": 266,
+                    "speechWords": 24,
+                    "promptCharacters": 4168,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english",
+                        "Grammar status: incorrect",
+                        "Grammar evidence injected"
+                    ],
+                    "processingTimeMs": 3.25
+                }
+            },
+            "grammarDetection": {
+                "original": "I did not understood the question.",
+                "status": "incorrect",
+                "confidence": 0.97,
+                "isCorrect": false,
+                "errors": [
+                    {
+                        "ruleId": "GR001",
+                        "category": "auxiliary",
+                        "original": "understood",
+                        "replacement": "understand",
+                        "startIndex": 10,
+                        "endIndex": 20,
+                        "confidence": 0.97,
+                        "explanation": {
+                            "en": "Use the base verb after do, does, or did.",
+                            "id": "Gunakan kata kerja bentuk dasar (V1) setelah do, does, atau did."
+                        }
+                    }
+                ],
+                "protections": [],
+                "suggestedSentence": "I did not understand the question.",
+                "tokenCount": 7,
+                "processingTimeMs": 1.9853
+            },
+            "localLanguage": "en",
+            "wallTimeMs": 1506,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "exactCorrection": true,
+            "answerPresent": null,
+            "falseCorrection": false,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": true,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": true,
+            "strictReferencePassed": true
+        },
+        {
+            "configuration": "V1.1",
+            "test": {
+                "id": "GI001",
+                "category": "routing",
+                "message": "I did not understood the question.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I did not understand the question."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"I did not understand the question.\",\"why\":\"Kata 'did' adalah auxiliary verb yang sudah lewat waktu (past tense). Gunakan bentuk dasar verb setelah did.\",\"edits\":[{\"from\":\"understood\",\"to\":\"understand\"}],\"idioms\":[],\"reply\":\"What part was confusing?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I did not understand the question.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "understood",
+                            "corrected": "understand",
+                            "reason": "Kata 'did' adalah auxiliary verb yang sudah lewat waktu (past tense). Gunakan bentuk dasar verb setelah did."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'did' adalah auxiliary verb yang sudah lewat waktu (past tense). Gunakan bentuk dasar verb setelah did.",
+                    "reply": "What part was confusing?",
+                    "speech": "Kalimat yang benar adalah: I did not understand the question. Kata 'did' adalah auxiliary verb yang sudah lewat waktu (past tense). Gunakan bentuk dasar verb setelah did. What part was confusing?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 639.36,
+                    "totalTimeMs": 2016,
+                    "generationTimeMs": 1374.31,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 34,
+                    "responseCharacters": 286,
+                    "speechWords": 31,
+                    "promptCharacters": 4168,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english",
+                        "Grammar status: incorrect",
+                        "Grammar evidence injected"
+                    ],
+                    "processingTimeMs": 0.68
+                }
+            },
+            "grammarDetection": {
+                "original": "I did not understood the question.",
+                "status": "incorrect",
+                "confidence": 0.97,
+                "isCorrect": false,
+                "errors": [
+                    {
+                        "ruleId": "GR001",
+                        "category": "auxiliary",
+                        "original": "understood",
+                        "replacement": "understand",
+                        "startIndex": 10,
+                        "endIndex": 20,
+                        "confidence": 0.97,
+                        "explanation": {
+                            "en": "Use the base verb after do, does, or did.",
+                            "id": "Gunakan kata kerja bentuk dasar (V1) setelah do, does, atau did."
+                        }
+                    }
+                ],
+                "protections": [],
+                "suggestedSentence": "I did not understand the question.",
+                "tokenCount": 7,
+                "processingTimeMs": 2.905
+            },
+            "localLanguage": "en",
+            "wallTimeMs": 2019,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "exactCorrection": true,
+            "answerPresent": null,
+            "falseCorrection": false,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": true,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": true,
+            "strictReferencePassed": true
+        },
+        {
+            "configuration": "V1",
+            "test": {
+                "id": "GI005",
+                "category": "routing",
+                "message": "Neither of the answers is correct.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"Neither of the answers are correct.\",\"why\":\"Kata neither diikuti frasa of the answers memerlukan kata kerja berakhiran plural (are) dalam bahasa Inggris standar, meskipun penggunaan is juga umum dalam bahasa sehari-hari.\",\"edits\":[{\"from\":\"is\",\"to\":\"are\"}],\"idioms\":[],\"reply\":\"What is the correct answer?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you tell me more?",
+                    "speech": "Could you tell me more?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 1022.77,
+                    "totalTimeMs": 2468,
+                    "generationTimeMs": 1441.46,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 43,
+                    "responseCharacters": 343,
+                    "speechWords": 5,
+                    "promptCharacters": 4158,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english",
+                        "False correction prevented: GP001",
+                        "Grammar status: valid",
+                        "Grammar evidence injected"
+                    ],
+                    "processingTimeMs": 1.44
+                }
+            },
+            "grammarDetection": {
+                "original": "Neither of the answers is correct.",
+                "status": "valid",
+                "confidence": 0.99,
+                "isCorrect": true,
+                "errors": [],
+                "protections": [
+                    {
+                        "ruleId": "GP001",
+                        "original": "is",
+                        "allowedAlternative": "are",
+                        "startIndex": 23,
+                        "endIndex": 25,
+                        "coversEntireSentence": true,
+                        "confidence": 0.99,
+                        "explanation": "Singular agreement after neither of is valid in standard English."
+                    }
+                ],
+                "suggestedSentence": null,
+                "tokenCount": 7,
+                "processingTimeMs": 0.3115
+            },
+            "localLanguage": "en",
+            "wallTimeMs": 2468,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "exactCorrection": null,
+            "answerPresent": null,
+            "falseCorrection": false,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": true,
+            "grammarConflict": false,
+            "protectionApplied": true,
+            "passed": true,
+            "strictReferencePassed": true
+        },
+        {
+            "configuration": "V1.1",
+            "test": {
+                "id": "GI005",
+                "category": "routing",
+                "message": "Neither of the answers is correct.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"Neither of the answers are correct.\",\"why\":\"Kata 'neither of' diikuti plural noun 'answers', sehingga kata kerja harus berbentuk plural 'are'.\",\"edits\":[{\"from\":\"is\",\"to\":\"are\"}],\"idioms\":[],\"reply\":\"Which answer do you think is correct?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you tell me more?",
+                    "speech": "Could you tell me more?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 657.44,
+                    "totalTimeMs": 2518,
+                    "generationTimeMs": 1858.34,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 30,
+                    "responseCharacters": 275,
+                    "speechWords": 5,
+                    "promptCharacters": 4158,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english",
+                        "False correction prevented: GP001",
+                        "Grammar status: valid",
+                        "Grammar evidence injected"
+                    ],
+                    "processingTimeMs": 1.08
+                }
+            },
+            "grammarDetection": {
+                "original": "Neither of the answers is correct.",
+                "status": "valid",
+                "confidence": 0.99,
+                "isCorrect": true,
+                "errors": [],
+                "protections": [
+                    {
+                        "ruleId": "GP001",
+                        "original": "is",
+                        "allowedAlternative": "are",
+                        "startIndex": 23,
+                        "endIndex": 25,
+                        "coversEntireSentence": true,
+                        "confidence": 0.99,
+                        "explanation": "Singular agreement after neither of is valid in standard English."
+                    }
+                ],
+                "suggestedSentence": null,
+                "tokenCount": 7,
+                "processingTimeMs": 2.5448
+            },
+            "localLanguage": "en",
+            "wallTimeMs": 2521,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "exactCorrection": null,
+            "answerPresent": null,
+            "falseCorrection": false,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": true,
+            "grammarConflict": false,
+            "protectionApplied": true,
+            "passed": true,
+            "strictReferencePassed": true
+        },
+        {
+            "configuration": "off",
+            "test": {
+                "id": "GI005",
+                "category": "routing",
+                "message": "Neither of the answers is correct.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\"lang\":\"en\",\"correct\":false,\"fix\":\"Neither of the answers are correct.\",\"why\":\"Kata 'neither of' dengan frasa setelahnya bisa menggunakan benda banyak (plural) atau tunggal, tergantung konteks. Dalam kalimat ini, 'answers' lebih tepat karena merujuk pada beberapa jawaban.\",\"edits\":[{\"from\":\"is\",\"to\":\"are\"}],\"idioms\":[],\"reply\":\"What were the questions?\"}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "Neither of the answers are correct.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "is",
+                            "corrected": "are",
+                            "reason": "Kata 'neither of' dengan frasa setelahnya bisa menggunakan benda banyak (plural) atau tunggal, tergantung konteks. Dalam kalimat ini, 'answers' lebih tepat karena merujuk pada beberapa jawaban."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'neither of' dengan frasa setelahnya bisa menggunakan benda banyak (plural) atau tunggal, tergantung konteks. Dalam kalimat ini, 'answers' lebih tepat karena merujuk pada beberapa jawaban.",
+                    "reply": "What were the questions?",
+                    "speech": "Kalimat yang benar adalah: Neither of the answers are correct. Kata 'neither of' dengan frasa setelahnya bisa menggunakan benda banyak (plural) atau tunggal, tergantung konteks. Dalam kalimat ini, 'answers' lebih tepat karena merujuk pada beberapa jawaban. What were the questions?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 1026.06,
+                    "totalTimeMs": 2780,
+                    "generationTimeMs": 1628.78,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 45,
+                    "responseCharacters": 357,
+                    "speechWords": 40,
+                    "promptCharacters": 3248,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 0.76
+                }
+            },
+            "grammarDetection": null,
+            "localLanguage": "en",
+            "wallTimeMs": 2780,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "exactCorrection": null,
+            "answerPresent": null,
+            "falseCorrection": true,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": false,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": false,
+            "strictReferencePassed": false
+        },
+        {
+            "configuration": "V1.1",
+            "test": {
+                "id": "GI013",
+                "category": "expansion",
+                "message": "I have lived here since three years.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have lived here for three years."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"I have lived here for three years.\",\n  \"why\": \"Gunakan 'for' untuk menunjukan durasi waktu, dan 'since' untuk menunjukan titik waktu mulai.\",\n  \"edits\": [\n    {\n      \"from\": \"since\",\n      \"to\": \"for\"\n    }\n  ],\n  \"idioms\": [],\n  \"reply\": \"How long have you lived here?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I have lived here for three years.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "since",
+                            "corrected": "for",
+                            "reason": "Gunakan 'for' untuk menunjukan durasi waktu, dan 'since' untuk menunjukan titik waktu mulai."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Gunakan 'for' untuk menunjukan durasi waktu, dan 'since' untuk menunjukan titik waktu mulai.",
+                    "reply": "How long have you lived here?",
+                    "speech": "Kalimat yang benar adalah: I have lived here for three years. Gunakan 'for' untuk menunjukan durasi waktu, dan 'since' untuk menunjukan titik waktu mulai. How long have you lived here?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 626.02,
+                    "totalTimeMs": 2892,
+                    "generationTimeMs": 2263.16,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 38,
+                    "responseCharacters": 321,
+                    "speechWords": 30,
+                    "promptCharacters": 4167,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english",
+                        "Grammar status: incorrect",
+                        "Grammar evidence injected"
+                    ],
+                    "processingTimeMs": 0.82
+                }
+            },
+            "grammarDetection": {
+                "original": "I have lived here since three years.",
+                "status": "incorrect",
+                "confidence": 0.96,
+                "isCorrect": false,
+                "errors": [
+                    {
+                        "ruleId": "GR013",
+                        "category": "tense",
+                        "original": "since",
+                        "replacement": "for",
+                        "startIndex": 18,
+                        "endIndex": 23,
+                        "confidence": 0.96,
+                        "explanation": {
+                            "en": "Use for with a duration and since with a starting point.",
+                            "id": "Gunakan for untuk durasi dan since untuk titik awal waktu."
+                        }
+                    }
+                ],
+                "protections": [],
+                "suggestedSentence": "I have lived here for three years.",
+                "tokenCount": 8,
+                "processingTimeMs": 0.4129
+            },
+            "localLanguage": "en",
+            "wallTimeMs": 2893,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "exactCorrection": true,
+            "answerPresent": null,
+            "falseCorrection": false,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": true,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": true,
+            "strictReferencePassed": true
+        },
+        {
+            "configuration": "off",
+            "test": {
+                "id": "GI013",
+                "category": "expansion",
+                "message": "I have lived here since three years.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have lived here for three years."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"I have lived here for three years.\",\n  \"why\": \"Present perfect continuous tense but preposition 'since' requires a point in time, not a duration. Use 'for' with durations.\",\n  \"edits\": [\n    {\n      \"from\": \"since\",\n      \"to\": \"for\"\n    }\n  ],\n  \"idioms\": [],\n  \"reply\": \"How long have you lived here?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I have lived here for three years.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "since",
+                            "corrected": "for",
+                            "reason": "Present perfect continuous tense but preposition 'since' requires a point in time, not a duration. Use 'for' with durations."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Present perfect continuous tense but preposition 'since' requires a point in time, not a duration. Use 'for' with durations.",
+                    "reply": "How long have you lived here?",
+                    "speech": "Kalimat yang benar adalah: I have lived here for three years. Present perfect continuous tense but preposition 'since' requires a point in time, not a duration. Use 'for' with durations. How long have you lived here?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 1798.74,
+                    "totalTimeMs": 3155,
+                    "generationTimeMs": 1353.68,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 39,
+                    "responseCharacters": 353,
+                    "speechWords": 36,
+                    "promptCharacters": 3248,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 0.83
+                }
+            },
+            "grammarDetection": null,
+            "localLanguage": "en",
+            "wallTimeMs": 3155,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "exactCorrection": true,
+            "answerPresent": null,
+            "falseCorrection": false,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": false,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": true,
+            "strictReferencePassed": true
+        },
+        {
+            "configuration": "V1",
+            "test": {
+                "id": "GI013",
+                "category": "expansion",
+                "message": "I have lived here since three years.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have lived here for three years."
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"I have lived here for three years.\",\n  \"why\": \"Present perfect tense but 'since' requires a specific point in time, not a duration. Use 'for' with durations.\",\n  \"edits\": [{\"from\": \"since\", \"to\": \"for\"}],\n  \"idioms\": [],\n  \"reply\": \"How long have you lived here?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I have lived here for three years.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "since",
+                            "corrected": "for",
+                            "reason": "Present perfect tense but 'since' requires a specific point in time, not a duration. Use 'for' with durations."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Present perfect tense but 'since' requires a specific point in time, not a duration. Use 'for' with durations.",
+                    "reply": "How long have you lived here?",
+                    "speech": "Kalimat yang benar adalah: I have lived here for three years. Present perfect tense but 'since' requires a specific point in time, not a duration. Use 'for' with durations. How long have you lived here?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 671.45,
+                    "totalTimeMs": 1622,
+                    "generationTimeMs": 922.73,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 35,
+                    "responseCharacters": 313,
+                    "speechWords": 35,
+                    "promptCharacters": 3248,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english",
+                        "Grammar status: uncertain"
+                    ],
+                    "processingTimeMs": 0.78
+                }
+            },
+            "grammarDetection": {
+                "original": "I have lived here since three years.",
+                "status": "uncertain",
+                "confidence": 0,
+                "isCorrect": null,
+                "errors": [],
+                "protections": [],
+                "suggestedSentence": null,
+                "tokenCount": 8,
+                "processingTimeMs": 0.1424
+            },
+            "localLanguage": "en",
+            "wallTimeMs": 1622,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": true,
+            "exactCorrection": true,
+            "answerPresent": null,
+            "falseCorrection": false,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": false,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": true,
+            "strictReferencePassed": true
+        },
+        {
+            "configuration": "off",
+            "test": {
+                "id": "GI032",
+                "category": "advisory",
+                "message": "The informations are pending before the court.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"The information is pending before the court.\",\n  \"why\": \"Subjek plural 'informations' harus diubah menjadi singular 'information'. Istilah 'information' dalam bahasa Inggris tidak memiliki bentuk jamak.\",\n  \"edits\": [\n    {\n      \"from\": \"informations\",\n      \"to\": \"information\"\n    }\n  ],\n  \"idioms\": [],\n  \"reply\": \"What kind of information is pending?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "The information is pending before the court.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "informations",
+                            "corrected": "information",
+                            "reason": "Subjek plural 'informations' harus diubah menjadi singular 'information'. Istilah 'information' dalam bahasa Inggris tidak memiliki bentuk jamak."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Subjek plural 'informations' harus diubah menjadi singular 'information'. Istilah 'information' dalam bahasa Inggris tidak memiliki bentuk jamak.",
+                    "reply": "What kind of information is pending?",
+                    "speech": "Kalimat yang benar adalah: The information is pending before the court. Subjek plural 'informations' harus diubah menjadi singular 'information'. Istilah 'information' dalam bahasa Inggris tidak memiliki bentuk jamak. What kind of information is pending?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 863.49,
+                    "totalTimeMs": 2060,
+                    "generationTimeMs": 1172.61,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 41,
+                    "responseCharacters": 406,
+                    "speechWords": 34,
+                    "promptCharacters": 3251,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english"
+                    ],
+                    "processingTimeMs": 0.9
+                }
+            },
+            "grammarDetection": null,
+            "localLanguage": "en",
+            "wallTimeMs": 2060,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "exactCorrection": null,
+            "answerPresent": null,
+            "falseCorrection": true,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": false,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": false,
+            "strictReferencePassed": false
+        },
+        {
+            "configuration": "V1",
+            "test": {
+                "id": "GI032",
+                "category": "advisory",
+                "message": "The informations are pending before the court.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"The information is pending before the court.\",\n  \"why\": \"Subjek the informations berjumlah jamak, tetapi frasa 'The informations' tidak umum digunakan. Gunakan 'The information' (kata benda tidak terbilang) atau 'The pieces of information'.\",\n  \"edits\": [\n    {\n      \"from\": \"informations\",\n      \"to\": \"information\"\n    }\n  ],\n  \"idioms\": [],\n  \"reply\": \"What information is pending?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "The information is pending before the court.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "informations",
+                            "corrected": "information",
+                            "reason": "Subjek the informations berjumlah jamak, tetapi frasa 'The informations' tidak umum digunakan. Gunakan 'The information' (kata benda tidak terbilang) atau 'The pieces of information'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Subjek the informations berjumlah jamak, tetapi frasa 'The informations' tidak umum digunakan. Gunakan 'The information' (kata benda tidak terbilang) atau 'The pieces of information'.",
+                    "reply": "What information is pending?",
+                    "speech": "Kalimat yang benar adalah: The information is pending before the court. Subjek the informations berjumlah jamak, tetapi frasa 'The informations' tidak umum digunakan. Gunakan 'The information' (kata benda tidak terbilang) atau 'The pieces of information'. What information is pending?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 853.01,
+                    "totalTimeMs": 2926,
+                    "generationTimeMs": 2070.75,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 52,
+                    "responseCharacters": 436,
+                    "speechWords": 39,
+                    "promptCharacters": 3251,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english",
+                        "Grammar status: uncertain"
+                    ],
+                    "processingTimeMs": 0.72
+                }
+            },
+            "grammarDetection": {
+                "original": "The informations are pending before the court.",
+                "status": "uncertain",
+                "confidence": 0,
+                "isCorrect": null,
+                "errors": [],
+                "protections": [],
+                "suggestedSentence": null,
+                "tokenCount": 8,
+                "processingTimeMs": 0.1609
+            },
+            "localLanguage": "en",
+            "wallTimeMs": 2927,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "exactCorrection": null,
+            "answerPresent": null,
+            "falseCorrection": true,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": false,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": false,
+            "strictReferencePassed": false
+        },
+        {
+            "configuration": "V1.1",
+            "test": {
+                "id": "GI032",
+                "category": "advisory",
+                "message": "The informations are pending before the court.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true
+            },
+            "response": {
+                "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "raw": "{\n  \"lang\": \"en\",\n  \"correct\": false,\n  \"fix\": \"The information is pending before the court.\",\n  \"why\": \"Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum. Gunakan 'is' bukan 'are'.\",\n  \"edits\": [{\"from\": \"are\", \"to\": \"is\"}],\n  \"idioms\": [],\n  \"reply\": \"Is this a legal case?\"\n}",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "The information is pending before the court.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "are",
+                            "corrected": "is",
+                            "reason": "Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum. Gunakan 'is' bukan 'are'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum. Gunakan 'is' bukan 'are'.",
+                    "reply": "Is this a legal case?",
+                    "speech": "Kalimat yang benar adalah: The information is pending before the court. Information adalah kata tidak terbilang (uncountable) dalam bahasa Inggris umum. Gunakan 'is' bukan 'are'. Is this a legal case?"
+                },
+                "validJson": true,
+                "validSchema": true,
+                "finishReason": "stop",
+                "complete": true,
+                "validationError": null,
+                "metrics": {
+                    "ttftMs": 715.31,
+                    "totalTimeMs": 2620,
+                    "generationTimeMs": 1901.84,
+                    "inputTokens": null,
+                    "outputTokens": null,
+                    "tokensPerSecond": null,
+                    "chunks": 37,
+                    "responseCharacters": 308,
+                    "speechWords": 30,
+                    "promptCharacters": 4265,
+                    "promptModules": [
+                        "base",
+                        "grammar"
+                    ],
+                    "normalizedFields": [
+                        "Language route: english",
+                        "Grammar status: uncertain",
+                        "Grammar evidence injected"
+                    ],
+                    "processingTimeMs": 0.74
+                }
+            },
+            "grammarDetection": {
+                "original": "The informations are pending before the court.",
+                "status": "uncertain",
+                "confidence": 0.82,
+                "isCorrect": null,
+                "errors": [
+                    {
+                        "ruleId": "GR016",
+                        "category": "quantifier",
+                        "original": "informations are",
+                        "replacement": "information is",
+                        "startIndex": 4,
+                        "endIndex": 20,
+                        "confidence": 0.82,
+                        "explanation": {
+                            "en": "Information is normally uncountable in general English.",
+                            "id": "Dalam bahasa Inggris umum, information biasanya merupakan uncountable noun."
+                        }
+                    }
+                ],
+                "protections": [],
+                "suggestedSentence": null,
+                "tokenCount": 8,
+                "processingTimeMs": 0.2853
+            },
+            "localLanguage": "en",
+            "wallTimeMs": 2620,
+            "inferenceAttempts": 1,
+            "error": null,
+            "usable": true,
+            "languagePassed": true,
+            "classificationPassed": false,
+            "exactCorrection": null,
+            "answerPresent": null,
+            "falseCorrection": true,
+            "missedError": false,
+            "speechLengthPassed": true,
+            "evidenceInjected": true,
+            "grammarConflict": false,
+            "protectionApplied": false,
+            "passed": false,
+            "strictReferencePassed": false
+        }
+    ]
+}
