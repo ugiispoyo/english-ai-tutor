@@ -6,10 +6,14 @@ import { filterGrammarContext } from './grammar.context.js';
 
 import { buildDeterministicCorrection } from './grammar.enforcement.js';
 
+import { resolveEditPositions } from './grammar.edit-position.js';
+
 import {
   normalizeCorrectionText as normalize,
   validateCorrectionConsistency,
 } from './grammar.correction-consistency.js';
+
+import type { PositionedEdit } from './grammar.edit-position.js';
 
 import type { CompactResponse } from '../conversation/conversation.compact.schema.js';
 
@@ -22,16 +26,6 @@ import type { GrammarEvidence } from './grammar.types.js';
 // ==========================================
 // 1. TYPES
 // ==========================================
-
-type Edit = CompactResponse['edits'][number];
-
-interface PositionedEdit {
-  start: number;
-
-  end: number;
-
-  edit: Edit;
-}
 
 export interface EvidenceCoverage {
   ruleId: string;
@@ -64,139 +58,51 @@ export interface HybridResult {
 }
 
 // ==========================================
-// 2. WORD BOUNDARY VALIDATION
-// ==========================================
-
-function isWord(char: string): boolean {
-  return /[\p{L}\p{N}_]/u.test(char);
-}
-
-// ==========================================
-// 3. ORIGINAL EDIT ALIGNMENT
-// ==========================================
-
-// All edit positions refer to the immutable
-// original sentence.
-//
-// Never calculate positions based on text
-// already modified by another edit.
-
-function positionEdits(
-  original: string,
-
-  edits: Edit[],
-
-  fix: string,
-): PositionedEdit[] | null {
-  if (!edits.length) {
-    return null;
-  }
-
-  const positioned: PositionedEdit[] = [];
-
-  for (const edit of edits) {
-    const { from, to } = edit;
-
-    if (!from.trim() || !to.trim() || normalize(from) === normalize(to)) {
-      return null;
-    }
-
-    const start = original.indexOf(from);
-
-    const end = start + from.length;
-
-    // Reject unknown, repeated, or partial-word
-    // matches because compact edits have no offsets.
-
-    if (
-      start < 0 ||
-      original.indexOf(from, start + 1) >= 0 ||
-      (isWord(from[0]) && isWord(original[start - 1] ?? '')) ||
-      (isWord(from[from.length - 1]) && isWord(original[end] ?? ''))
-    ) {
-      return null;
-    }
-
-    positioned.push({
-      start,
-
-      end,
-
-      edit,
-    });
-  }
-
-  positioned.sort((a, b) => a.start - b.start);
-
-  // Overlapping edits cannot be independently
-  // verified.
-
-  const overlapping = positioned.some((item, i) => i > 0 && item.start < positioned[i - 1].end);
-
-  if (overlapping) {
-    return null;
-  }
-
-  // Apply from right to left to preserve
-  // original character positions.
-
-  let output = original;
-
-  for (const item of [...positioned].reverse()) {
-    output = output.slice(0, item.start) + item.edit.to + output.slice(item.end);
-  }
-
-  if (normalize(output) !== normalize(fix)) {
-    return null;
-  }
-
-  return positioned;
-}
-
-// ==========================================
-// 4. STRONG EVIDENCE SELECTION
+// 2. STRONG GRAMMAR EVIDENCE
 // ==========================================
 
 function strongEvidence(context: ContextualGrammarResult): GrammarEvidence[] {
   return context.detection.errors.filter(
-    (e) => Number.isFinite(e.confidence) && e.confidence >= GRAMMAR_CONFIG.MIN_RULE_CONFIDENCE,
+    (evidence) =>
+      Number.isFinite(evidence.confidence) &&
+      evidence.confidence >= GRAMMAR_CONFIG.MIN_RULE_CONFIDENCE,
   );
 }
 
 // ==========================================
-// 5. EVIDENCE SPAN VALIDATION
+// 3. VALIDATE EVIDENCE SPAN
 // ==========================================
 
 function validSpan(
   original: string,
 
-  e: GrammarEvidence,
+  evidence: GrammarEvidence,
 ): boolean {
   return (
-    Number.isInteger(e.startIndex) &&
-    Number.isInteger(e.endIndex) &&
-    e.startIndex >= 0 &&
-    e.endIndex > e.startIndex &&
-    e.endIndex <= original.length &&
-    original.slice(
-      e.startIndex,
-
-      e.endIndex,
-    ) === e.original &&
-    e.original !== e.replacement
+    Number.isInteger(evidence.startIndex) &&
+    Number.isInteger(evidence.endIndex) &&
+    evidence.startIndex >= 0 &&
+    evidence.endIndex > evidence.startIndex &&
+    evidence.endIndex <= original.length &&
+    original.slice(evidence.startIndex, evidence.endIndex) === evidence.original &&
+    evidence.original !== evidence.replacement
   );
 }
 
+// ==========================================
+// 4. CHECK SPAN OVERLAP
+// ==========================================
+
 function overlaps(
-  e: GrammarEvidence,
+  evidence: GrammarEvidence,
 
   item: PositionedEdit,
 ): boolean {
-  return e.startIndex < item.end && e.endIndex > item.start;
+  return evidence.startIndex < item.end && evidence.endIndex > item.start;
 }
 
 // ==========================================
-// 6. EVIDENCE COVERAGE VALIDATION
+// 5. POSITION-BASED EVIDENCE COVERAGE
 // ==========================================
 
 function coverageFor(
@@ -206,14 +112,18 @@ function coverageFor(
 
   positioned: PositionedEdit[] | null,
 ): EvidenceCoverage[] {
-  return errors.map((e) => {
+  return errors.map((evidence) => {
     const base = {
-      ruleId: e.ruleId,
+      ruleId: evidence.ruleId,
 
-      startIndex: e.startIndex,
+      startIndex: evidence.startIndex,
     };
 
-    if (!positioned || !validSpan(original, e)) {
+    // ======================================
+    // 5.1. VALIDATE POSITION
+    // ======================================
+
+    if (!positioned || !validSpan(original, evidence)) {
       return {
         ...base,
 
@@ -221,9 +131,15 @@ function coverageFor(
       };
     }
 
-    const touching = positioned.filter((item) => overlaps(e, item));
+    // ======================================
+    // 5.2. FIND OVERLAPPING EDITS
+    // ======================================
 
-    // The model never edited this evidence span.
+    const touching = positioned.filter((item) => overlaps(evidence, item));
+
+    // ======================================
+    // 5.3. UNTOUCHED EVIDENCE
+    // ======================================
 
     if (!touching.length) {
       return {
@@ -233,6 +149,10 @@ function coverageFor(
       };
     }
 
+    // More than one overlapping edit means
+    // that the expected evidence replacement
+    // cannot be verified directly.
+
     if (touching.length !== 1) {
       return {
         ...base,
@@ -241,24 +161,29 @@ function coverageFor(
       };
     }
 
-    const item = touching[0];
+    // ======================================
+    // 5.4. GROUP COVERED EVIDENCE
+    // ======================================
 
-    // A model edit may cover multiple local
-    // grammar errors at once.
+    const item = touching[0];
 
     const group = errors
       .filter((other) => overlaps(other, item))
       .sort((a, b) => a.startIndex - b.startIndex);
 
-    const invalidCoverage = group.some(
-      (other, i) =>
+    // ======================================
+    // 5.5. VALIDATE COVERED SPANS
+    // ======================================
+
+    const invalidGroup = group.some(
+      (other, index) =>
         !validSpan(original, other) ||
         other.startIndex < item.start ||
         other.endIndex > item.end ||
-        (i > 0 && other.startIndex < group[i - 1].endIndex),
+        (index > 0 && other.startIndex < group[index - 1].endIndex),
     );
 
-    if (invalidCoverage) {
+    if (invalidGroup) {
       return {
         ...base,
 
@@ -266,32 +191,40 @@ function coverageFor(
       };
     }
 
-    // Reconstruct the model edit using local
-    // evidence inside the same original span.
+    // ======================================
+    // 5.6. RECONSTRUCT EXPECTED EDIT
+    // ======================================
 
     let expected = item.edit.from;
 
     for (const other of [...group].reverse()) {
-      expected =
-        expected.slice(
-          0,
+      const start = other.startIndex - item.start;
 
-          other.startIndex - item.start,
-        ) +
-        other.replacement +
-        expected.slice(other.endIndex - item.start);
+      const end = other.endIndex - item.start;
+
+      expected = expected.slice(0, start) + other.replacement + expected.slice(end);
     }
+
+    // Normalize whitespace to support
+    // equivalent replacement forms,
+    // including deletion-based corrections.
+
+    const matched = normalize(expected) === normalize(item.edit.to);
+
+    // ======================================
+    // 5.7. FINAL COVERAGE STATUS
+    // ======================================
 
     return {
       ...base,
 
-      status: normalize(expected) === normalize(item.edit.to) ? 'matched' : 'changed',
+      status: matched ? 'matched' : 'changed',
     };
   });
 }
 
 // ==========================================
-// 7. HYBRID CORRECTION ANALYSIS
+// 6. ANALYZE HYBRID CORRECTION
 // ==========================================
 
 export function analyzeHybridCorrection(
@@ -303,15 +236,29 @@ export function analyzeHybridCorrection(
 
   const fix = data.fix ?? '';
 
+  // ========================================
+  // 6.1. COLLECT STRONG EVIDENCE
+  // ========================================
+
   const errors = strongEvidence(context);
 
-  const positioned = positionEdits(
+  // ========================================
+  // 6.2. POSITION-AWARE EDIT MATCHING
+  // ========================================
+
+  const positionResult = resolveEditPositions(
     original,
 
     data.edits,
 
     fix,
   );
+
+  const positioned = positionResult.positions;
+
+  // ========================================
+  // 6.3. EVIDENCE COVERAGE
+  // ========================================
 
   const coverage = coverageFor(
     original,
@@ -321,27 +268,42 @@ export function analyzeHybridCorrection(
     positioned,
   );
 
-  // Recheck the corrected sentence locally.
-  // Contextual exceptions remain active.
+  // ========================================
+  // 6.4. RE-SCAN CORRECTED SENTENCE
+  // ========================================
 
-  const remaining = strongEvidence(
-    filterGrammarContext(
-      grammarDetectorV11.detect(
-        fix,
+  const correctedDetection = grammarDetectorV11.detect(fix, 'en');
 
-        'en',
-      ),
-    ),
-  );
+  const correctedContext = filterGrammarContext(correctedDetection);
 
-  const remainingStrongRules = [...new Set(remaining.map((e) => e.ruleId))];
+  const remaining = strongEvidence(correctedContext);
+
+  const remainingStrongRules = [...new Set(remaining.map((evidence) => evidence.ruleId))];
+
+  // ========================================
+  // 6.5. CORRECTION AGREEMENT
+  // ========================================
+
+  const agreement: HybridAnalysis['agreement'] = !suggestedSentence
+    ? 'no_local'
+    : normalize(suggestedSentence) === normalize(fix)
+      ? 'exact_local'
+      : 'different_local';
+
+  // ========================================
+  // 6.6. PARTIAL CORRECTION DETECTION
+  // ========================================
+
+  const hasMatchedEvidence = coverage.some((evidence) => evidence.status === 'matched');
+
+  const hasUntouchedEvidence = coverage.some((evidence) => evidence.status === 'untouched');
+
+  // ========================================
+  // 6.7. FINAL ANALYSIS
+  // ========================================
 
   return {
-    agreement: !suggestedSentence
-      ? 'no_local'
-      : normalize(suggestedSentence) === normalize(fix)
-        ? 'exact_local'
-        : 'different_local',
+    agreement,
 
     replay: positioned ? 'verified' : 'unverified',
 
@@ -349,14 +311,12 @@ export function analyzeHybridCorrection(
 
     remainingStrongRules,
 
-    partial:
-      coverage.some((e) => e.status === 'matched') &&
-      coverage.some((e) => e.status === 'untouched'),
+    partial: hasMatchedEvidence && hasUntouchedEvidence,
   };
 }
 
 // ==========================================
-// 8. HYBRID CORRECTION RESOLVER
+// 7. HYBRID CORRECTION RESOLVER
 // ==========================================
 
 export function resolveHybridCorrection(
@@ -368,6 +328,10 @@ export function resolveHybridCorrection(
 
   hasIdiomHints = false,
 ): HybridResult {
+  // ========================================
+  // 7.1. DEFAULT RESULT
+  // ========================================
+
   const unchanged: HybridResult = {
     data,
 
@@ -378,9 +342,9 @@ export function resolveHybridCorrection(
     warnings: [],
   };
 
-  // Only evaluate existing English corrections.
-  // False acceptance remains the responsibility
-  // of the existing enforcement module.
+  // ========================================
+  // 7.2. ELIGIBILITY VALIDATION
+  // ========================================
 
   if (
     !context ||
@@ -393,60 +357,96 @@ export function resolveHybridCorrection(
     return unchanged;
   }
 
-  const analysis = analyzeHybridCorrection(
-    data,
+  // ========================================
+  // 7.3. ANALYZE MODEL CORRECTION
+  // ========================================
 
-    context,
-  );
+  const analysis = analyzeHybridCorrection(data, context);
 
   const warnings: string[] = [];
+
+  // ========================================
+  // 7.4. CORRECTION AGREEMENT WARNING
+  // ========================================
 
   if (analysis.agreement === 'different_local') {
     warnings.push('Hybrid correction: different local suggestion');
   }
 
+  // ========================================
+  // 7.5. EDIT REPLAY WARNING
+  // ========================================
+
   if (analysis.replay === 'unverified') {
     warnings.push('Hybrid correction: edit replay unverified');
   }
+
+  // ========================================
+  // 7.6. PARTIAL CORRECTION WARNING
+  // ========================================
 
   if (analysis.partial) {
     warnings.push('Hybrid correction: partial evidence coverage');
   }
 
-  if (analysis.coverage.some((e) => e.status === 'untouched')) {
+  // ========================================
+  // 7.7. UNTOUCHED EVIDENCE WARNING
+  // ========================================
+
+  if (analysis.coverage.some((evidence) => evidence.status === 'untouched')) {
     warnings.push('Hybrid correction: untouched strong evidence');
   }
 
-  if (analysis.coverage.some((e) => e.status === 'changed' || e.status === 'unverified')) {
+  // ========================================
+  // 7.8. UNVERIFIED COVERAGE WARNING
+  // ========================================
+
+  if (
+    analysis.coverage.some(
+      (evidence) => evidence.status === 'changed' || evidence.status === 'unverified',
+    )
+  ) {
     warnings.push('Hybrid correction: evidence coverage unverified');
   }
 
-  if (analysis.remainingStrongRules.length > 0) {
+  // ========================================
+  // 7.9. REMAINING GRAMMAR WARNING
+  // ========================================
+
+  if (analysis.remainingStrongRules.length) {
     warnings.push(
-      'Hybrid correction: remaining strong rules=' + analysis.remainingStrongRules.join(','),
+      `Hybrid correction: remaining strong rules=${analysis.remainingStrongRules.join(',')}`,
     );
   }
 
   // ========================================
-  // 9. SAFE EDIT RECONCILIATION
+  // 7.10. SAFE METADATA RECONCILIATION
   // ========================================
 
-  // Repair metadata ONLY when the model fix
-  // already matches a trusted local correction.
+  // Only reconcile metadata when:
   //
-  // Never replace a different model sentence.
-  // Never drop additional independent edits.
-  // Never automatically reconcile idiom conflicts.
+  // - Model correction exactly matches
+  //   the trusted local suggestion.
+  //
+  // - Edit replay is unverified.
+  //
+  // - No idiom hints are present.
+  //
+  // - No remaining strong grammar rules.
+  //
+  // - Existing deterministic correction
+  //   builder confirms eligibility.
+  //
+  // Never overwrite a different model
+  // corrected sentence.
 
   if (
     analysis.replay === 'unverified' &&
     analysis.agreement === 'exact_local' &&
     !hasIdiomHints &&
     data.idioms.length === 0 &&
-    analysis.remainingStrongRules.length === 0
+    !analysis.remainingStrongRules.length
   ) {
-    // Existing GR017/GR024 safety policy.
-
     const local = buildDeterministicCorrection(context);
 
     if (local && normalize(local.fix) === normalize(data.fix)) {
@@ -462,16 +462,15 @@ export function resolveHybridCorrection(
         reply: 'Could you tell me more?',
       };
 
-      // Existing correction validator must agree.
+      const consistency = validateCorrectionConsistency(
+        context.detection.original,
 
-      if (
-        why &&
-        validateCorrectionConsistency(
-          context.detection.original,
+        repaired,
+      );
 
-          repaired,
-        ).status === 'consistent'
-      ) {
+      if (why && consistency.status === 'consistent') {
+        // Re-analyze repaired metadata.
+
         const after = analyzeHybridCorrection(
           repaired,
 
@@ -480,7 +479,7 @@ export function resolveHybridCorrection(
 
         if (
           after.replay === 'verified' &&
-          after.coverage.every((e) => e.status === 'matched') &&
+          after.coverage.every((evidence) => evidence.status === 'matched') &&
           !after.remainingStrongRules.length
         ) {
           return {
@@ -498,21 +497,21 @@ export function resolveHybridCorrection(
   }
 
   // ========================================
-  // 10. INDEPENDENT ERROR PRESERVATION
+  // 7.11. FINAL RESULT
   // ========================================
 
-  // A review status is diagnostic only.
+  // Do not remove independent model edits.
+  // Do not replace a different corrected
+  // sentence using unverified local evidence.
   //
-  // Do not automatically replace a model fix
-  // with suggestedSentence because this may
-  // remove independent corrections.
-  //
-  // Existing downstream validators still run.
+  // Partial correction is diagnostic at
+  // this stage and will be handled by the
+  // dedicated partial correction resolver.
 
   return {
     data,
 
-    status: warnings.length > 0 ? 'review' : 'consistent',
+    status: warnings.length ? 'review' : 'consistent',
 
     analysis,
 

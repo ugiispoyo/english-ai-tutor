@@ -518,7 +518,5 @@ test('GP003 handles actual NVIDIA partial edit response', () => {
 
   assert.ok(result.normalizedFields.includes('False correction prevented: GP003'));
 
-  assert.ok(
-    result.normalizedFields.includes('Correction unverified: edits do not reconstruct fix'),
-  );
+  assert.ok(result.normalizedFields.includes('Correction unverified: position replay unverified'));
 });
