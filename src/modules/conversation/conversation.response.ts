@@ -21,6 +21,8 @@ import { conversationComposer } from './conversation.composer.js';
 
 import { tutorResponseSchema } from './conversation.schema.js';
 
+import { resolveHybridCorrection } from '../grammar/grammar.hybrid-consistency.js';
+
 import type { TutorResponse } from './conversation.schema.js';
 
 import type { ConversationMode } from './conversation.types.js';
@@ -234,7 +236,50 @@ export function parseConversationResponse(
   }
 
   // ==========================================
-  // 4.3. CORRECTION CONSISTENCY VALIDATION
+  // 4.3. HYBRID GRAMMAR RESPONSE CONSISTENCY
+  // ==========================================
+
+  // Do not modify responses already repaired
+  // by protection or deterministic enforcement.
+
+  const hybridContext =
+    grammarGuarded.status !== 'protected' &&
+    contextualGuarded.status !== 'protected' &&
+    grammarEnforced.status !== 'enforced'
+      ? activeContextualGrammar
+      : undefined;
+
+  const hybridResolved = resolveHybridCorrection(
+    grammarEnforced.data,
+
+    mode,
+
+    hybridContext,
+
+    context.idiomHints.length > 0,
+  );
+
+  normalizedFields.push(...hybridResolved.warnings);
+
+  // Use the existing compact schema to validate
+  // any reconciled response.
+
+  if (hybridResolved.status === 'reconciled') {
+    const hybridValidation = schema.safeParse(hybridResolved.data);
+
+    if (!hybridValidation.success) {
+      return invalidResponse(
+        JSON.stringify(hybridValidation.error.issues),
+
+        true,
+
+        normalizedFields,
+      );
+    }
+  }
+
+  // ==========================================
+  // 4.4. CORRECTION CONSISTENCY VALIDATION
   // ==========================================
 
   if (activeContextualGrammar) {
@@ -253,12 +298,12 @@ export function parseConversationResponse(
       normalizedFields.push(...previousConsistency.warnings);
     }
 
-    // Validate the response AFTER enforcement.
+    // Validate AFTER hybrid reconciliation.
 
     const correctionConsistency = validateCorrectionConsistency(
       original,
 
-      grammarEnforced.data,
+      hybridResolved.data,
     );
 
     normalizedFields.push(...correctionConsistency.warnings);
@@ -281,7 +326,7 @@ export function parseConversationResponse(
   // ==========================================
 
   const idiomGuarded = conversationIdiomGuard.apply(
-    grammarEnforced.data,
+    hybridResolved.data,
 
     context,
 
