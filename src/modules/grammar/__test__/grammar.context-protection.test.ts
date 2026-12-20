@@ -354,3 +354,129 @@ test('all no-op edits are inconsistent', () => {
     'inconsistent',
   );
 });
+
+// ==========================================
+// GP003 MODEL EDIT VARIATION REGRESSION
+// ==========================================
+
+test('GP003 protects partial noun edit with exact full fix', () => {
+  const input = response(
+    'I did charity work.',
+
+    'works',
+
+    'work',
+  );
+
+  const result = apply(
+    'I did works of charity.',
+
+    input,
+  );
+
+  assert.equal(result.status, 'protected');
+
+  assert.equal(result.protectionId, 'GP003');
+
+  assert.equal(result.data.correct, true);
+
+  assert.equal(result.data.fix, null);
+
+  assert.equal(result.data.why, '');
+
+  assert.deepEqual(result.data.edits, []);
+
+  assert.equal(
+    result.naturalAlternative,
+
+    'I did charity work.',
+  );
+});
+
+test('GP003 rejects unrelated full correction', () => {
+  const input = response(
+    'I did volunteer work.',
+
+    'works',
+
+    'work',
+  );
+
+  const result = apply(
+    'I did works of charity.',
+
+    input,
+  );
+
+  assert.equal(result.status, 'unchanged');
+
+  assert.equal(result.protectionId, null);
+
+  assert.equal(result.data, input);
+});
+
+test('GP003 does not hide independent subject verb error', () => {
+  const input = response(
+    'He does charity work.',
+
+    'works',
+
+    'work',
+  );
+
+  const result = apply(
+    'He do works of charity.',
+
+    input,
+  );
+
+  assert.equal(result.status, 'unchanged');
+
+  assert.equal(result.protectionId, null);
+
+  assert.equal(result.data, input);
+});
+
+test('GP003 does not protect sentences with additional clauses', () => {
+  const input = response(
+    'I did charity work and she goes home.',
+
+    'works',
+
+    'work',
+  );
+
+  const result = apply(
+    'I did works of charity and she go home.',
+
+    input,
+  );
+
+  assert.equal(result.status, 'unchanged');
+
+  assert.equal(result.protectionId, null);
+
+  assert.equal(result.data, input);
+});
+
+test('GP003 does not protect unrelated noun constructions', () => {
+  const input = response(
+    'I did my homework.',
+
+    'homeworks',
+
+    'homework',
+  );
+
+  const result = apply(
+    'I did my homeworks.',
+
+    input,
+  );
+
+  assert.equal(result.status, 'unchanged');
+
+  assert.equal(result.protectionId, null);
+
+  assert.equal(result.data, input);
+});
