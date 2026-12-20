@@ -14,6 +14,8 @@ import { parseConversationResponse } from './conversation.response.js';
 
 import { buildGrammarEvidencePrompt } from '../grammar/grammar.prompt.js';
 
+import { filterGrammarContext, buildGrammarContextPrompt } from '../grammar/grammar.context.js';
+
 import type { ConversationRoutingVersion } from './conversation.routing.js';
 
 import type { LanguageDetectionResult } from '../language/language.types.js';
@@ -81,18 +83,31 @@ export class ConversationService {
     const activeGrammarDetection =
       routingVersion === 'V7.3' && routing.route === 'english' ? grammarDetection : undefined;
 
+    // Contextual grammar analysis.
+
+    const contextualGrammar = activeGrammarDetection
+      ? filterGrammarContext(activeGrammarDetection)
+      : undefined;
+
     // 3. Prompt construction.
 
     const basePrompt = buildLanguageAwarePrompt(input.mode, input.level, context, routing);
 
-    const grammarGuidance = activeGrammarDetection
-      ? buildGrammarEvidencePrompt(activeGrammarDetection)
+    const grammarEvidenceGuidance = contextualGrammar
+      ? buildGrammarEvidencePrompt(contextualGrammar.detection)
       : '';
+
+    const grammarContextGuidance = contextualGrammar
+      ? buildGrammarContextPrompt(contextualGrammar)
+      : '';
+
+    const grammarGuidance = [grammarEvidenceGuidance, grammarContextGuidance]
+      .filter((value) => value.length > 0)
+      .join('\n\n');
 
     const promptText = grammarGuidance
       ? `${basePrompt.prompt}\n\n${grammarGuidance}`
       : basePrompt.prompt;
-
     // 4. Provider configuration.
 
     const providerOptions =
@@ -214,19 +229,52 @@ export class ConversationService {
 
       languageDetection,
 
-      grammarDetection: activeGrammarDetection,
+      grammarDetection: contextualGrammar?.detection,
     });
 
     const normalizedFields = [...parsed.normalizedFields];
+
+    // Preserve raw grammar detector status.
 
     if (activeGrammarDetection) {
       normalizedFields.push(`Grammar status: ${activeGrammarDetection.status}`);
     }
 
-    if (grammarGuidance) {
+    // Record effective contextual status when it changes.
+
+    if (
+      contextualGrammar &&
+      activeGrammarDetection &&
+      contextualGrammar.detection.status !== activeGrammarDetection.status
+    ) {
+      normalizedFields.push(`Grammar contextual status: ${contextualGrammar.detection.status}`);
+    }
+
+    // Preserve the existing evidence metric.
+
+    if (grammarEvidenceGuidance) {
       normalizedFields.push('Grammar evidence injected');
     }
 
+    // Record contextual hints independently.
+
+    if (contextualGrammar) {
+      const contextIds = [...new Set(contextualGrammar.hints.map((hint) => hint.id))];
+
+      for (const contextId of contextIds) {
+        normalizedFields.push(`Grammar context matched: ${contextId}`);
+      }
+
+      for (const item of contextualGrammar.suppressed) {
+        normalizedFields.push(
+          `Grammar evidence suppressed: ${item.evidence.ruleId} (${item.contextId})`,
+        );
+      }
+    }
+
+    if (grammarContextGuidance) {
+      normalizedFields.push('Grammar context injected');
+    }
     // 9. Completeness.
 
     const complete = finishReason === 'stop';
