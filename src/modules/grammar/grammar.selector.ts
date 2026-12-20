@@ -1,12 +1,18 @@
+import { isEnglishEligible } from '../language/language.eligibility.js';
+
+import type { LanguageDetectionResult } from '../language/language.types.js';
+
 import { grammarDetector, grammarDetectorV11 } from './grammar.detector.js';
+
+import type { GrammarDetector } from './grammar.detector.js';
 
 import type { GrammarDetectionResult } from './grammar.types.js';
 
 import type { GrammarEngineMode } from './grammar.version.js';
 
-import type { LanguageDetectionResult } from '../language/language.types.js';
+export type { GrammarEngineMode } from './grammar.version.js';
 
-export function selectGrammarDetector(mode: GrammarEngineMode) {
+export function selectGrammarDetector(mode: GrammarEngineMode): GrammarDetector | undefined {
   switch (mode) {
     case 'V1':
       return grammarDetector;
@@ -15,6 +21,7 @@ export function selectGrammarDetector(mode: GrammarEngineMode) {
       return grammarDetectorV11;
 
     case 'off':
+    default:
       return undefined;
   }
 }
@@ -22,7 +29,7 @@ export function selectGrammarDetector(mode: GrammarEngineMode) {
 export function detectGrammarForConversation(
   message: string,
   mode: GrammarEngineMode,
-  languageDetection?: LanguageDetectionResult,
+  language?: LanguageDetectionResult,
 ): GrammarDetectionResult | undefined {
   const detector = selectGrammarDetector(mode);
 
@@ -30,14 +37,9 @@ export function detectGrammarForConversation(
     return undefined;
   }
 
-  if (
-    !languageDetection ||
-    languageDetection.language !== 'en' ||
-    languageDetection.confidenceLevel !== 'high' ||
-    languageDetection.informativeTokenCount < 3
-  ) {
+  if (!language || !isEnglishEligible(language)) {
     return undefined;
   }
 
-  return detector.detect(message, 'en');
+  return detector.detect(message);
 }

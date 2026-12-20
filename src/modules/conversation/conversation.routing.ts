@@ -1,3 +1,5 @@
+import { isEnglishEligible } from '../language/language.eligibility.js';
+
 import type { LanguageDetectionResult } from '../language/language.types.js';
 
 import type { ConversationContext } from './conversation.context.js';
@@ -40,9 +42,13 @@ export function resolveConversationRoute(
     enforceLanguage: false,
   };
 
+  // 1. Preserve baseline engine behavior.
+
   if (version === 'V7.2.1' || !detection) {
     return baseline;
   }
+
+  // 2. Preserve mixed-language routing.
 
   if (
     detection.language === 'mixed' &&
@@ -57,11 +63,9 @@ export function resolveConversationRoute(
     };
   }
 
-  if (detection.confidenceLevel !== 'high' || detection.informativeTokenCount < 3) {
-    return baseline;
-  }
+  // 3. English routing with shared eligibility.
 
-  if (detection.language === 'en') {
+  if (isEnglishEligible(detection)) {
     return {
       ...baseline,
 
@@ -69,6 +73,12 @@ export function resolveConversationRoute(
 
       enforceLanguage: detection.scores.id === 0,
     };
+  }
+
+  // 4. Preserve existing Indonesian eligibility.
+
+  if (detection.confidenceLevel !== 'high' || detection.informativeTokenCount < 3) {
+    return baseline;
   }
 
   if (detection.language === 'id') {
