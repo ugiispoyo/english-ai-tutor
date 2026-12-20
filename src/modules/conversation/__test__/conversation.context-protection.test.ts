@@ -380,20 +380,50 @@ test('rejects inconsistent correction without protection', () => {
     ),
   );
 
-  assert.equal(result.validJson, true);
+  // The model returned valid JSON.
 
-  assert.equal(result.validSchema, false);
+  assert.equal(
+    result.validJson,
 
-  assert.equal(result.data, null);
+    true,
+  );
+
+  // The correction must be rejected because
+  // the corrected sentence remains unchanged.
+
+  assert.equal(
+    result.validSchema,
+
+    false,
+  );
+
+  // An unsafe correction must not reach
+  // the final response composer.
+
+  assert.equal(
+    result.data,
+
+    null,
+  );
+
+  // Partial correction safety now rejects
+  // this response before the final
+  // correction consistency validator.
 
   assert.equal(
     result.validationError,
 
-    'Inconsistent grammar correction',
+    'Unsafe or incomplete grammar correction',
+  );
+
+  assert.ok(
+    result.normalizedFields.includes(
+      'Partial correction blocked: strong evidence replay unverified',
+    ),
   );
 });
 
-test('unverified reconstruction remains advisory', () => {
+test('blocks unverified reconstruction with strong grammar evidence', () => {
   const result = parse(
     'I have saw birds.',
 
@@ -406,9 +436,55 @@ test('unverified reconstruction remains advisory', () => {
     ),
   );
 
-  assert.equal(result.validSchema, true);
+  // JSON itself is valid.
 
-  assert.ok(result.normalizedFields.some((field) => field.startsWith('Correction unverified:')));
+  assert.equal(
+    result.validJson,
+
+    true,
+  );
+
+  // The model changed both have -> had
+  // and saw -> seen, but only supplied
+  // correction metadata for saw -> seen.
+  //
+  // The corrected sentence cannot be
+  // reconstructed from the provided edits.
+
+  assert.equal(
+    result.validSchema,
+
+    false,
+  );
+
+  // Do not send an unverified strong grammar
+  // correction to the response composer.
+
+  assert.equal(
+    result.data,
+
+    null,
+  );
+
+  assert.equal(
+    result.validationError,
+
+    'Unsafe or incomplete grammar correction',
+  );
+
+  // Hybrid consistency detects the
+  // incomplete correction metadata.
+
+  assert.ok(result.normalizedFields.includes('Hybrid correction: edit replay unverified'));
+
+  // Partial correction safety prevents
+  // the unverified response from continuing.
+
+  assert.ok(
+    result.normalizedFields.includes(
+      'Partial correction blocked: strong evidence replay unverified',
+    ),
+  );
 });
 
 // ==========================================

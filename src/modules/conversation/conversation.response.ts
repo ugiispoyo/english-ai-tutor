@@ -13,6 +13,10 @@ import { validateCorrectionConsistency } from '../grammar/grammar.correction-con
 
 import { applyStrongGrammarEnforcement } from '../grammar/grammar.enforcement.js';
 
+import { resolveHybridCorrection } from '../grammar/grammar.hybrid-consistency.js';
+
+import { resolvePartialCorrection } from '../grammar/grammar.partial-resolution.js';
+
 import { conversationValidator } from './conversation.validator.js';
 
 import { conversationIdiomGuard } from './conversation.idiom-guard.js';
@@ -20,8 +24,6 @@ import { conversationIdiomGuard } from './conversation.idiom-guard.js';
 import { conversationComposer } from './conversation.composer.js';
 
 import { tutorResponseSchema } from './conversation.schema.js';
-
-import { resolveHybridCorrection } from '../grammar/grammar.hybrid-consistency.js';
 
 import type { TutorResponse } from './conversation.schema.js';
 
@@ -36,6 +38,10 @@ import type { ContextualGrammarResult } from '../grammar/grammar.context.js';
 import type { LanguageDetectionResult } from '../language/language.types.js';
 
 import type { GrammarDetectionResult } from '../grammar/grammar.types.js';
+
+// ==========================================
+// RESPONSE TYPES
+// ==========================================
 
 export interface ParsedConversationResponse {
   data: TutorResponse | null;
@@ -65,9 +71,15 @@ export interface ConversationResponseInput {
   contextualGrammar?: ContextualGrammarResult;
 }
 
+// ==========================================
+// INVALID RESPONSE BUILDER
+// ==========================================
+
 function invalidResponse(
   error: string,
+
   validJson: boolean,
+
   normalizedFields: string[],
 ): ParsedConversationResponse {
   return {
@@ -83,6 +95,10 @@ function invalidResponse(
   };
 }
 
+// ==========================================
+// CONVERSATION RESPONSE PARSER
+// ==========================================
+
 export function parseConversationResponse(
   input: ConversationResponseInput,
 ): ParsedConversationResponse {
@@ -91,7 +107,9 @@ export function parseConversationResponse(
 
   const normalizedFields: string[] = [];
 
-  // Lanjutkan existing implementation.
+  // ==========================================
+  // ROUTING DIAGNOSTICS
+  // ==========================================
 
   if (routing.version === 'V7.3') {
     normalizedFields.push(`Language route: ${routing.route}`);
@@ -120,16 +138,28 @@ export function parseConversationResponse(
   // ==========================================
 
   const consistency = languageDetection
-    ? languageConsistencyValidator.validate(parsed, languageDetection, {
-        allowStrongShortEnglish: routing.version === 'V7.3' && routing.route === 'english',
-      })
+    ? languageConsistencyValidator.validate(
+        parsed,
+
+        languageDetection,
+
+        {
+          allowStrongShortEnglish: routing.version === 'V7.3' && routing.route === 'english',
+        },
+      )
     : {
         data: parsed,
+
         status: 'unchanged' as const,
+
         warnings: [],
       };
 
   normalizedFields.push(...consistency.warnings);
+
+  // ==========================================
+  // 2.1. LANGUAGE CONFLICT VALIDATION
+  // ==========================================
 
   if (routing.version === 'V7.3' && routing.enforceLanguage && consistency.status === 'conflict') {
     return invalidResponse(
@@ -149,7 +179,13 @@ export function parseConversationResponse(
     ? compactConversationResponseSchema
     : compactResponseSchema;
 
-  const compactValidation = conversationValidator.validate(consistency.data, context, schema);
+  const compactValidation = conversationValidator.validate(
+    consistency.data,
+
+    context,
+
+    schema,
+  );
 
   normalizedFields.push(...compactValidation.normalizedFields);
 
@@ -218,8 +254,9 @@ export function parseConversationResponse(
 
   normalizedFields.push(...grammarEnforced.warnings);
 
-  // Revalidate the enforced compact response
-  // using the existing schema.
+  // ==========================================
+  // 4.2.1. ENFORCED RESPONSE REVALIDATION
+  // ==========================================
 
   if (grammarEnforced.status === 'enforced') {
     const enforcedValidation = schema.safeParse(grammarEnforced.data);
@@ -240,7 +277,8 @@ export function parseConversationResponse(
   // ==========================================
 
   // Do not modify responses already repaired
-  // by protection or deterministic enforcement.
+  // by grammar protection or standalone
+  // deterministic enforcement.
 
   const hybridContext =
     grammarGuarded.status !== 'protected' &&
@@ -261,8 +299,9 @@ export function parseConversationResponse(
 
   normalizedFields.push(...hybridResolved.warnings);
 
-  // Use the existing compact schema to validate
-  // any reconciled response.
+  // ==========================================
+  // 4.3.1. HYBRID RESPONSE REVALIDATION
+  // ==========================================
 
   if (hybridResolved.status === 'reconciled') {
     const hybridValidation = schema.safeParse(hybridResolved.data);
@@ -279,14 +318,84 @@ export function parseConversationResponse(
   }
 
   // ==========================================
-  // 4.4. CORRECTION CONSISTENCY VALIDATION
+  // 4.4. PARTIAL CORRECTION RESOLUTION
+  // ==========================================
+
+  const partialResolved = resolvePartialCorrection(
+    hybridResolved,
+
+    mode,
+
+    hybridContext,
+
+    context.idiomHints.length > 0,
+  );
+
+  // ==========================================
+  // 4.4.1. PARTIAL RESOLUTION DIAGNOSTICS
+  // ==========================================
+
+  normalizedFields.push(...partialResolved.warnings);
+
+  // ==========================================
+  // 4.4.2. BLOCK UNSAFE CORRECTIONS
+  // ==========================================
+
+  // An unsafe or incomplete correction must
+  // not reach the final response composer.
+  //
+  // Reuse the existing invalid-response path
+  // without adding another inference attempt.
+
+  if (partialResolved.status === 'blocked') {
+    return invalidResponse(
+      'Unsafe or incomplete grammar correction',
+
+      true,
+
+      normalizedFields,
+    );
+  }
+
+  // ==========================================
+  // 4.4.3. COMPLETED RESPONSE REVALIDATION
+  // ==========================================
+
+  // Partial repair may change:
+  //
+  // - Corrected sentence
+  // - Correction edits
+  // - Explanation
+  // - Conversation reply
+  //
+  // Validate the repaired response using
+  // the existing compact response schema.
+
+  if (partialResolved.status === 'completed') {
+    const partialValidation = schema.safeParse(partialResolved.data);
+
+    if (!partialValidation.success) {
+      return invalidResponse(
+        JSON.stringify(partialValidation.error.issues),
+
+        true,
+
+        normalizedFields,
+      );
+    }
+  }
+
+  // ==========================================
+  // 4.5. CORRECTION CONSISTENCY VALIDATION
   // ==========================================
 
   if (activeContextualGrammar) {
     const original = activeContextualGrammar.detection.original;
 
-    // Preserve previous contextual protection
-    // consistency warnings.
+    // ========================================
+    // 4.5.1. PRESERVE PREVIOUS PROTECTION
+    //        CONSISTENCY WARNINGS
+    // ========================================
 
     if (contextualGuarded.status === 'protected') {
       const previousConsistency = validateCorrectionConsistency(
@@ -298,12 +407,21 @@ export function parseConversationResponse(
       normalizedFields.push(...previousConsistency.warnings);
     }
 
-    // Validate AFTER hybrid reconciliation.
+    // ========================================
+    // 4.5.2. FINAL CORRECTION VALIDATION
+    // ========================================
+
+    // Validate AFTER:
+    //
+    // 1. Grammar protection
+    // 2. Strong evidence enforcement
+    // 3. Hybrid correction reconciliation
+    // 4. Partial correction resolution
 
     const correctionConsistency = validateCorrectionConsistency(
       original,
 
-      hybridResolved.data,
+      partialResolved.data,
     );
 
     normalizedFields.push(...correctionConsistency.warnings);
@@ -319,14 +437,19 @@ export function parseConversationResponse(
     }
   }
 
+  // Preserve contextual grammar diagnostics.
+
   normalizedFields.push(...contextualGuarded.warnings);
 
   // ==========================================
   // 5. EXISTING IDIOM GUARD
   // ==========================================
 
+  // Always use the latest grammar response
+  // after partial correction resolution.
+
   const idiomGuarded = conversationIdiomGuard.apply(
-    hybridResolved.data,
+    partialResolved.data,
 
     context,
 
@@ -365,6 +488,10 @@ export function parseConversationResponse(
       normalizedFields,
     );
   }
+
+  // ==========================================
+  // 8. FINAL PARSED RESPONSE
+  // ==========================================
 
   return {
     data: validation.data,
