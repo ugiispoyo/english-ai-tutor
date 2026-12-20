@@ -2,10 +2,6 @@ import { languageConsistencyValidator } from '../language/language.consistency.j
 
 import { grammarConsistencyGuard } from '../grammar/grammar.guard.js';
 
-import type { LanguageDetectionResult } from '../language/language.types.js';
-
-import type { GrammarDetectionResult } from '../grammar/grammar.types.js';
-
 import {
   compactResponseSchema,
   compactConversationResponseSchema,
@@ -15,7 +11,7 @@ import { applyContextualGrammarProtection } from '../grammar/grammar.context-pro
 
 import { validateCorrectionConsistency } from '../grammar/grammar.correction-consistency.js';
 
-import type { ContextualGrammarResult } from '../grammar/grammar.context.js';
+import { applyStrongGrammarEnforcement } from '../grammar/grammar.enforcement.js';
 
 import { conversationValidator } from './conversation.validator.js';
 
@@ -32,6 +28,12 @@ import type { ConversationMode } from './conversation.types.js';
 import type { ConversationContext } from './conversation.context.js';
 
 import type { ConversationRoutingDecision } from './conversation.routing.js';
+
+import type { ContextualGrammarResult } from '../grammar/grammar.context.js';
+
+import type { LanguageDetectionResult } from '../language/language.types.js';
+
+import type { GrammarDetectionResult } from '../grammar/grammar.types.js';
 
 export interface ParsedConversationResponse {
   data: TutorResponse | null;
@@ -190,14 +192,56 @@ export function parseConversationResponse(
   );
 
   // ==========================================
-  // 4.2. CORRECTION CONSISTENCY VALIDATION
+  // 4.2. STRONG GRAMMAR EVIDENCE ENFORCEMENT
+  // ==========================================
+
+  // Enforcement is only allowed when:
+  //
+  // 1. Existing guard reports a conflict.
+  // 2. Contextual protection has not repaired it.
+  // 3. Active contextual grammar is available.
+
+  const enforcementContext =
+    grammarGuarded.status === 'conflict' && contextualGuarded.status === 'unchanged'
+      ? activeContextualGrammar
+      : undefined;
+
+  const grammarEnforced = applyStrongGrammarEnforcement(
+    contextualGuarded.data,
+
+    mode,
+
+    enforcementContext,
+  );
+
+  normalizedFields.push(...grammarEnforced.warnings);
+
+  // Revalidate the enforced compact response
+  // using the existing schema.
+
+  if (grammarEnforced.status === 'enforced') {
+    const enforcedValidation = schema.safeParse(grammarEnforced.data);
+
+    if (!enforcedValidation.success) {
+      return invalidResponse(
+        JSON.stringify(enforcedValidation.error.issues),
+
+        true,
+
+        normalizedFields,
+      );
+    }
+  }
+
+  // ==========================================
+  // 4.3. CORRECTION CONSISTENCY VALIDATION
   // ==========================================
 
   if (activeContextualGrammar) {
     const original = activeContextualGrammar.detection.original;
 
-    // Keep track of inconsistencies that were
-    // successfully repaired by contextual protection.
+    // Preserve previous contextual protection
+    // consistency warnings.
 
     if (contextualGuarded.status === 'protected') {
       const previousConsistency = validateCorrectionConsistency(
@@ -209,12 +253,12 @@ export function parseConversationResponse(
       normalizedFields.push(...previousConsistency.warnings);
     }
 
-    // Validate the final protected response.
+    // Validate the response AFTER enforcement.
 
     const correctionConsistency = validateCorrectionConsistency(
       original,
 
-      contextualGuarded.data,
+      grammarEnforced.data,
     );
 
     normalizedFields.push(...correctionConsistency.warnings);
@@ -237,7 +281,7 @@ export function parseConversationResponse(
   // ==========================================
 
   const idiomGuarded = conversationIdiomGuard.apply(
-    contextualGuarded.data,
+    grammarEnforced.data,
 
     context,
 
@@ -257,7 +301,8 @@ export function parseConversationResponse(
       mode,
     ),
 
-    naturalAlternative: contextualGuarded.naturalAlternative,
+    naturalAlternative:
+      grammarEnforced.status === 'enforced' ? null : contextualGuarded.naturalAlternative,
   };
 
   // ==========================================
