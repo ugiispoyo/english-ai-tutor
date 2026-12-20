@@ -105,7 +105,9 @@ export function parseConversationResponse(
   // ==========================================
 
   const consistency = languageDetection
-    ? languageConsistencyValidator.validate(parsed, languageDetection)
+    ? languageConsistencyValidator.validate(parsed, languageDetection, {
+        allowStrongShortEnglish: routing.version === 'V7.3' && routing.route === 'english',
+      })
     : {
         data: parsed,
         status: 'unchanged' as const,

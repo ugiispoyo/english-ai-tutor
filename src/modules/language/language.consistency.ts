@@ -2,10 +2,20 @@ import { compactResponseSchema } from '../conversation/conversation.compact.sche
 
 import { LANGUAGE_CONFIG } from './language.config.js';
 
+import { isEnglishEligible } from './language.eligibility.js';
+
 import type { LanguageConsistencyResult, LanguageDetectionResult } from './language.types.js';
 
+export interface LanguageConsistencyOptions {
+  allowStrongShortEnglish?: boolean;
+}
+
 export class LanguageConsistencyValidator {
-  validate(input: unknown, detection: LanguageDetectionResult): LanguageConsistencyResult {
+  validate(
+    input: unknown,
+    detection: LanguageDetectionResult,
+    options: LanguageConsistencyOptions = {},
+  ): LanguageConsistencyResult {
     if (!this.isRecord(input)) {
       return this.unchanged(input);
     }
@@ -16,13 +26,25 @@ export class LanguageConsistencyValidator {
       return this.unchanged(input);
     }
 
-    if (
-      detection.language === 'unknown' ||
-      detection.confidenceLevel !== 'high' ||
-      detection.informativeTokenCount < LANGUAGE_CONFIG.MIN_REPAIR_EVIDENCE
-    ) {
+    // 1. Preserve existing confidence requirements.
+
+    if (detection.language === 'unknown' || detection.confidenceLevel !== 'high') {
       return this.unchanged(input);
     }
+
+    // 2. Evaluate language evidence.
+
+    const hasStandardEvidence =
+      detection.informativeTokenCount >= LANGUAGE_CONFIG.MIN_REPAIR_EVIDENCE;
+
+    const hasStrongShortEnglish =
+      options.allowStrongShortEnglish === true && isEnglishEligible(detection);
+
+    if (!hasStandardEvidence && !hasStrongShortEnglish) {
+      return this.unchanged(input);
+    }
+
+    // 3. Language agreement.
 
     if (detection.language === actualLanguage) {
       return {
@@ -32,7 +54,11 @@ export class LanguageConsistencyValidator {
       };
     }
 
+    // 4. Language conflict.
+
     const warning = `Language conflict: local=${detection.language}, ` + `model=${actualLanguage}`;
+
+    // 5. Repair recoverable English classification.
 
     if (
       detection.language === 'en' &&
@@ -55,6 +81,8 @@ export class LanguageConsistencyValidator {
         };
       }
     }
+
+    // 6. Preserve unresolved conflicts.
 
     return {
       data: input,
