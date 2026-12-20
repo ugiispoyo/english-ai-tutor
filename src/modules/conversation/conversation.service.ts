@@ -230,6 +230,8 @@ export class ConversationService {
       languageDetection,
 
       grammarDetection: contextualGrammar?.detection,
+
+      contextualGrammar,
     });
 
     const normalizedFields = [...parsed.normalizedFields];

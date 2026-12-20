@@ -11,6 +11,12 @@ import {
   compactConversationResponseSchema,
 } from './conversation.compact.schema.js';
 
+import { applyContextualGrammarProtection } from '../grammar/grammar.context-protection.js';
+
+import { validateCorrectionConsistency } from '../grammar/grammar.correction-consistency.js';
+
+import type { ContextualGrammarResult } from '../grammar/grammar.context.js';
+
 import { conversationValidator } from './conversation.validator.js';
 
 import { conversationIdiomGuard } from './conversation.idiom-guard.js';
@@ -51,6 +57,8 @@ export interface ConversationResponseInput {
   languageDetection?: LanguageDetectionResult;
 
   grammarDetection?: GrammarDetectionResult;
+
+  contextualGrammar?: ContextualGrammarResult;
 }
 
 function invalidResponse(
@@ -74,9 +82,12 @@ function invalidResponse(
 export function parseConversationResponse(
   input: ConversationResponseInput,
 ): ParsedConversationResponse {
-  const { raw, mode, context, routing, languageDetection, grammarDetection } = input;
+  const { raw, mode, context, routing, languageDetection, grammarDetection, contextualGrammar } =
+    input;
 
   const normalizedFields: string[] = [];
+
+  // Lanjutkan existing implementation.
 
   if (routing.version === 'V7.3') {
     normalizedFields.push(`Language route: ${routing.route}`);
@@ -149,7 +160,7 @@ export function parseConversationResponse(
   }
 
   // ==========================================
-  // 4. GRAMMAR GUARD
+  // 4. EXISTING GRAMMAR GUARD
   // ==========================================
 
   const activeGrammarDetection =
@@ -157,16 +168,81 @@ export function parseConversationResponse(
 
   const grammarGuarded = grammarConsistencyGuard.apply(
     compactValidation.data,
+
     activeGrammarDetection,
   );
 
   normalizedFields.push(...grammarGuarded.warnings);
 
   // ==========================================
-  // 5. IDIOM GUARD
+  // 4.1. CONTEXTUAL GRAMMAR PROTECTION
   // ==========================================
 
-  const idiomGuarded = conversationIdiomGuard.apply(grammarGuarded.data, context, mode);
+  const activeContextualGrammar =
+    activeGrammarDetection && contextualGrammar?.detection === activeGrammarDetection
+      ? contextualGrammar
+      : undefined;
+
+  const contextualGuarded = applyContextualGrammarProtection(
+    grammarGuarded.data,
+
+    activeContextualGrammar,
+  );
+
+  // ==========================================
+  // 4.2. CORRECTION CONSISTENCY VALIDATION
+  // ==========================================
+
+  if (activeContextualGrammar) {
+    const original = activeContextualGrammar.detection.original;
+
+    // Keep track of inconsistencies that were
+    // successfully repaired by contextual protection.
+
+    if (contextualGuarded.status === 'protected') {
+      const previousConsistency = validateCorrectionConsistency(
+        original,
+
+        grammarGuarded.data,
+      );
+
+      normalizedFields.push(...previousConsistency.warnings);
+    }
+
+    // Validate the final protected response.
+
+    const correctionConsistency = validateCorrectionConsistency(
+      original,
+
+      contextualGuarded.data,
+    );
+
+    normalizedFields.push(...correctionConsistency.warnings);
+
+    if (correctionConsistency.status === 'inconsistent') {
+      return invalidResponse(
+        'Inconsistent grammar correction',
+
+        true,
+
+        normalizedFields,
+      );
+    }
+  }
+
+  normalizedFields.push(...contextualGuarded.warnings);
+
+  // ==========================================
+  // 5. EXISTING IDIOM GUARD
+  // ==========================================
+
+  const idiomGuarded = conversationIdiomGuard.apply(
+    contextualGuarded.data,
+
+    context,
+
+    mode,
+  );
 
   normalizedFields.push(...idiomGuarded.warnings);
 
@@ -174,7 +250,15 @@ export function parseConversationResponse(
   // 6. FINAL RESPONSE COMPOSER
   // ==========================================
 
-  const composed = conversationComposer.compose(idiomGuarded.data, mode);
+  const composed = {
+    ...conversationComposer.compose(
+      idiomGuarded.data,
+
+      mode,
+    ),
+
+    naturalAlternative: contextualGuarded.naturalAlternative,
+  };
 
   // ==========================================
   // 7. FINAL RESPONSE SCHEMA
