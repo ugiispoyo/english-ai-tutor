@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -360,24 +361,46 @@ test('conversation preserves saw blades and corrects only the verb occurrence', 
   );
 });
 
-test('conversation blocks correction targeting the protected noun instead of the verb', () => {
+test('conversation repairs correction targeting the wrong occurrence', () => {
   const result = parse(
     noun,
 
     correction('I have seen blades and I have saw birds.', [saw]),
   );
 
-  assertBlocked(result);
+  const data = assertValid(result);
+
+  assert.equal(data.isCorrect, false);
+
+  assert.equal(data.correctedSentence, 'I have saw blades and I have seen birds.');
+
+  assertEdits(result, [saw]);
+
+  assert.ok(data.speech.includes('I have saw blades and I have seen birds.'));
 });
 
-test('conversation blocks blanket replacement of protected noun and actual verb error', () => {
+test('conversation safely repairs blanket noun and verb replacement', () => {
   const result = parse(
     noun,
 
     correction('I have seen blades and I have seen birds.', [saw, saw]),
   );
 
-  assertBlocked(result);
+  const data = assertValid(result);
+
+  assert.equal(data.isCorrect, false);
+
+  assert.equal(data.correctedSentence, 'I have saw blades and I have seen birds.');
+
+  assertEdits(result, [saw]);
+
+  assert.ok(!data.speech.includes('I have seen blades'));
+
+  assert.ok(
+    result.normalizedFields.includes(
+      'Context-aware correction resolved: GC001/GR005 (unsafe_model_fix_replaced)',
+    ),
+  );
 });
 
 // ==========================================
@@ -681,3 +704,190 @@ for (const item of enforcementCases) {
     );
   });
 }
+
+// ==========================================
+// CONTEXTUAL FALSE ACCEPTANCE REGRESSION
+// ==========================================
+
+test('conversation resolves GC001 and GR005 false acceptance', () => {
+  const result = parse(
+    'I have saw blades and I have saw birds.',
+
+    correctResponse(),
+  );
+
+  const data = assertValid(result);
+
+  assert.equal(data.detectedLanguage, 'en');
+
+  assert.equal(data.isCorrect, false);
+
+  assert.equal(
+    data.correctedSentence,
+
+    'I have saw blades and I have seen birds.',
+  );
+
+  assertEdits(
+    result,
+
+    [
+      {
+        from: 'saw',
+        to: 'seen',
+      },
+    ],
+  );
+
+  assert.equal(data.naturalAlternative, null);
+
+  assert.ok(data.speech.includes('I have saw blades and I have seen birds.'));
+
+  assert.ok(
+    result.normalizedFields.includes(
+      'Context-aware correction resolved: GC001/GR005 (false_acceptance)',
+    ),
+  );
+});
+
+test('conversation does not introduce general GR005 enforcement', () => {
+  const result = parse(
+    'I have saw birds.',
+
+    correctResponse(),
+  );
+
+  const data = assertValid(result);
+
+  // Existing policy remains unchanged.
+  // General GR005 is not standalone enforced.
+
+  assert.equal(data.isCorrect, true);
+
+  assert.equal(data.correctedSentence, null);
+
+  assert.ok(
+    !result.normalizedFields.some((field) =>
+      field.startsWith('Context-aware correction resolved:'),
+    ),
+  );
+});
+
+// ==========================================
+// FINAL HARDENING RESPONSE FIXTURE
+// ==========================================
+
+function response(
+  fix: string,
+  edits: Array<{
+    from: string;
+    to: string;
+  }>,
+) {
+  return {
+    lang: 'en' as const,
+
+    correct: false as const,
+
+    fix,
+
+    why: 'Model explanation.',
+
+    edits,
+
+    idioms: [],
+
+    reply: 'Could you tell me more?',
+  };
+}
+
+test('API: reconciles missing article metadata without losing independent corrections', () => {
+  const corrected = 'I did not understand the question and I have seen birds.';
+
+  const result = parse(
+    'I did not understood question and I have saw birds.',
+
+    response(corrected, [
+      {
+        from: 'understood',
+        to: 'understand',
+      },
+      {
+        from: 'saw',
+        to: 'seen',
+      },
+    ]),
+  );
+
+  assert.equal(result.validJson, true);
+
+  assert.equal(result.validSchema, true);
+
+  assert.equal(result.data?.isCorrect, false);
+
+  assert.equal(result.data?.correctedSentence, corrected);
+
+  assert.deepEqual(
+    result.data?.corrections.map((item) => ({
+      original: item.original,
+      corrected: item.corrected,
+    })),
+    [
+      {
+        original: 'understood',
+        corrected: 'understand',
+      },
+      {
+        original: 'question',
+        corrected: 'the question',
+      },
+      {
+        original: 'saw',
+        corrected: 'seen',
+      },
+    ],
+  );
+
+  assert.ok(
+    result.normalizedFields.includes('Hybrid correction reconciled: missing article metadata'),
+  );
+
+  assert.ok(
+    !result.normalizedFields.some((field) => field.startsWith('Partial correction blocked:')),
+  );
+
+  assert.ok(result.data?.speech.includes(corrected));
+});
+
+test('API: GP003 prevents works to work false correction', () => {
+  const result = parse(
+    'I did works of charity.',
+
+    response('I did work of charity.', [
+      {
+        from: 'works',
+        to: 'work',
+      },
+    ]),
+  );
+
+  assert.equal(result.validJson, true);
+
+  assert.equal(result.validSchema, true);
+
+  assert.equal(result.data?.isCorrect, true);
+
+  assert.equal(result.data?.correctedSentence, null);
+
+  assert.deepEqual(result.data?.corrections, []);
+
+  assert.equal(result.data?.explanation, '');
+
+  assert.ok(result.normalizedFields.includes('False correction prevented: GP003'));
+
+  assert.ok(
+    !result.normalizedFields.some((field) => field.startsWith('Partial correction blocked:')),
+  );
+
+  assert.ok(!result.data?.speech.includes('I did work of charity.'));
+});

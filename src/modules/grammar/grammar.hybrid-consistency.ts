@@ -13,6 +13,8 @@ import {
   validateCorrectionConsistency,
 } from './grammar.correction-consistency.js';
 
+import { reconcileMissingArticleMetadata } from './grammar.article-reconciliation.js';
+
 import type { PositionedEdit } from './grammar.edit-position.js';
 
 import type { CompactResponse } from '../conversation/conversation.compact.schema.js';
@@ -419,6 +421,35 @@ export function resolveHybridCorrection(
     );
   }
 
+  // ==========================================
+  // MISSING ARTICLE METADATA RECONCILIATION
+  // ==========================================
+
+  if (analysis.replay === 'unverified') {
+    const repaired = reconcileMissingArticleMetadata(data, mode, context, hasIdiomHints);
+
+    if (repaired) {
+      const after = analyzeHybridCorrection(repaired, context);
+
+      if (
+        after.replay === 'verified' &&
+        after.coverage.length > 0 &&
+        after.coverage.every((e) => e.status === 'matched') &&
+        after.remainingStrongRules.length === 0
+      ) {
+        return {
+          data: repaired,
+
+          status: 'reconciled',
+
+          analysis: after,
+
+          warnings: [...warnings, 'Hybrid correction reconciled: missing article metadata'],
+        };
+      }
+    }
+  }
+
   // ========================================
   // 7.10. SAFE METADATA RECONCILIATION
   // ========================================
@@ -439,7 +470,7 @@ export function resolveHybridCorrection(
   //
   // Never overwrite a different model
   // corrected sentence.
-
+  
   if (
     analysis.replay === 'unverified' &&
     analysis.agreement === 'exact_local' &&

@@ -16,6 +16,8 @@ import { buildGrammarEvidencePrompt } from '../grammar/grammar.prompt.js';
 
 import { filterGrammarContext, buildGrammarContextPrompt } from '../grammar/grammar.context.js';
 
+import { buildPositionAwareGrammarPrompt } from '../grammar/grammar.position-prompt.js';
+
 import type { ConversationRoutingVersion } from './conversation.routing.js';
 
 import type { LanguageDetectionResult } from '../language/language.types.js';
@@ -105,10 +107,18 @@ export class ConversationService {
       .filter((value) => value.length > 0)
       .join('\n\n');
 
-    const promptText = grammarGuidance
+    let promptText = grammarGuidance
       ? `${basePrompt.prompt}\n\n${grammarGuidance}`
       : basePrompt.prompt;
     // 4. Provider configuration.
+
+    // ==========================================
+    // POSITION-AWARE GRAMMAR GUIDANCE
+    // ==========================================
+
+    if (routingVersion === 'V7.3' && routing.route === 'english' && activeGrammarDetection) {
+      promptText = [promptText, buildPositionAwareGrammarPrompt()].join('\n\n');
+    }
 
     const providerOptions =
       model.enableThinking === false

@@ -353,16 +353,24 @@ test('noun and verb in same sentence: correct target passes', () => {
   assert.equal(result.status, 'unchanged');
 });
 
-test('noun and verb in same sentence: wrong occurrence blocked', () => {
+test('noun and verb in same sentence: wrong occurrence repaired', () => {
   const { result } = run(noun, 'I have seen blades and I have saw birds.', [saw]);
 
-  assert.equal(result.status, 'blocked');
+  assert.equal(result.status, 'completed');
+
+  assert.equal(result.data.fix, 'I have saw blades and I have seen birds.');
+
+  assert.deepEqual(result.data.edits, [saw]);
 });
 
-test('noun and verb in same sentence: blanket correction blocked', () => {
+test('noun and verb in same sentence: blanket correction repaired', () => {
   const { result } = run(noun, 'I have seen blades and I have seen birds.', [saw, saw]);
 
-  assert.equal(result.status, 'blocked');
+  assert.equal(result.status, 'completed');
+
+  assert.equal(result.data.fix, 'I have saw blades and I have seen birds.');
+
+  assert.deepEqual(result.data.edits, [saw]);
 });
 
 // ==========================================

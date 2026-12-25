@@ -1,0 +1,153 @@
+{
+    "version": "grammar-live-smoke-v7.3",
+    "startedAt": "2026-12-25T10:17:42.634Z",
+    "finishedAt": "2026-12-25T10:17:44.673Z",
+    "complete": true,
+    "stoppedReason": null,
+    "expectedTotal": 1,
+    "completedTotal": 1,
+    "config": {
+        "endpoint": "http://127.0.0.1:5010/api/v1/conversation",
+        "engineVersion": "V7.3",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "mode": "bilingual",
+        "level": "B1",
+        "deadlineMs": 8000,
+        "requestTimeoutMs": 15000,
+        "intervalMs": 3000,
+        "maxConsecutiveFailures": 3,
+        "maxSpeechWords": 45
+    },
+    "summary": {
+        "expectedTotal": 1,
+        "total": 1,
+        "notRun": 0,
+        "passed": 0,
+        "failed": 0,
+        "review": 0,
+        "fallbackResponses": 1,
+        "httpOrTransportErrors": 0,
+        "usableResponses": 0,
+        "passRate": 0,
+        "plannedSuitePassRate": 0,
+        "usableRate": 0,
+        "fallbackRate": 100,
+        "languageAccuracy": 0,
+        "classificationAccuracy": 0,
+        "grammarRecall": 0,
+        "exactCorrectionRate": 0,
+        "correctionReplayRate": 0,
+        "protectedCases": 0,
+        "protectedCasesPassed": 0,
+        "falseCorrections": 0,
+        "falseCorrectionRate": null,
+        "protectionsApplied": 0,
+        "enforcementApplied": 0,
+        "partialCorrectionsCompleted": 0,
+        "partialCorrectionsBlocked": 1,
+        "speechLengthPassRate": 0,
+        "reportedInferenceAttempts": 1,
+        "inferenceAttemptSamples": 1,
+        "maxInferenceAttemptsPerCase": 1,
+        "averageLatencyMs": 2037,
+        "p95LatencyMs": 2037,
+        "maxLatencyMs": 2037,
+        "averageServerLatencyMs": 2013,
+        "averageTtftMs": 821.98,
+        "p95TtftMs": 821.98,
+        "ttftSamples": 1,
+        "averageProcessingTimeMs": 9.42,
+        "processingTimeSamples": 1
+    },
+    "results": [
+        {
+            "test": {
+                "id": "LS008",
+                "category": "grammar_correction",
+                "message": "I have saw blades and I have saw birds.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have saw blades and I have seen birds."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2037,
+            "error": null,
+            "evaluation": {
+                "status": "FALLBACK",
+                "usable": false,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": [
+                        "Partial correction blocked: protected span changed or unverified"
+                    ]
+                },
+                "fallbackReason": "INVALID_SCHEMA",
+                "languagePassed": false,
+                "classificationPassed": false,
+                "referenceMatched": null,
+                "replayStatus": null
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-1",
+                "data": {
+                    "detectedLanguage": null,
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you try again?",
+                    "speech": "Maaf, saya belum bisa memberikan jawaban yang tepat. Could you try again?"
+                },
+                "meta": {
+                    "status": "degraded",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": true,
+                    "fallbackReason": "INVALID_SCHEMA",
+                    "metrics": {
+                        "totalTimeMs": 2013,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 821.98,
+                            "totalTimeMs": 2010,
+                            "generationTimeMs": 1170.92,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 39,
+                            "responseCharacters": 318,
+                            "speechWords": null,
+                            "promptCharacters": 6016,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Hybrid correction: different local suggestion",
+                                "Partial correction blocked: protected span changed or unverified",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected",
+                                "Grammar context matched: GC001",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 9.42
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

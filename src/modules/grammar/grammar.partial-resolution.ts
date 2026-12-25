@@ -8,6 +8,8 @@ import { analyzeHybridCorrection } from './grammar.hybrid-consistency.js';
 
 import { reconstructCorrection, resolveEditPositions } from './grammar.edit-position.js';
 
+import { resolveContextualGrammarConflict } from './grammar.context-resolution.js';
+
 import type { PositionedEdit } from './grammar.edit-position.js';
 
 import type { HybridResult } from './grammar.hybrid-consistency.js';
@@ -133,6 +135,34 @@ export function resolvePartialCorrection(
   hasIdiomHints = false,
 ): PartialResolutionResult {
   const { data, analysis } = hybrid;
+
+  // ==========================================
+  // CONTEXTUAL CONFLICT RESOLUTION
+  // ==========================================
+
+  // Handle narrowly supported contextual
+  // conflicts before checking whether the
+  // model already returned a correction.
+
+  const contextualResolution = resolveContextualGrammarConflict(
+    data,
+
+    mode,
+
+    context,
+
+    hasIdiomHints,
+  );
+
+  if (contextualResolution) {
+    return {
+      data: contextualResolution.data,
+
+      status: 'completed',
+
+      warnings: contextualResolution.warnings,
+    };
+  }
 
   // ========================================
   // 6.1. DEFAULT RESULT

@@ -27,7 +27,8 @@
     "test:grammar": "tsx --test src/modules/grammar/__test__/*.test.ts",
     "benchmark:grammar:compare": "tsx scripts/grammar-comparison.ts",
     "benchmark:grammar:integration": "tsx --env-file=.env scripts/grammar-integration-benchmark.ts",
-    "test:grammar-integration": "tsx --test src/modules/benchmark/grammar-integration/__test__/*.test.ts"
+    "test:grammar-integration": "tsx --test src/modules/benchmark/grammar-integration/__test__/*.test.ts",
+    "benchmark:grammar:live": "tsx scripts/grammar-live-smoke.mjs"
   },
   "keywords": [],
   "author": "",
