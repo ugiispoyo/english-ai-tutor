@@ -1,0 +1,432 @@
+{
+    "version": "grammar-live-smoke-v7.3",
+    "startedAt": "2026-12-25T09:43:50.507Z",
+    "finishedAt": "2026-12-25T09:44:11.899Z",
+    "complete": true,
+    "stoppedReason": null,
+    "expectedTotal": 4,
+    "completedTotal": 4,
+    "config": {
+        "endpoint": "http://127.0.0.1:5010/api/v1/conversation",
+        "engineVersion": "V7.3",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "mode": "bilingual",
+        "level": "B1",
+        "deadlineMs": 8000,
+        "requestTimeoutMs": 15000,
+        "intervalMs": 3000,
+        "maxConsecutiveFailures": 3,
+        "maxSpeechWords": 45
+    },
+    "summary": {
+        "expectedTotal": 4,
+        "total": 4,
+        "notRun": 0,
+        "passed": 2,
+        "failed": 0,
+        "review": 0,
+        "fallbackResponses": 2,
+        "httpOrTransportErrors": 0,
+        "usableResponses": 2,
+        "passRate": 50,
+        "plannedSuitePassRate": 50,
+        "usableRate": 50,
+        "fallbackRate": 50,
+        "languageAccuracy": 50,
+        "classificationAccuracy": 50,
+        "grammarRecall": 50,
+        "exactCorrectionRate": 50,
+        "correctionReplayRate": 50,
+        "protectedCases": 0,
+        "protectedCasesPassed": 0,
+        "falseCorrections": 0,
+        "falseCorrectionRate": null,
+        "protectionsApplied": 0,
+        "enforcementApplied": 1,
+        "partialCorrectionsCompleted": 0,
+        "partialCorrectionsBlocked": 2,
+        "speechLengthPassRate": 50,
+        "reportedInferenceAttempts": 4,
+        "inferenceAttemptSamples": 4,
+        "maxInferenceAttemptsPerCase": 1,
+        "averageLatencyMs": 3094.75,
+        "p95LatencyMs": 4338,
+        "maxLatencyMs": 4338,
+        "averageServerLatencyMs": 3081.5,
+        "averageTtftMs": 928.77,
+        "p95TtftMs": 1206.16,
+        "ttftSamples": 4,
+        "averageProcessingTimeMs": 5.35,
+        "processingTimeSamples": 4
+    },
+    "results": [
+        {
+            "test": {
+                "id": "LS004",
+                "category": "grammar_correction",
+                "message": "We need to discuss about the deployment strategy.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "We need to discuss the deployment strategy."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1747,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [
+                        "Strong grammar evidence enforced: GR017"
+                    ],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 25
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-1",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "We need to discuss the deployment strategy.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "about the",
+                            "corrected": "the",
+                            "reason": "Discuss biasanya langsung diikuti topik pembahasan tanpa preposisi about."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Discuss biasanya langsung diikuti topik pembahasan tanpa preposisi about.",
+                    "reply": "Could you tell me more?",
+                    "speech": "Kalimat yang benar adalah: We need to discuss the deployment strategy. Discuss biasanya langsung diikuti topik pembahasan tanpa preposisi about. Could you tell me more?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1715,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 1206.16,
+                            "totalTimeMs": 1712,
+                            "generationTimeMs": 484.31,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 19,
+                            "responseCharacters": 151,
+                            "speechWords": 25,
+                            "promptCharacters": 4170,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar conflict: local=incorrect, model=correct, rules=GR017",
+                                "Strong grammar evidence enforced: GR017",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 11.66
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS006",
+                "category": "grammar_correction",
+                "message": "I did not understood the question and I have saw birds.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I did not understand the question and I have seen birds."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2314,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 44
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-2",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I did not understand the question and I have seen birds.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "did not understood",
+                            "corrected": "did not understand",
+                            "reason": "Kesalahan 1: 'did not' harus diikuti dengan bentuk dasar (understand). Kesalahan 2: 'have saw' harus berubah menjadi 'have seen' karena have mengikuti past participle."
+                        },
+                        {
+                            "original": "have saw",
+                            "corrected": "have seen",
+                            "reason": "Kesalahan 1: 'did not' harus diikuti dengan bentuk dasar (understand). Kesalahan 2: 'have saw' harus berubah menjadi 'have seen' karena have mengikuti past participle."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kesalahan 1: 'did not' harus diikuti dengan bentuk dasar (understand). Kesalahan 2: 'have saw' harus berubah menjadi 'have seen' karena have mengikuti past participle.",
+                    "reply": "What was the question about?",
+                    "speech": "Kalimat yang benar adalah: I did not understand the question and I have seen birds. Kesalahan 1: 'did not' harus diikuti dengan bentuk dasar (understand). Kesalahan 2: 'have saw' harus berubah menjadi 'have seen' karena have mengikuti past participle. What was the question about?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 2305,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 887.3,
+                            "totalTimeMs": 2302,
+                            "generationTimeMs": 1382.79,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 57,
+                            "responseCharacters": 508,
+                            "speechWords": 44,
+                            "promptCharacters": 4359,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 6.67
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS007",
+                "category": "grammar_correction",
+                "message": "I have saw birds and I have saw fish.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have seen birds and I have seen fish."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 4338,
+            "error": null,
+            "evaluation": {
+                "status": "FALLBACK",
+                "usable": false,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": [
+                        "Partial correction blocked: strong evidence replay unverified"
+                    ]
+                },
+                "fallbackReason": "INVALID_SCHEMA",
+                "languagePassed": false,
+                "classificationPassed": false,
+                "referenceMatched": null,
+                "replayStatus": null
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-3",
+                "data": {
+                    "detectedLanguage": null,
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you try again?",
+                    "speech": "Maaf, saya belum bisa memberikan jawaban yang tepat. Could you try again?"
+                },
+                "meta": {
+                    "status": "degraded",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": true,
+                    "fallbackReason": "INVALID_SCHEMA",
+                    "metrics": {
+                        "totalTimeMs": 4331,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 736.03,
+                            "totalTimeMs": 4329,
+                            "generationTimeMs": 3431.55,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 41,
+                            "responseCharacters": 271,
+                            "speechWords": null,
+                            "promptCharacters": 4348,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Hybrid correction: edit replay unverified",
+                                "Hybrid correction: evidence coverage unverified",
+                                "Partial correction blocked: strong evidence replay unverified",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 1.74
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS008",
+                "category": "grammar_correction",
+                "message": "I have saw blades and I have saw birds.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have saw blades and I have seen birds."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 3980,
+            "error": null,
+            "evaluation": {
+                "status": "FALLBACK",
+                "usable": false,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": [
+                        "Partial correction blocked: protected span changed or unverified"
+                    ]
+                },
+                "fallbackReason": "INVALID_SCHEMA",
+                "languagePassed": false,
+                "classificationPassed": false,
+                "referenceMatched": null,
+                "replayStatus": null
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-4",
+                "data": {
+                    "detectedLanguage": null,
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you try again?",
+                    "speech": "Maaf, saya belum bisa memberikan jawaban yang tepat. Could you try again?"
+                },
+                "meta": {
+                    "status": "degraded",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": true,
+                    "fallbackReason": "INVALID_SCHEMA",
+                    "metrics": {
+                        "totalTimeMs": 3975,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 885.58,
+                            "totalTimeMs": 3973,
+                            "generationTimeMs": 3070.78,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 45,
+                            "responseCharacters": 320,
+                            "speechWords": null,
+                            "promptCharacters": 4458,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Hybrid correction: different local suggestion",
+                                "Hybrid correction: edit replay unverified",
+                                "Hybrid correction: evidence coverage unverified",
+                                "Partial correction blocked: protected span changed or unverified",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected",
+                                "Grammar context matched: GC001",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 1.35
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

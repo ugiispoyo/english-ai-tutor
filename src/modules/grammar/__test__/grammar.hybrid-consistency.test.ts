@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import test from 'node:test';
 
 import assert from 'node:assert/strict';
@@ -309,7 +310,7 @@ test('does not reconcile multi-error metadata from untrusted suggestion', () => 
 // 8. EDIT ALIGNMENT SAFETY
 // ==========================================
 
-test('repeated source edit is unverified', () => {
+test('repeated source edit is resolved by target', () => {
   const source = 'I have saw birds and I have saw fish.';
 
   const data = response(
@@ -318,16 +319,77 @@ test('repeated source edit is unverified', () => {
     [
       {
         from: 'saw',
+
         to: 'seen',
       },
     ],
   );
 
-  const result = resolveHybridCorrection(data, 'bilingual', context(source));
+  const result = resolveHybridCorrection(
+    data,
 
-  assert.equal(result.analysis?.replay, 'unverified');
+    'bilingual',
 
-  assert.equal(result.data, data);
+    context(source),
+  );
+
+  assert.equal(
+    result.status,
+
+    'review',
+  );
+
+  assert.equal(
+    result.analysis?.replay,
+
+    'verified',
+  );
+
+  assert.equal(
+    result.analysis?.agreement,
+
+    'different_local',
+  );
+
+  assert.equal(
+    result.analysis?.partial,
+
+    true,
+  );
+
+  assert.deepEqual(
+    result.analysis?.coverage,
+
+    [
+      {
+        ruleId: 'GR005',
+
+        startIndex: 7,
+
+        status: 'matched',
+      },
+
+      {
+        ruleId: 'GR005',
+
+        startIndex: 28,
+
+        status: 'untouched',
+      },
+    ],
+  );
+
+  assert.deepEqual(
+    result.analysis?.remainingStrongRules,
+
+    ['GR005'],
+  );
+
+  assert.equal(
+    result.data,
+
+    data,
+  );
 });
 
 test('overlapping edits are unverified', () => {
@@ -570,4 +632,192 @@ test('untouched evidence is still reported if the second scan misses it', () => 
   assert.equal(result.analysis?.coverage[0].status, 'untouched');
 
   assert.equal(result.data, data);
+});
+
+test('verifies complete repeated grammar corrections', () => {
+  const source = 'I have saw birds and I have saw fish.';
+
+  const data = response(
+    'I have seen birds and I have seen fish.',
+
+    [
+      {
+        from: 'saw',
+
+        to: 'seen',
+      },
+
+      {
+        from: 'saw',
+
+        to: 'seen',
+      },
+    ],
+  );
+
+  const result = resolveHybridCorrection(
+    data,
+
+    'bilingual',
+
+    context(source),
+  );
+
+  assert.equal(
+    result.status,
+
+    'consistent',
+  );
+
+  assert.equal(
+    result.analysis?.replay,
+
+    'verified',
+  );
+
+  assert.equal(
+    result.analysis?.partial,
+
+    false,
+  );
+
+  assert.deepEqual(
+    result.analysis?.coverage,
+
+    [
+      {
+        ruleId: 'GR005',
+
+        startIndex: 7,
+
+        status: 'matched',
+      },
+
+      {
+        ruleId: 'GR005',
+
+        startIndex: 28,
+
+        status: 'matched',
+      },
+    ],
+  );
+
+  assert.deepEqual(
+    result.analysis?.remainingStrongRules,
+
+    [],
+  );
+
+  assert.deepEqual(
+    result.warnings,
+
+    [],
+  );
+});
+
+test('matches grammar evidence at correct noun-verb occurrence', () => {
+  const source = 'I have saw blades and I have saw birds.';
+
+  const data = response(
+    'I have saw blades and I have seen birds.',
+
+    [
+      {
+        from: 'saw',
+
+        to: 'seen',
+      },
+    ],
+  );
+
+  const result = resolveHybridCorrection(
+    data,
+
+    'bilingual',
+
+    context(source),
+  );
+
+  assert.equal(
+    result.status,
+
+    'consistent',
+  );
+
+  assert.equal(
+    result.analysis?.replay,
+
+    'verified',
+  );
+
+  assert.deepEqual(
+    result.analysis?.coverage,
+
+    [
+      {
+        ruleId: 'GR005',
+
+        startIndex: 29,
+
+        status: 'matched',
+      },
+    ],
+  );
+
+  assert.equal(
+    result.analysis?.partial,
+
+    false,
+  );
+
+  assert.equal(
+    result.data.fix,
+
+    'I have saw blades and I have seen birds.',
+  );
+});
+
+test('does not reconcile incomplete repeated correction metadata', () => {
+  const source = 'I have saw birds and I have saw fish.';
+
+  const data = response(
+    'I have seen birds and I have seen fish.',
+
+    [
+      {
+        from: 'saw',
+
+        to: 'seen',
+      },
+    ],
+  );
+
+  const result = resolveHybridCorrection(
+    data,
+
+    'bilingual',
+
+    context(source),
+  );
+
+  assert.equal(
+    result.status,
+
+    'review',
+  );
+
+  assert.equal(
+    result.analysis?.replay,
+
+    'unverified',
+  );
+
+  assert.equal(
+    result.data,
+
+    data,
+  );
+
+  assert.ok(result.warnings.includes('Hybrid correction: edit replay unverified'));
 });

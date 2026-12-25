@@ -214,7 +214,7 @@ for (const item of reconcileCases) {
 // 5. PARTIAL CORRECTION INTEGRATION
 // ==========================================
 
-test('reports partial correction without inventing replacement', () => {
+test('completes verified partial correction without losing model edits', () => {
   const result = parse(
     'I did not understood the question and I have saw birds.',
 
@@ -224,24 +224,153 @@ test('reports partial correction without inventing replacement', () => {
       [
         {
           from: 'understood',
+
           to: 'understand',
         },
       ],
     ),
   );
 
-  // Review is diagnostic under the existing
-  // response contract.
+  // ========================================
+  // 1. RESPONSE VALIDATION
+  // ========================================
 
-  assert.equal(result.validSchema, true);
+  assert.equal(
+    result.validJson,
 
-  assert.equal(result.data?.isCorrect, false);
+    true,
+  );
+
+  assert.equal(
+    result.validSchema,
+
+    true,
+  );
+
+  assert.equal(
+    result.validationError,
+
+    null,
+  );
+
+  assert.ok(result.data);
+
+  // ========================================
+  // 2. GRAMMAR CLASSIFICATION
+  // ========================================
+
+  assert.equal(
+    result.data?.detectedLanguage,
+
+    'en',
+  );
+
+  assert.equal(
+    result.data?.isCorrect,
+
+    false,
+  );
+
+  // ========================================
+  // 3. COMPLETED CORRECTED SENTENCE
+  // ========================================
+
+  const expectedCorrection = 'I did not understand the question and I have seen birds.';
+
+  assert.equal(
+    result.data?.correctedSentence,
+
+    expectedCorrection,
+  );
+
+  // ========================================
+  // 4. CORRECTION COUNT
+  // ========================================
+
+  // The model originally returned one edit.
+  //
+  // Partial Correction Resolver must preserve
+  // that edit and add the missing GR005 edit.
+
+  assert.equal(
+    result.data?.corrections.length,
+
+    2,
+  );
+
+  // ========================================
+  // 5. INDEPENDENT CORRECTION PRESERVATION
+  // ========================================
+
+  assert.deepEqual(
+    result.data?.corrections.map((correction) => ({
+      original: correction.original,
+
+      corrected: correction.corrected,
+    })),
+
+    [
+      {
+        original: 'understood',
+
+        corrected: 'understand',
+      },
+
+      {
+        original: 'saw',
+
+        corrected: 'seen',
+      },
+    ],
+  );
+
+  // ========================================
+  // 6. HYBRID DETECTION DIAGNOSTICS
+  // ========================================
 
   assert.ok(result.normalizedFields.includes('Hybrid correction: partial evidence coverage'));
 
+  assert.ok(result.normalizedFields.includes('Hybrid correction: untouched strong evidence'));
+
   assert.ok(result.normalizedFields.includes('Hybrid correction: remaining strong rules=GR005'));
 
-  assert.equal(result.data?.corrections.length, 1);
+  // ========================================
+  // 7. PARTIAL COMPLETION DIAGNOSTICS
+  // ========================================
+
+  assert.ok(result.normalizedFields.includes('Partial correction completed: GR005'));
+
+  assert.equal(
+    result.normalizedFields.some((field) => field.startsWith('Partial correction blocked:')),
+
+    false,
+  );
+
+  // ========================================
+  // 8. FINAL SPEECH VALIDATION
+  // ========================================
+
+  // The response composer must use the
+  // completed correction instead of the
+  // original partial model correction.
+
+  assert.ok(result.data?.speech.includes(expectedCorrection));
+
+  assert.equal(
+    result.data?.speech.includes('I did not understand the question and I have saw birds.'),
+
+    false,
+  );
+
+  // ========================================
+  // 9. NATURAL ALTERNATIVE VALIDATION
+  // ========================================
+
+  assert.equal(
+    result.data?.naturalAlternative,
+
+    null,
+  );
 });
 
 // ==========================================

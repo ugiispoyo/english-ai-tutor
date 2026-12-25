@@ -1,0 +1,158 @@
+{
+    "version": "grammar-live-smoke-v7.3",
+    "startedAt": "2026-12-25T10:26:05.976Z",
+    "finishedAt": "2026-12-25T10:26:08.349Z",
+    "complete": true,
+    "stoppedReason": null,
+    "expectedTotal": 1,
+    "completedTotal": 1,
+    "config": {
+        "endpoint": "http://127.0.0.1:5010/api/v1/conversation",
+        "engineVersion": "V7.3",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "mode": "bilingual",
+        "level": "B1",
+        "deadlineMs": 8000,
+        "requestTimeoutMs": 15000,
+        "intervalMs": 3000,
+        "maxConsecutiveFailures": 3,
+        "maxSpeechWords": 45
+    },
+    "summary": {
+        "expectedTotal": 1,
+        "total": 1,
+        "notRun": 0,
+        "passed": 1,
+        "failed": 0,
+        "review": 0,
+        "fallbackResponses": 0,
+        "httpOrTransportErrors": 0,
+        "usableResponses": 1,
+        "passRate": 100,
+        "plannedSuitePassRate": 100,
+        "usableRate": 100,
+        "fallbackRate": 0,
+        "languageAccuracy": 100,
+        "classificationAccuracy": 100,
+        "grammarRecall": 100,
+        "exactCorrectionRate": 100,
+        "correctionReplayRate": 100,
+        "protectedCases": 0,
+        "protectedCasesPassed": 0,
+        "falseCorrections": 0,
+        "falseCorrectionRate": null,
+        "protectionsApplied": 0,
+        "enforcementApplied": 0,
+        "partialCorrectionsCompleted": 0,
+        "partialCorrectionsBlocked": 0,
+        "speechLengthPassRate": 100,
+        "reportedInferenceAttempts": 1,
+        "inferenceAttemptSamples": 1,
+        "maxInferenceAttemptsPerCase": 1,
+        "averageLatencyMs": 2367,
+        "p95LatencyMs": 2367,
+        "maxLatencyMs": 2367,
+        "averageServerLatencyMs": 2340,
+        "averageTtftMs": 1244.21,
+        "p95TtftMs": 1244.21,
+        "ttftSamples": 1,
+        "averageProcessingTimeMs": 12.16,
+        "processingTimeSamples": 1
+    },
+    "results": [
+        {
+            "test": {
+                "id": "LS008",
+                "category": "grammar_correction",
+                "message": "I have saw blades and I have saw birds.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have saw blades and I have seen birds."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2367,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 40
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-1",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I have saw blades and I have seen birds.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "saw",
+                            "corrected": "seen",
+                            "reason": "Kata saw pada klausa pertama merupakan bagian dari frasa kata benda. Pada klausa kedua, setelah have gunakan past participle (V3), yaitu seen."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata saw pada klausa pertama merupakan bagian dari frasa kata benda. Pada klausa kedua, setelah have gunakan past participle (V3), yaitu seen.",
+                    "reply": "Could you tell me more?",
+                    "speech": "Kalimat yang benar adalah: I have saw blades and I have seen birds. Kata saw pada klausa pertama merupakan bagian dari frasa kata benda. Pada klausa kedua, setelah have gunakan past participle (V3), yaitu seen. Could you tell me more?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 2340,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 1244.21,
+                            "totalTimeMs": 2337,
+                            "generationTimeMs": 1070.33,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 38,
+                            "responseCharacters": 328,
+                            "speechWords": 40,
+                            "promptCharacters": 6016,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Hybrid correction: different local suggestion",
+                                "Context-aware correction resolved: GC001/GR005 (unsafe_model_fix_replaced)",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected",
+                                "Grammar context matched: GC001",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 12.16
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

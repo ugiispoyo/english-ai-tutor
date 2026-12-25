@@ -327,17 +327,29 @@ test('unexplained extra change is unverified', () => {
   );
 });
 
-test('repeated edit is unverified', () => {
+test('repeated edit is verified by unique target', () => {
   const result = validateCorrectionConsistency(
-    'I saw saw blades.',
+    'I have saw blades and I have saw birds.',
 
-    response('I saw seen blades.', 'saw', 'seen'),
+    response(
+      'I have saw blades and I have seen birds.',
+
+      'saw',
+
+      'seen',
+    ),
   );
 
   assert.equal(
     result.status,
 
-    'unverified',
+    'consistent',
+  );
+
+  assert.deepEqual(
+    result.warnings,
+
+    [],
   );
 });
 

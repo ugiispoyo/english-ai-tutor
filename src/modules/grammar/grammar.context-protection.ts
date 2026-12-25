@@ -104,6 +104,10 @@ const rules: readonly ProtectionRule[] = [
     pattern: /^(?:I|You|He|She|We|They) did (works of charity)[.!]?$/d,
 
     candidates: () => [
+      // NEW: false correction from actual LS012
+      
+      candidate('work of charity', 'works', 'work'),
+
       // Variant 1:
       // Model reports the complete phrase replacement.
 

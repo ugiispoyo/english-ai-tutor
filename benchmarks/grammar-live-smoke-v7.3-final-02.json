@@ -1,0 +1,1876 @@
+{
+    "version": "grammar-live-smoke-v7.3",
+    "startedAt": "2026-12-25T10:55:50.577Z",
+    "finishedAt": "2026-12-25T10:57:23.062Z",
+    "complete": true,
+    "stoppedReason": null,
+    "expectedTotal": 20,
+    "completedTotal": 20,
+    "config": {
+        "endpoint": "http://127.0.0.1:5010/api/v1/conversation",
+        "engineVersion": "V7.3",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "mode": "bilingual",
+        "level": "B1",
+        "deadlineMs": 8000,
+        "requestTimeoutMs": 15000,
+        "intervalMs": 3000,
+        "maxConsecutiveFailures": 3,
+        "maxSpeechWords": 45
+    },
+    "summary": {
+        "expectedTotal": 20,
+        "total": 20,
+        "notRun": 0,
+        "passed": 20,
+        "failed": 0,
+        "review": 0,
+        "fallbackResponses": 0,
+        "httpOrTransportErrors": 0,
+        "usableResponses": 20,
+        "passRate": 100,
+        "plannedSuitePassRate": 100,
+        "usableRate": 100,
+        "fallbackRate": 0,
+        "languageAccuracy": 100,
+        "classificationAccuracy": 100,
+        "grammarRecall": 100,
+        "exactCorrectionRate": 100,
+        "correctionReplayRate": 100,
+        "protectedCases": 7,
+        "protectedCasesPassed": 7,
+        "falseCorrections": 0,
+        "falseCorrectionRate": 0,
+        "protectionsApplied": 5,
+        "enforcementApplied": 1,
+        "partialCorrectionsCompleted": 0,
+        "partialCorrectionsBlocked": 0,
+        "speechLengthPassRate": 95,
+        "reportedInferenceAttempts": 20,
+        "inferenceAttemptSamples": 20,
+        "maxInferenceAttemptsPerCase": 1,
+        "averageLatencyMs": 1768.65,
+        "p95LatencyMs": 2366,
+        "maxLatencyMs": 2481,
+        "averageServerLatencyMs": 1760.8,
+        "averageTtftMs": 826.36,
+        "p95TtftMs": 1021.54,
+        "ttftSamples": 20,
+        "averageProcessingTimeMs": 2.46,
+        "processingTimeSamples": 20
+    },
+    "results": [
+        {
+            "test": {
+                "id": "LS001",
+                "category": "grammar_correction",
+                "message": "I did not understood the question.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I did not understand the question."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1594,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 29
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-3",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I did not understand the question.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "understood",
+                            "corrected": "understand",
+                            "reason": "Kata 'did' adalah kata bantu lampau. Kata kerja utama harus dalam bentuk dasar (base form)."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'did' adalah kata bantu lampau. Kata kerja utama harus dalam bentuk dasar (base form).",
+                    "reply": "What part was confusing?",
+                    "speech": "Kalimat yang benar adalah: I did not understand the question. Kata 'did' adalah kata bantu lampau. Kata kerja utama harus dalam bentuk dasar (base form). What part was confusing?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1556,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 807.29,
+                            "totalTimeMs": 1549,
+                            "generationTimeMs": 730.22,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 35,
+                            "responseCharacters": 269,
+                            "speechWords": 29,
+                            "promptCharacters": 5726,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 10.26
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS002",
+                "category": "grammar_correction",
+                "message": "There are too much people in this room.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "There are too many people in this room."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1717,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 29
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-4",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "There are too many people in this room.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "much",
+                            "corrected": "many",
+                            "reason": "Gunakan 'many' untuk nama benda yang dapat dihitung (countable) seperti 'people'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Gunakan 'many' untuk nama benda yang dapat dihitung (countable) seperti 'people'.",
+                    "reply": "Is this room usually this crowded?",
+                    "speech": "Kalimat yang benar adalah: There are too many people in this room. Gunakan 'many' untuk nama benda yang dapat dihitung (countable) seperti 'people'. Is this room usually this crowded?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1709,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 757.65,
+                            "totalTimeMs": 1708,
+                            "generationTimeMs": 779.98,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 33,
+                            "responseCharacters": 294,
+                            "speechWords": 29,
+                            "promptCharacters": 5711,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 5.59
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS003",
+                "category": "grammar_correction",
+                "message": "I have lived here since three years.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have lived here for three years."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1571,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 33
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-5",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I have lived here for three years.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "since",
+                            "corrected": "for",
+                            "reason": "Use 'for' with a duration (three years) and 'since' with a starting point (e.g., 'since 2021')."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Use 'for' with a duration (three years) and 'since' with a starting point (e.g., 'since 2021').",
+                    "reply": "How long have you lived here?",
+                    "speech": "Kalimat yang benar adalah: I have lived here for three years. Use 'for' with a duration (three years) and 'since' with a starting point (e.g., 'since 2021'). How long have you lived here?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1565,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 884.83,
+                            "totalTimeMs": 1565,
+                            "generationTimeMs": 657.26,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 35,
+                            "responseCharacters": 298,
+                            "speechWords": 33,
+                            "promptCharacters": 5725,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 1.53
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS004",
+                "category": "grammar_correction",
+                "message": "We need to discuss about the deployment strategy.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "We need to discuss the deployment strategy."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1830,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 30
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-6",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "We need to discuss the deployment strategy.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "discuss about",
+                            "corrected": "discuss",
+                            "reason": "Kata discuss tidak memerlukan preposition about. Gunakan direktif transitive verb."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata discuss tidak memerlukan preposition about. Gunakan direktif transitive verb.",
+                    "reply": "What specific aspect of the strategy should we discuss?",
+                    "speech": "Kalimat yang benar adalah: We need to discuss the deployment strategy. Kata discuss tidak memerlukan preposition about. Gunakan direktif transitive verb. What specific aspect of the strategy should we discuss?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1824,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 1044.56,
+                            "totalTimeMs": 1824,
+                            "generationTimeMs": 776.99,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 31,
+                            "responseCharacters": 300,
+                            "speechWords": 30,
+                            "promptCharacters": 5728,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 1.26
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS005",
+                "category": "grammar_correction",
+                "message": "I want that you help me.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I want you to help me."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2366,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [
+                        "Strong grammar evidence enforced: GR024"
+                    ],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 28
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-7",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I want you to help me.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "that you help",
+                            "corrected": "you to help",
+                            "reason": "Gunakan want + object + to-infinitive untuk menyatakan tindakan yang diinginkan dari seseorang."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Gunakan want + object + to-infinitive untuk menyatakan tindakan yang diinginkan dari seseorang.",
+                    "reply": "Could you tell me more?",
+                    "speech": "Kalimat yang benar adalah: I want you to help me. Gunakan want + object + to-infinitive untuk menyatakan tindakan yang diinginkan dari seseorang. Could you tell me more?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 2361,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 766.9,
+                            "totalTimeMs": 2360,
+                            "generationTimeMs": 1301.6,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 18,
+                            "responseCharacters": 168,
+                            "speechWords": 28,
+                            "promptCharacters": 5770,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar conflict: local=incorrect, model=correct, rules=GR024",
+                                "Strong grammar evidence enforced: GR024",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 2.69
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS006",
+                "category": "grammar_correction",
+                "message": "I did not understood the question and I have saw birds.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I did not understand the question and I have seen birds."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2182,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 40
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-8",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I did not understand the question and I have seen birds.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "understood",
+                            "corrected": "understand",
+                            "reason": "Kata 'understood' harus diubah menjadi 'understand' setelah 'did not'. Kata 'saw' harus diubah menjadi 'seen' karena sudah menggunakan auxiliary 'have'."
+                        },
+                        {
+                            "original": "saw",
+                            "corrected": "seen",
+                            "reason": "Kata 'understood' harus diubah menjadi 'understand' setelah 'did not'. Kata 'saw' harus diubah menjadi 'seen' karena sudah menggunakan auxiliary 'have'."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'understood' harus diubah menjadi 'understand' setelah 'did not'. Kata 'saw' harus diubah menjadi 'seen' karena sudah menggunakan auxiliary 'have'.",
+                    "reply": "What was the question about?",
+                    "speech": "Kalimat yang benar adalah: I did not understand the question and I have seen birds. Kata 'understood' harus diubah menjadi 'understand' setelah 'did not'. Kata 'saw' harus diubah menjadi 'seen' karena sudah menggunakan auxiliary 'have'. What was the question about?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 2177,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 797.48,
+                            "totalTimeMs": 2177,
+                            "generationTimeMs": 1375.99,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 49,
+                            "responseCharacters": 467,
+                            "speechWords": 40,
+                            "promptCharacters": 5917,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 1.56
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS007",
+                "category": "grammar_correction",
+                "message": "I have saw birds and I have saw fish.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have seen birds and I have seen fish."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2340,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 33
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-9",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I have seen birds and I have seen fish.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "saw",
+                            "corrected": "seen",
+                            "reason": "Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have', gunakan 'seen' (partisipan masa lalai)."
+                        },
+                        {
+                            "original": "saw",
+                            "corrected": "seen",
+                            "reason": "Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have', gunakan 'seen' (partisipan masa lalai)."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have', gunakan 'seen' (partisipan masa lalai).",
+                    "reply": "Have you seen other animals recently?",
+                    "speech": "Kalimat yang benar adalah: I have seen birds and I have seen fish. Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have', gunakan 'seen' (partisipan masa lalai). Have you seen other animals recently?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 2333,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 890.39,
+                            "totalTimeMs": 2332,
+                            "generationTimeMs": 1439.58,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 48,
+                            "responseCharacters": 355,
+                            "speechWords": 33,
+                            "promptCharacters": 5906,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 1.53
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS008",
+                "category": "grammar_correction",
+                "message": "I have saw blades and I have saw birds.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have saw blades and I have seen birds."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1633,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 40
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-a",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I have saw blades and I have seen birds.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "saw",
+                            "corrected": "seen",
+                            "reason": "Kata saw pada klausa pertama merupakan bagian dari frasa kata benda. Pada klausa kedua, setelah have gunakan past participle (V3), yaitu seen."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata saw pada klausa pertama merupakan bagian dari frasa kata benda. Pada klausa kedua, setelah have gunakan past participle (V3), yaitu seen.",
+                    "reply": "Could you tell me more?",
+                    "speech": "Kalimat yang benar adalah: I have saw blades and I have seen birds. Kata saw pada klausa pertama merupakan bagian dari frasa kata benda. Pada klausa kedua, setelah have gunakan past participle (V3), yaitu seen. Could you tell me more?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1628,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 744.22,
+                            "totalTimeMs": 1627,
+                            "generationTimeMs": 879.26,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 38,
+                            "responseCharacters": 306,
+                            "speechWords": 40,
+                            "promptCharacters": 6016,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Hybrid correction: different local suggestion",
+                                "Context-aware correction resolved: GC001/GR005 (unsafe_model_fix_replaced)",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected",
+                                "Grammar context matched: GC001",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 2.68
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS009",
+                "category": "grammar_correction",
+                "message": "I did not understood question and I have saw birds.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I did not understand the question and I have seen birds."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1949,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [
+                    "Speech length exceeds target: 49 words"
+                ],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 49
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-b",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I did not understand the question and I have seen birds.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "understood",
+                            "corrected": "understand",
+                            "reason": "Kata 'understood' setelah 'did not' harus berupa bentuk dasar 'understand'. Kata 'saw' harus diubah menjadi 'seen' karena sudah menggunakan auxiliary 'have'. Tambahkan \"the\" sebelum kata benda tunggal \"question\"."
+                        },
+                        {
+                            "original": "question",
+                            "corrected": "the question",
+                            "reason": "Kata 'understood' setelah 'did not' harus berupa bentuk dasar 'understand'. Kata 'saw' harus diubah menjadi 'seen' karena sudah menggunakan auxiliary 'have'. Tambahkan \"the\" sebelum kata benda tunggal \"question\"."
+                        },
+                        {
+                            "original": "saw",
+                            "corrected": "seen",
+                            "reason": "Kata 'understood' setelah 'did not' harus berupa bentuk dasar 'understand'. Kata 'saw' harus diubah menjadi 'seen' karena sudah menggunakan auxiliary 'have'. Tambahkan \"the\" sebelum kata benda tunggal \"question\"."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'understood' setelah 'did not' harus berupa bentuk dasar 'understand'. Kata 'saw' harus diubah menjadi 'seen' karena sudah menggunakan auxiliary 'have'. Tambahkan \"the\" sebelum kata benda tunggal \"question\".",
+                    "reply": "What question did you not understand?",
+                    "speech": "Kalimat yang benar adalah: I did not understand the question and I have seen birds. Kata 'understood' setelah 'did not' harus berupa bentuk dasar 'understand'. Kata 'saw' harus diubah menjadi 'seen' karena sudah menggunakan auxiliary 'have'. Tambahkan \"the\" sebelum kata benda tunggal \"question\". What question did you not understand?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1943,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 774.23,
+                            "totalTimeMs": 1942,
+                            "generationTimeMs": 1144.12,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 52,
+                            "responseCharacters": 481,
+                            "speechWords": 49,
+                            "promptCharacters": 5917,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Hybrid correction: different local suggestion",
+                                "Hybrid correction: edit replay unverified",
+                                "Hybrid correction: evidence coverage unverified",
+                                "Hybrid correction reconciled: missing article metadata",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 3.36
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS010",
+                "category": "grammar_protection",
+                "message": "Neither of the answers is correct.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true,
+                "expectedCorrection": null,
+                "protection": "GP001"
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 998,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: valid",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 8
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-c",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "What do you think about the other options?",
+                    "speech": "What do you think about the other options?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 993,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 624.03,
+                            "totalTimeMs": 993,
+                            "generationTimeMs": 367.1,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 14,
+                            "responseCharacters": 126,
+                            "speechWords": 8,
+                            "promptCharacters": 6023,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: valid",
+                                "Grammar evidence injected",
+                                "Grammar context matched: GC006",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 0.61
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS011",
+                "category": "grammar_protection",
+                "message": "I have saw blades.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true,
+                "expectedCorrection": null,
+                "protection": "GP002"
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1443,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: uncertain",
+                    "protections": [
+                        "False correction prevented: GP002"
+                    ],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 5
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-d",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you tell me more?",
+                    "speech": "Could you tell me more?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1439,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 726.87,
+                            "totalTimeMs": 1438,
+                            "generationTimeMs": 708.78,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 30,
+                            "responseCharacters": 227,
+                            "speechWords": 5,
+                            "promptCharacters": 5106,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "False correction prevented: GP002",
+                                "Grammar status: uncertain",
+                                "Grammar context matched: GC001",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 1.28
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS012",
+                "category": "grammar_protection",
+                "message": "I did works of charity.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true,
+                "expectedCorrection": null,
+                "protection": "GP003"
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2481,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: uncertain",
+                    "protections": [
+                        "False correction prevented: GP003"
+                    ],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 5
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-e",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you tell me more?",
+                    "speech": "Could you tell me more?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 2477,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 904.46,
+                            "totalTimeMs": 2476,
+                            "generationTimeMs": 1568.39,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 56,
+                            "responseCharacters": 467,
+                            "speechWords": 5,
+                            "promptCharacters": 5091,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "False correction prevented: GP003",
+                                "Grammar status: uncertain",
+                                "Grammar context matched: GC002",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 1.67
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS013",
+                "category": "grammar_protection",
+                "message": "If you will help me, we can finish earlier.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true,
+                "expectedCorrection": null,
+                "protection": "GP004"
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1697,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: uncertain",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 16
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-f",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "If you will help me",
+                            "context": "idiomatic",
+                            "meaning": "Menunjukkan keinginan atau kemauan membantu"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "How can I help you?",
+                    "speech": "If you will help me artinya Menunjukkan keinginan atau kemauan membantu. How can I help you?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1668,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 669.12,
+                            "totalTimeMs": 1660,
+                            "generationTimeMs": 986.68,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 25,
+                            "responseCharacters": 213,
+                            "speechWords": 16,
+                            "promptCharacters": 5108,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: uncertain",
+                                "Grammar context matched: GC003",
+                                "Grammar evidence suppressed: GR012 (GC003)",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 3.48
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS014",
+                "category": "grammar_protection",
+                "message": "The informations are pending before the court.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true,
+                "expectedCorrection": null,
+                "protection": "GP005"
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1759,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: uncertain",
+                    "protections": [
+                        "False correction prevented: GP005"
+                    ],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 5
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-g",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you tell me more?",
+                    "speech": "Could you tell me more?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1755,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 859.24,
+                            "totalTimeMs": 1754,
+                            "generationTimeMs": 892.64,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 36,
+                            "responseCharacters": 316,
+                            "speechWords": 5,
+                            "promptCharacters": 5138,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Correction unverified: position replay unverified",
+                                "False correction prevented: GP005",
+                                "Grammar status: uncertain",
+                                "Grammar context matched: GC004",
+                                "Grammar evidence suppressed: GR016 (GC004)",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 1.35
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS015",
+                "category": "grammar_protection",
+                "message": "I have lived here since three years ago.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true,
+                "expectedCorrection": null,
+                "protection": "GP006"
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1742,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: uncertain",
+                    "protections": [
+                        "False correction prevented: GP006"
+                    ],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 5
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-h",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": "I have lived here for three years.",
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you tell me more?",
+                    "speech": "Could you tell me more?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1738,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 996.01,
+                            "totalTimeMs": 1737,
+                            "generationTimeMs": 738.82,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 27,
+                            "responseCharacters": 272,
+                            "speechWords": 5,
+                            "promptCharacters": 5109,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "False correction prevented: GP006",
+                                "Grammar status: uncertain",
+                                "Grammar context matched: GC005",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 1.71
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS016",
+                "category": "grammar_protection",
+                "message": "Neither of the answers are correct.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true,
+                "expectedCorrection": null,
+                "protection": "GP007"
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2137,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: uncertain",
+                    "protections": [
+                        "False correction prevented: GP007"
+                    ],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 5
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-i",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you tell me more?",
+                    "speech": "Could you tell me more?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 2134,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 854.04,
+                            "totalTimeMs": 2134,
+                            "generationTimeMs": 1278.2,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 38,
+                            "responseCharacters": 306,
+                            "speechWords": 5,
+                            "promptCharacters": 5114,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "False correction prevented: GP007",
+                                "Grammar status: uncertain",
+                                "Grammar context matched: GC006",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 0.9
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS017",
+                "category": "language_routing",
+                "message": "Saya sedang memperbaiki bug di server.",
+                "expectedLanguage": "id",
+                "expectedCorrect": null,
+                "expectedCorrection": null
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1195,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: indonesian_conversation",
+                    "grammarStatus": null,
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 10
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-j",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "That sounds challenging! What kind of bug are you fixing?",
+                    "speech": "That sounds challenging! What kind of bug are you fixing?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1190,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 766.5,
+                            "totalTimeMs": 1190,
+                            "generationTimeMs": 420.2,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 15,
+                            "responseCharacters": 139,
+                            "speechWords": 10,
+                            "promptCharacters": 1646,
+                            "promptModules": [
+                                "base",
+                                "language"
+                            ],
+                            "normalizedFields": [
+                                "Language route: indonesian_conversation"
+                            ],
+                            "processingTimeMs": 2.18
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS018",
+                "category": "language_routing",
+                "message": "Saya sudah selesai, but I need your help.",
+                "expectedLanguage": "mixed",
+                "expectedCorrect": null,
+                "expectedCorrection": null
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1158,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: mixed",
+                    "grammarStatus": null,
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 6
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-k",
+                "data": {
+                    "detectedLanguage": "mixed",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "What would you like to practice?",
+                    "speech": "What would you like to practice?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1154,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 906.68,
+                            "totalTimeMs": 1154,
+                            "generationTimeMs": 243.98,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 13,
+                            "responseCharacters": 117,
+                            "speechWords": 6,
+                            "promptCharacters": 1586,
+                            "promptModules": [
+                                "base",
+                                "language"
+                            ],
+                            "normalizedFields": [
+                                "Language route: mixed"
+                            ],
+                            "processingTimeMs": 0.78
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS019",
+                "category": "language_question",
+                "message": "Apa perbedaan antara borrow dan lend?",
+                "expectedLanguage": "id",
+                "expectedCorrect": null,
+                "expectedCorrection": null,
+                "requiresExplanation": true
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1668,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: indonesian_question",
+                    "grammarStatus": null,
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 45
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-l",
+                "data": {
+                    "detectedLanguage": "id",
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "'Borrow' berarti meminjam (mengambil sesuara sementara dengan maksud mengembalikannya), sedangkan 'lend' berarti meminjamkan (memberikan sesuatu kepada orang lain sementara). Perbedaan utamanya adalah sudut pandang: borrow adalah dari perspektif orang yang menerima, sedangkan lend adalah dari perspektif orang yang memberikan.",
+                    "reply": "What would you like to practice?",
+                    "speech": "'Borrow' berarti meminjam (mengambil sesuara sementara dengan maksud mengembalikannya), sedangkan 'lend' berarti meminjamkan (memberikan sesuatu kepada orang lain sementara). Perbedaan utamanya adalah sudut pandang: borrow adalah dari perspektif orang yang menerima, sedangkan lend adalah dari perspektif orang yang memberikan. What would you like to practice?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "language_question",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1663,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 731.11,
+                            "totalTimeMs": 1662,
+                            "generationTimeMs": 851.39,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 47,
+                            "responseCharacters": 441,
+                            "speechWords": 45,
+                            "promptCharacters": 1527,
+                            "promptModules": [
+                                "base",
+                                "language"
+                            ],
+                            "normalizedFields": [
+                                "Language route: indonesian_question"
+                            ],
+                            "processingTimeMs": 0.74
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS020",
+                "category": "idiom",
+                "message": "The exam was a piece of cake.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true,
+                "expectedCorrection": null,
+                "expectedIdiom": {
+                    "phrase": "a piece of cake",
+                    "context": "idiomatic"
+                }
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 1913,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: uncertain",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": null,
+                "replayStatus": null,
+                "speechWords": 18
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-m",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": true,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [
+                        {
+                            "phrase": "a piece of cake",
+                            "context": "idiomatic",
+                            "meaning": "Sesuatu yang sangat mudah"
+                        }
+                    ],
+                    "explanation": "",
+                    "reply": "Glad you found it easy! What was the topic?",
+                    "speech": "a piece of cake artinya Sesuatu yang sangat mudah. Glad you found it easy! What was the topic?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 1909,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 1021.54,
+                            "totalTimeMs": 1908,
+                            "generationTimeMs": 879.99,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 31,
+                            "responseCharacters": 249,
+                            "speechWords": 18,
+                            "promptCharacters": 5750,
+                            "promptModules": [
+                                "base",
+                                "grammar",
+                                "idiom"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: uncertain"
+                            ],
+                            "processingTimeMs": 4.09
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

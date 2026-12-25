@@ -1,0 +1,248 @@
+{
+    "version": "grammar-live-smoke-v7.3",
+    "startedAt": "2026-12-25T10:09:04.705Z",
+    "finishedAt": "2026-12-25T10:09:13.712Z",
+    "complete": true,
+    "stoppedReason": null,
+    "expectedTotal": 2,
+    "completedTotal": 2,
+    "config": {
+        "endpoint": "http://127.0.0.1:5010/api/v1/conversation",
+        "engineVersion": "V7.3",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "mode": "bilingual",
+        "level": "B1",
+        "deadlineMs": 8000,
+        "requestTimeoutMs": 15000,
+        "intervalMs": 3000,
+        "maxConsecutiveFailures": 3,
+        "maxSpeechWords": 45
+    },
+    "summary": {
+        "expectedTotal": 2,
+        "total": 2,
+        "notRun": 0,
+        "passed": 1,
+        "failed": 0,
+        "review": 0,
+        "fallbackResponses": 1,
+        "httpOrTransportErrors": 0,
+        "usableResponses": 1,
+        "passRate": 50,
+        "plannedSuitePassRate": 50,
+        "usableRate": 50,
+        "fallbackRate": 50,
+        "languageAccuracy": 50,
+        "classificationAccuracy": 50,
+        "grammarRecall": 50,
+        "exactCorrectionRate": 50,
+        "correctionReplayRate": 50,
+        "protectedCases": 0,
+        "protectedCasesPassed": 0,
+        "falseCorrections": 0,
+        "falseCorrectionRate": null,
+        "protectionsApplied": 0,
+        "enforcementApplied": 0,
+        "partialCorrectionsCompleted": 0,
+        "partialCorrectionsBlocked": 1,
+        "speechLengthPassRate": 50,
+        "reportedInferenceAttempts": 2,
+        "inferenceAttemptSamples": 2,
+        "maxInferenceAttemptsPerCase": 1,
+        "averageLatencyMs": 2998,
+        "p95LatencyMs": 3796,
+        "maxLatencyMs": 3796,
+        "averageServerLatencyMs": 2980.5,
+        "averageTtftMs": 1075.81,
+        "p95TtftMs": 1186.31,
+        "ttftSamples": 2,
+        "averageProcessingTimeMs": 1.5,
+        "processingTimeSamples": 2
+    },
+    "results": [
+        {
+            "test": {
+                "id": "LS007",
+                "category": "grammar_correction",
+                "message": "I have saw birds and I have saw fish.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have seen birds and I have seen fish."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 3796,
+            "error": null,
+            "evaluation": {
+                "status": "PASS",
+                "usable": true,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": []
+                },
+                "fallbackReason": null,
+                "languagePassed": true,
+                "classificationPassed": true,
+                "referenceMatched": true,
+                "replayStatus": "verified",
+                "speechWords": 33
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-5",
+                "data": {
+                    "detectedLanguage": "en",
+                    "isCorrect": false,
+                    "correctedSentence": "I have seen birds and I have seen fish.",
+                    "naturalAlternative": null,
+                    "corrections": [
+                        {
+                            "original": "saw",
+                            "corrected": "seen",
+                            "reason": "Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have', gunakan 'seen' (partisipan masa lalai)."
+                        },
+                        {
+                            "original": "saw",
+                            "corrected": "seen",
+                            "reason": "Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have', gunakan 'seen' (partisipan masa lalai)."
+                        }
+                    ],
+                    "idioms": [],
+                    "explanation": "Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have', gunakan 'seen' (partisipan masa lalai).",
+                    "reply": "Have you seen other animals recently?",
+                    "speech": "Kalimat yang benar adalah: I have seen birds and I have seen fish. Kata 'saw' adalah bentuk lalai masa lalu. Setelah 'have', gunakan 'seen' (partisipan masa lalai). Have you seen other animals recently?"
+                },
+                "meta": {
+                    "status": "completed",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": false,
+                    "fallbackReason": null,
+                    "metrics": {
+                        "totalTimeMs": 3768,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 965.31,
+                            "totalTimeMs": 3768,
+                            "generationTimeMs": 2799.52,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 49,
+                            "responseCharacters": 355,
+                            "speechWords": 33,
+                            "promptCharacters": 5906,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 1.35
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS008",
+                "category": "grammar_correction",
+                "message": "I have saw blades and I have saw birds.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I have saw blades and I have seen birds."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2200,
+            "error": null,
+            "evaluation": {
+                "status": "FALLBACK",
+                "usable": false,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": [
+                        "Partial correction blocked: protected span changed or unverified"
+                    ]
+                },
+                "fallbackReason": "INVALID_SCHEMA",
+                "languagePassed": false,
+                "classificationPassed": false,
+                "referenceMatched": null,
+                "replayStatus": null
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-6",
+                "data": {
+                    "detectedLanguage": null,
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you try again?",
+                    "speech": "Maaf, saya belum bisa memberikan jawaban yang tepat. Could you try again?"
+                },
+                "meta": {
+                    "status": "degraded",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": true,
+                    "fallbackReason": "INVALID_SCHEMA",
+                    "metrics": {
+                        "totalTimeMs": 2193,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 1186.31,
+                            "totalTimeMs": 2192,
+                            "generationTimeMs": 1000.69,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 39,
+                            "responseCharacters": 318,
+                            "speechWords": null,
+                            "promptCharacters": 6016,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Hybrid correction: different local suggestion",
+                                "Partial correction blocked: protected span changed or unverified",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected",
+                                "Grammar context matched: GC001",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 1.65
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,241 @@
+{
+    "version": "grammar-live-smoke-v7.3",
+    "startedAt": "2026-12-25T10:39:01.196Z",
+    "finishedAt": "2026-12-25T10:39:09.059Z",
+    "complete": true,
+    "stoppedReason": null,
+    "expectedTotal": 2,
+    "completedTotal": 2,
+    "config": {
+        "endpoint": "http://127.0.0.1:5010/api/v1/conversation",
+        "engineVersion": "V7.3",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "mode": "bilingual",
+        "level": "B1",
+        "deadlineMs": 8000,
+        "requestTimeoutMs": 15000,
+        "intervalMs": 3000,
+        "maxConsecutiveFailures": 3,
+        "maxSpeechWords": 45
+    },
+    "summary": {
+        "expectedTotal": 2,
+        "total": 2,
+        "notRun": 0,
+        "passed": 0,
+        "failed": 0,
+        "review": 0,
+        "fallbackResponses": 2,
+        "httpOrTransportErrors": 0,
+        "usableResponses": 0,
+        "passRate": 0,
+        "plannedSuitePassRate": 0,
+        "usableRate": 0,
+        "fallbackRate": 100,
+        "languageAccuracy": 0,
+        "classificationAccuracy": 0,
+        "grammarRecall": 0,
+        "exactCorrectionRate": 0,
+        "correctionReplayRate": 0,
+        "protectedCases": 1,
+        "protectedCasesPassed": 0,
+        "falseCorrections": 0,
+        "falseCorrectionRate": 0,
+        "protectionsApplied": 0,
+        "enforcementApplied": 0,
+        "partialCorrectionsCompleted": 0,
+        "partialCorrectionsBlocked": 2,
+        "speechLengthPassRate": 0,
+        "reportedInferenceAttempts": 2,
+        "inferenceAttemptSamples": 2,
+        "maxInferenceAttemptsPerCase": 1,
+        "averageLatencyMs": 2428.5,
+        "p95LatencyMs": 2522,
+        "maxLatencyMs": 2522,
+        "averageServerLatencyMs": 2411,
+        "averageTtftMs": 1177.38,
+        "p95TtftMs": 1208.1,
+        "ttftSamples": 2,
+        "averageProcessingTimeMs": 7.03,
+        "processingTimeSamples": 2
+    },
+    "results": [
+        {
+            "test": {
+                "id": "LS009",
+                "category": "grammar_correction",
+                "message": "I did not understood question and I have saw birds.",
+                "expectedLanguage": "en",
+                "expectedCorrect": false,
+                "expectedCorrection": "I did not understand the question and I have seen birds."
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2522,
+            "error": null,
+            "evaluation": {
+                "status": "FALLBACK",
+                "usable": false,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: incorrect",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": [
+                        "Partial correction blocked: strong evidence replay unverified"
+                    ]
+                },
+                "fallbackReason": "INVALID_SCHEMA",
+                "languagePassed": false,
+                "classificationPassed": false,
+                "referenceMatched": null,
+                "replayStatus": null
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-1",
+                "data": {
+                    "detectedLanguage": null,
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you try again?",
+                    "speech": "Maaf, saya belum bisa memberikan jawaban yang tepat. Could you try again?"
+                },
+                "meta": {
+                    "status": "degraded",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": true,
+                    "fallbackReason": "INVALID_SCHEMA",
+                    "metrics": {
+                        "totalTimeMs": 2494,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 1146.67,
+                            "totalTimeMs": 2491,
+                            "generationTimeMs": 1325.35,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 49,
+                            "responseCharacters": 476,
+                            "speechWords": null,
+                            "promptCharacters": 5917,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Hybrid correction: different local suggestion",
+                                "Hybrid correction: edit replay unverified",
+                                "Hybrid correction: evidence coverage unverified",
+                                "Partial correction blocked: strong evidence replay unverified",
+                                "Grammar status: incorrect",
+                                "Grammar evidence injected"
+                            ],
+                            "processingTimeMs": 9.66
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "test": {
+                "id": "LS012",
+                "category": "grammar_protection",
+                "message": "I did works of charity.",
+                "expectedLanguage": "en",
+                "expectedCorrect": true,
+                "expectedCorrection": null,
+                "protection": "GP003"
+            },
+            "httpStatus": 200,
+            "wallTimeMs": 2335,
+            "error": null,
+            "evaluation": {
+                "status": "FALLBACK",
+                "usable": false,
+                "issues": [],
+                "qualityWarnings": [],
+                "diagnostics": {
+                    "languageRoute": "Language route: english",
+                    "grammarStatus": "Grammar status: uncertain",
+                    "protections": [],
+                    "enforcement": [],
+                    "partialCompletion": [],
+                    "partialBlocking": [
+                        "Partial correction blocked: protected span changed or unverified"
+                    ]
+                },
+                "fallbackReason": "INVALID_SCHEMA",
+                "languagePassed": false,
+                "classificationPassed": false,
+                "referenceMatched": null,
+                "replayStatus": null
+            },
+            "response": {
+                "success": true,
+                "requestId": "req-2",
+                "data": {
+                    "detectedLanguage": null,
+                    "isCorrect": null,
+                    "correctedSentence": null,
+                    "naturalAlternative": null,
+                    "corrections": [],
+                    "idioms": [],
+                    "explanation": "",
+                    "reply": "Could you try again?",
+                    "speech": "Maaf, saya belum bisa memberikan jawaban yang tepat. Could you try again?"
+                },
+                "meta": {
+                    "status": "degraded",
+                    "engine": "conversation",
+                    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "engineVersion": "V7.3",
+                    "intent": "conversation",
+                    "fallback": true,
+                    "fallbackReason": "INVALID_SCHEMA",
+                    "metrics": {
+                        "totalTimeMs": 2328,
+                        "deadlineMs": 8000,
+                        "inferenceAttempts": 1,
+                        "inference": {
+                            "ttftMs": 1208.1,
+                            "totalTimeMs": 2326,
+                            "generationTimeMs": 1111.78,
+                            "inputTokens": null,
+                            "outputTokens": null,
+                            "tokensPerSecond": null,
+                            "chunks": 41,
+                            "responseCharacters": 321,
+                            "speechWords": null,
+                            "promptCharacters": 5091,
+                            "promptModules": [
+                                "base",
+                                "grammar"
+                            ],
+                            "normalizedFields": [
+                                "Language route: english",
+                                "Partial correction blocked: protected span changed or unverified",
+                                "Grammar status: uncertain",
+                                "Grammar context matched: GC002",
+                                "Grammar context injected"
+                            ],
+                            "processingTimeMs": 4.39
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

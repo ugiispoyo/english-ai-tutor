@@ -1,85 +1,118 @@
+import { normalizeCorrectionText, resolveEditPositions } from './grammar.edit-position.js';
+
 import type { CompactResponse } from '../conversation/conversation.compact.schema.js';
+
+// ==========================================
+// 1. BACKWARD COMPATIBILITY
+// ==========================================
+
+// Keep the existing export available
+// for Grammar Context Protection,
+// Hybrid Consistency and other modules.
+
+export { normalizeCorrectionText } from './grammar.edit-position.js';
+
+// ==========================================
+// 2. TYPES
+// ==========================================
 
 export type CorrectionConsistencyStatus =
   'not_applicable' | 'consistent' | 'inconsistent' | 'unverified';
 
 export interface CorrectionConsistencyResult {
   status: CorrectionConsistencyStatus;
+
   warnings: string[];
 }
 
-export function normalizeCorrectionText(value: string): string {
-  return value.replace(/\s+/g, ' ').trim();
-}
+// ==========================================
+// 3. CORRECTION CONSISTENCY VALIDATOR
+// ==========================================
 
 export function validateCorrectionConsistency(
   original: string,
+
   data: CompactResponse,
 ): CorrectionConsistencyResult {
+  // ========================================
+  // 3.1. APPLICABILITY
+  // ========================================
+
   if (data.lang !== 'en' || data.correct !== false) {
     return {
       status: 'not_applicable',
+
       warnings: [],
     };
   }
 
+  // ========================================
+  // 3.2. NORMALIZE INPUT
+  // ========================================
+
   const source = normalizeCorrectionText(original);
+
   const fix = normalizeCorrectionText(data.fix ?? '');
 
-  // 1. Corrected sentence must be different.
+  // ========================================
+  // 3.3. VALIDATE CORRECTED SENTENCE
+  // ========================================
 
   if (!fix || source === fix) {
     return {
       status: 'inconsistent',
+
       warnings: ['Correction inconsistent: fix unchanged or empty'],
     };
   }
 
-  // 2. At least one edit must change the text.
+  // ========================================
+  // 3.4. VALIDATE EFFECTIVE EDITS
+  // ========================================
 
-  if (
-    data.edits.length === 0 ||
-    data.edits.every(
-      (edit) => normalizeCorrectionText(edit.from) === normalizeCorrectionText(edit.to),
-    )
-  ) {
+  const hasEffectiveEdits = data.edits.some(
+    (edit) => normalizeCorrectionText(edit.from) !== normalizeCorrectionText(edit.to),
+  );
+
+  if (data.edits.length === 0 || !hasEffectiveEdits) {
     return {
       status: 'inconsistent',
+
       warnings: ['Correction inconsistent: no effective edits'],
     };
   }
 
-  // 3. Attempt to reconstruct the corrected sentence.
+  // ========================================
+  // 3.5. POSITION-AWARE EDIT RESOLUTION
+  // ========================================
 
-  let reconstructed = source;
+  const result = resolveEditPositions(
+    original,
 
-  for (const edit of data.edits) {
-    const from = normalizeCorrectionText(edit.from);
-    const to = normalizeCorrectionText(edit.to);
+    data.edits,
 
-    const index = reconstructed.indexOf(from);
+    data.fix ?? '',
+  );
 
-    if (!from || index < 0 || reconstructed.indexOf(from, index + 1) >= 0) {
-      return {
-        status: 'unverified',
-        warnings: ['Correction unverified: edit span missing or repeated'],
-      };
-    }
+  // ========================================
+  // 3.6. UNVERIFIED CORRECTION
+  // ========================================
 
-    reconstructed = reconstructed.slice(0, index) + to + reconstructed.slice(index + from.length);
-  }
-
-  // 4. Compare the reconstruction with the model fix.
-
-  if (normalizeCorrectionText(reconstructed) !== fix) {
+  if (result.status !== 'verified') {
     return {
       status: 'unverified',
-      warnings: ['Correction unverified: edits do not reconstruct fix'],
+
+      warnings: [`Correction unverified: position replay ${result.status}`],
     };
   }
 
+  // ========================================
+  // 3.7. VERIFIED CORRECTION
+  // ========================================
+
   return {
     status: 'consistent',
+
     warnings: [],
   };
 }
